@@ -42,6 +42,12 @@ a{color:inherit}
 .code input:focus{outline:none;border-color:var(--ink)}
 .steps{text-align:left;background:var(--bg);border-radius:14px;padding:14px 16px;margin:18px 0 0;font-size:13px;color:var(--sub)}
 .steps ol{margin:0;padding-left:20px}
+/* 読み込み中の骨組み */
+.skel{background:linear-gradient(90deg,#ebeae6 25%,#f6f5f1 50%,#ebeae6 75%);background-size:200% 100%;animation:sk 1.2s linear infinite;border-radius:12px}
+@keyframes sk{to{background-position:-200% 0}}
+#boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);z-index:5}
+#boot img{width:56px;height:56px;border-radius:14px}
+#boot .skel{width:120px;height:6px;border-radius:3px}
 /* 画面の枠 */
 header{position:sticky;top:0;z-index:20;background:rgba(245,244,240,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
@@ -63,6 +69,9 @@ main{max-width:1240px;margin:0 auto;padding:20px 20px 120px}
   nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:30}
   nav.tabs button{flex:1;padding:8px 4px}
   main{padding:14px 14px 120px}
+  .brand{font-size:17px}
+  .bar .btn{padding:7px 11px;font-size:13px;border-radius:10px}
+  .bar .btn.sm{padding:6px 9px;font-size:12px}
 }
 /* 分類チップ */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
@@ -151,6 +160,7 @@ html{scrollbar-gutter:stable}
 <body>
 
 <!-- つなぐ前：アプリで出したコードを入れる -->
+<div id="boot" aria-label="読み込み中"><img src="../icon.png" alt=""><div class="skel"></div></div>
 <section id="login" class="hide">
   <div class="login-card">
     <img src="../icon.png" alt="とっとく">
@@ -290,6 +300,7 @@ async function boot() {
 }
 
 function showLogin(msg = "") {
+  $("boot")?.remove();
   $("app").classList.add("hide"); $("login").classList.remove("hide");
   $("codeErr").textContent = msg; setTimeout(() => $("codeIn").focus(), 50);
 }
@@ -332,7 +343,9 @@ $("codeForm").addEventListener("submit", async (e) => {
 
 // ---------- 本体 ----------
 function showApp() {
+  $("boot")?.remove();
   $("login").classList.add("hide"); $("app").classList.remove("hide");
+  if (!S.saves.length) $("main").innerHTML = `<div aria-label="読み込み中" style="display:grid;gap:14px;max-width:720px"><div class="skel" style="height:22px;width:40%"></div><div class="skel" style="height:96px"></div>${'<div style="display:flex;gap:12px"><div class="skel" style="width:72px;height:72px;flex:none"></div><div style="flex:1;display:grid;gap:8px;align-content:center"><div class="skel" style="height:14px;width:85%"></div><div class="skel" style="height:12px;width:55%"></div></div></div>'.repeat(4)}</div>`;
   const v = location.hash.replace("#", "");
   if (["today", "list", "map", "plans", "lists", "shop"].includes(v)) S.view = v;
   // 拡張機能・ブックマークから「このページを保存」で来たとき
@@ -370,6 +383,12 @@ async function load() {
     sb.from("ingest_jobs").select("id, platform, input_url, status, created_at").eq("status", "failed").neq("source", "import").gte("created_at", new Date(Date.now() - 3 * 86400000).toISOString()).order("created_at", { ascending: false }).limit(20),
   ]);
   if (s.error?.code === "PGRST301" || s.error?.status === 401) return showLogin("もう一度コードを入れてください");
+  if (s.error) {
+    // 電波が悪いときに「まだ何もありません」と出さない（前に読めた分はそのまま）
+    toast(navigator.onLine ? "読み込めませんでした。少し待ってからもう一度開いてください" : "電波がありません。つながったら読み込み直します");
+    if (!S.saves.length) render();
+    return;
+  }
   S.saves = s.data ?? []; S.pending = j.data ?? []; S.failed = f.data ?? [];
   render();
 }
@@ -1266,6 +1285,7 @@ function exportCsv() {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "tottoku.csv"; a.click();
 }
 
+window.addEventListener("online", () => { if (S.me) load(); });
 boot();
 </script>
 </body>
