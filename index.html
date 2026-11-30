@@ -1,34 +1,183 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>とっとく — SNSの「あとで」を、ほんとにやる</title><meta name="apple-itunes-app" content="app-id=6839922621"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet"><style>
-body{font-family:"Zen Kaku Gothic New",-apple-system,"Hiragino Sans",sans-serif;background:#F5F4F0;color:#1A1A1E;line-height:1.85;margin:0}
-main{max-width:720px;margin:0 auto;padding:32px 20px 72px}
-h1{font-size:26px;font-weight:900;margin:0 0 4px;line-height:1.4}h2{font-size:19px;font-weight:900;margin:40px 0 8px}h3{font-size:16px;font-weight:700;margin:26px 0 4px}
-p,li{font-size:15px}.muted{color:#5F6068;font-size:13px}a{color:#1A1A1E}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:20px;text-decoration:none}.brand img{width:44px;height:44px;border-radius:11px}.brand b{font-size:22px;font-weight:900}
-.card{background:#fff;border:1px solid #E4E2DC;border-radius:16px;padding:18px 20px;margin:14px 0}
-.cats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.cats span{font-weight:700;font-size:13px;border-radius:8px;padding:2px 10px}
-footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{margin-right:16px;font-size:14px}
-</style></head><body><main><a class="brand" href="./"><img src="icon.png" alt=""><b>とっとく</b></a>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>とっとく｜SNSで保存したお店・レシピを、使えるかたちにするiPhoneアプリ</title>
+<meta name="description" content="とっとくは、Instagram・TikTok・X・YouTubeで保存したお店・レシピ・番組を、使えるかたちに作り直すiPhoneアプリ。お店は地図に、材料は買い物リストに、放送日や発売日は通知に。無料で始められます。">
+<link rel="canonical" href="https://tottoku-app.jp/">
+<meta name="apple-itunes-app" content="app-id=6839922621">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="とっとく">
+<meta property="og:title" content="とっとく｜SNSで保存したお店・レシピを、使えるかたちに">
+<meta property="og:description" content="とっとくは、Instagram・TikTok・X・YouTubeで保存したお店・レシピ・番組を、使えるかたちに作り直すiPhoneアプリ。お店は地図に、材料は買い物リストに、放送日や発売日は通知に。無料で始められます。">
+<meta property="og:url" content="https://tottoku-app.jp/">
+<meta property="og:image" content="https://tottoku-app.jp/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@tottokuapp">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "とっとく", "alternateName": "tottoku", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "description": "SNSで保存したお店・レシピ・番組・欲しいものを、地図・買い物リスト・通知など使えるかたちに作り直すiPhoneアプリ。", "url": "https://tottoku-app.jp/", "downloadUrl": "https://apps.apple.com/jp/app/id6839922621", "installUrl": "https://apps.apple.com/jp/app/id6839922621", "image": "https://tottoku-app.jp/ogp.png", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "featureList": ["行きたかった店が、地図に並ぶ", "おなかすいた。今あいてる店がすぐ出る", "近くを通ったら、そっと教えてくれる", "旅行の保存が、そのまま旅程に", "チケット発売日、うっかり忘れない", "レシピ動画が、材料と買い物リストに", "料理中は、大きな文字で1手順ずつ", "1週間の献立を、保存したレシピだけで", "欲しかったものの値下がりがわかる", "観たい作品を、観る日まで決められる", "推しの出演番組、見逃さない", "長い投稿も、3行でわかる", "「あのカフェどこだっけ」に答えてくれる", "迷ったら、缶を振る", "行ったら、ハンコがたまる", "今月やったことを、1枚の画像に", "忘れたころに、缶から1枚届く", "近くで、みんながとっといている店", "行きたい所を、ふたりで1つのリストに", "「渋谷の店は1つに」と頼むだけで整理", "スクショも、ちゃんと使える形に", "今までの保存も、まとめてお引っ越し"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "とっとくとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "とっとくは、Instagram・TikTok・X・YouTubeなどで保存した投稿を、使えるかたちに作り直すiPhoneアプリです。投稿を「共有」から送ると、中身を読み取って「行く・作る・買う・観る・知る」に分け、お店は地図に、レシピの材料は買い物リストに、番組や発売日は通知に変えます。"}}, {"@type": "Question", "name": "SNSの保存機能と何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "SNSの保存は、そのSNSの中に投稿をためておくだけです。とっとくは、いろいろなSNSの保存を1か所にまとめたうえで、地図・買い物リスト・通知・旅程など、実際に行く・作る・観るための形に作り直します。"}}, {"@type": "Question", "name": "無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料で始められます。地図と動画の読み取り、近くに来たら通知、旅程の自動づくりなどは、有料の「とっとく＋」（月300円から、7日間の無料お試しあり）で使えます。"}}, {"@type": "Question", "name": "どのSNSに対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "Instagram、TikTok、X、YouTubeなど、「共有」ボタンがあるアプリやサイトから保存できます。スクショやLINEから送ることもできます。"}}, {"@type": "Question", "name": "Androidでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "とっとくは今はiPhoneアプリです。Android版は準備中です。"}}, {"@type": "Question", "name": "保存したものは、ほかの人に見えますか？", "acceptedAnswer": {"@type": "Answer", "text": "見えません。自分で公開したリストを除き、保存はあなたのアカウントだけが見られます。"}}, {"@type": "Question", "name": "投稿した人に、保存したことが伝わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "伝わりません。とっとくは、あなたが共有した投稿を読むだけで、SNSに書き込んだり通知したりしません。"}}, {"@type": "Question", "name": "データを消したいときは？", "acceptedAnswer": {"@type": "Answer", "text": "保存はひとつずつ消せます。すべてのデータを消すときは、アプリの「設定」のいちばん下「アカウントを削除する」を押してください。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "とっとく", "url": "https://tottoku-app.jp/", "inLanguage": "ja"}</script>
+<style>
+:root{--bg:#F5F1EA;--card:#FCFAF6;--ink:#1B1B1A;--sub:#67625A;--line:#E3DDD2;--tin:#1F4A3C;--lid:#EFE6D2;--red:#CF3F2A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",-apple-system,"Hiragino Sans",sans-serif;font-size:15px;line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:var(--ink)}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:18px}
+.brand img{width:36px;height:36px;border-radius:8px}
+.btn{display:inline-block;background:var(--tin);color:var(--lid);text-decoration:none;font-weight:900;border-radius:12px;padding:12px 20px;font-size:15px;line-height:1.4}
+.btn.s{padding:8px 14px;font-size:13px}
+.hero{display:grid;grid-template-columns:1fr;gap:28px;padding:28px 0 48px;align-items:center}
+h1{font-size:30px;line-height:1.45;font-weight:900;margin:0 0 16px}
+.lead{color:var(--sub);margin:0 0 24px}
+.hero .ph{max-width:300px;margin:0 auto}
+.note{color:var(--sub);font-size:13px;margin-top:10px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:26px;line-height:1.45;font-weight:900;margin:0 0 8px}
+.sec-lead{color:var(--sub);margin:0 0 24px}
+.pains{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pains li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-weight:700}
+.pains li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tin);margin-right:12px;vertical-align:middle}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:flex;gap:16px;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--tin);color:var(--lid);font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--sub)}
+.cat{font-size:18px;font-weight:900;margin:32px 0 12px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -20px;padding-left:20px;padding-right:20px}
+.f{flex:none;width:200px;margin:0;scroll-snap-align:start}
+.ph{aspect-ratio:9/16;border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--card)}
+.ph video{display:block;width:100%;height:100%;object-fit:cover}
+.f figcaption{padding-top:10px}
+.f b{display:block;font-size:15px;line-height:1.5}
+.f span{display:block;color:var(--sub);font-size:13px;line-height:1.7;margin-top:4px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:13px;color:var(--sub)}
+thead th:last-child,td:last-child{color:var(--tin);font-weight:700}
+tbody th{white-space:nowrap}
+.price{display:grid;gap:8px}
+.price div{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.price b{font-weight:900}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:8px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0;color:var(--sub)}
+.end{background:var(--tin);color:var(--lid);border-radius:28px 28px 0 0;padding:48px 0 24px;margin-top:24px;border:0}
+.end h2{color:var(--lid)}
+.end .btn{background:var(--lid);color:var(--tin)}
+.end img{width:120px;display:block;margin-bottom:16px}
+footer{background:var(--tin);color:var(--lid);padding:1px 0 40px;font-size:13px}
+h1,h2,h3,b,summary,.pains li{word-break:keep-all;overflow-wrap:anywhere}
+footer a{color:var(--lid);margin-right:16px}
+footer p{opacity:.8}
+@media(min-width:800px){
+ h1{font-size:40px}
+ .hero{grid-template-columns:1.2fr 1fr;padding:48px 0 64px}
+ .pains{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .steps li{flex-direction:column}
+ .strip{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+ .f{width:calc((100% - 48px)/4)}
+ table{font-size:15px}
+}
+@media(min-width:1000px){.f{width:calc((100% - 64px)/5)}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a class="brand" href="./"><img src="icon.png" alt="">とっとく</a><a class="btn s" href="https://apps.apple.com/jp/app/id6839922621">App Storeで入れる</a></header>
 
-<h1>SNSで保存した投稿を、<br>行く・作る・買う・観る・知るに。</h1>
-<p>とっとくは、X・Instagram・TikTok・YouTube などで「あとで」と思った投稿を共有するだけで、AIが中身を読んで分けて保存するアプリです。お店は地図に、レシピの材料や気になった商品は買い物リストに入ります。</p>
-<div class="cats"><span style="background:#FFEDD5;color:#9A3412">行く</span><span style="background:#DCFCE7;color:#166534">作る</span><span style="background:#EDE9FE;color:#5B21B6">買う</span><span style="background:#DBEAFE;color:#1E40AF">観る</span><span style="background:#FEF3C7;color:#92400E">知る</span></div>
-<div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a href="https://apps.apple.com/jp/app/id6839922621" style="background:#1A1A1E;color:#fff;text-decoration:none;font-weight:900;border-radius:12px;padding:12px 20px">App Storeで入れる（無料）</a><a href="https://line.me/R/msg/text/?%E3%81%A8%E3%81%A3%E3%81%A8%E3%81%8F%0Ahttps://apps.apple.com/jp/app/id6839922621" style="font-weight:700">スマホにLINEで送る</a></div>
+<main>
+<div class="hero">
+ <div>
+  <h1>SNSで保存した<br>お店・レシピ・番組を、<br>使えるかたちに。</h1>
+  <p class="lead">とっとくは、Instagram・TikTok・X・YouTubeで「あとで」と思って保存した投稿を、実際に使える形に作り直すiPhoneアプリです。お店は地図に、レシピの材料は買い物リストに、放送日や発売日は通知に。保存して終わりにしません。</p>
+  <a class="btn" href="https://apps.apple.com/jp/app/id6839922621">App Storeで「とっとく」を入れる（無料）</a>
+  <p class="note">iPhone向け。Android版は準備中です。</p>
+ </div>
+ <div class="ph"><video muted playsinline loop autoplay preload="metadata" poster="poster/go.jpg" src="demo/go.mp4" aria-label="保存した投稿がとっとくの缶に入り、地図に並ぶ様子"></video></div>
+</div>
 
-<h2>使い方</h2>
-<div class="card"><h3>共有ボタンから保存する</h3><p>投稿の「共有」から「とっとく」を選びます。最初に見当たらないときは、共有の一覧の右端「その他」から、とっとくをオンにしてください。</p>
-<h3>Instagram・TikTok</h3><p>共有したあと、とっとくアプリを開くと、スマホの中でその投稿の説明文を読み取って分けます。読み取れないときは、投稿の画面のスクショを共有してください。画像から読み取ります。</p>
-<h3>LINEから保存する</h3><p>LINE公式アカウント「とっとく」にリンクやスクショを送るだけでも保存できます。アプリの設定から連携すると、LINEで送ったものもアプリの一覧に入ります。</p>
-<h3>Androidの方・パソコンから見る（お試し版）</h3><p>とっとくはiPhoneアプリです。Androidの方とパソコンからは、<a href="app/">tottoku-app.jp/app</a> のお試し版をお使いください。登録なしでリンクを貼って試せますが、機能が限られ、アプリより使いにくいところがあります（投稿の「共有」からの保存、Instagram・TikTokの中身の自動読み取り、通知、旅程づくり、とっとく＋は、アプリだけの機能です）。LINEで保存している方は、LINEで「一覧」と送ると、お試し版で見るためのコードが届きます。</p>
-<h3 id="ext">パソコンで見ているページを保存する（Chrome）</h3><p><a href="extension/tottoku-chrome.zip">Chrome の拡張機能</a>を入れると、ツールバーのとっとくのボタン、または右クリックの「とっとくに保存」で、見ているページやリンクをそのまま保存できます。入れ方：ファイルを展開 → Chrome で <code>chrome://extensions</code> を開く → 右上の「デベロッパー モード」をオン →「パッケージ化されていない拡張機能を読み込む」で展開した「tottoku」フォルダを選ぶ。</p>
-<p>拡張機能を入れたくない方は、次のリンクをブックマークバーにドラッグしてください。押すと、見ているページを保存します：<a href="javascript:void(window.open('https://tottoku-app.jp/app/?save='+encodeURIComponent(location.href)))">とっとくに保存</a></p>
-<h3>分け方を直す</h3><p>保存を開いて、行く・作る・買う・観る・知るを押し直せます。直した分け方は、次からの仕分けに生かします。</p></div>
+<section>
+ <h2>保存して、そのままになっていませんか</h2>
+ <p class="sec-lead">SNSの保存は、たまる一方で見返さないことがほとんどです。</p>
+ <ul class="pains">
+  <li>保存したお店に、結局行っていない</li>
+  <li>レシピ動画を保存しても、材料を書き出すのが面倒</li>
+  <li>観たかった番組やチケットの発売日を忘れる</li>
+  <li>保存がSNSごとにばらばらで、探せない</li>
+ </ul>
+</section>
 
-<h2>よくある質問</h2>
-<div class="card"><h3>保存したものは、ほかの人に見えますか？</h3><p>見えません。あなたのアカウントだけが見られます。</p>
-<h3>投稿した人に、保存したことが伝わりますか？</h3><p>伝わりません。とっとくは、あなたが共有した投稿を読むだけで、SNSに書き込んだり通知したりしません。</p>
-<h3>お店の名前がまちがっています</h3><p>保存を開くと、地図の候補から選び直せます。「どれでもない」を選ぶと、店名だけを残します。</p>
-<h3>データを消したい</h3><p>保存はひとつずつ消せます。すべてのデータを消すときは、アプリの「設定」のいちばん下「アカウントを削除する」を押してください。LINEだけで使っている方は、下のお問い合わせ先にご連絡ください。</p></div>
+<section>
+ <h2>使い方は、共有するだけ</h2>
+ <p class="sec-lead">いつものSNSの「共有」ボタンから送ります。</p>
+ <ol class="steps">
+  <li><div><b>気になる投稿を見つける</b><span>Instagram・TikTok・X・YouTubeなど、いつも通りに見ていて大丈夫です。</span></div></li>
+  <li><div><b>共有から「とっとく」を選ぶ</b><span>投稿の共有ボタンを押して、とっとくを選びます。スクショやLINEから送ることもできます。</span></div></li>
+  <li><div><b>使えるかたちになって缶に入る</b><span>中身を読み取って、行く・作る・買う・観る・知るに分け、地図や買い物リスト、通知に作り直します。</span></div></li>
+ </ol>
+</section>
 
-<h2>お問い合わせ</h2>
-<p>不具合・ご要望は <a href="mailto:donpanillo@gmail.com?subject=%E3%81%A8%E3%81%A3%E3%81%A8%E3%81%8F%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">donpanillo@gmail.com</a> まで。お使いの機種と、どの投稿で起きたか（リンク）を書いていただけると早く直せます。</p>
-<footer><a href="./">サポート</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><p class="muted">とっとく 運営者　donpanillo@gmail.com</p></footer></main></body></html>
+<section id="features">
+ <h2>保存したあとに、できること</h2>
+ <p class="sec-lead">とっとくでできることを、22の場面で紹介します。画面はサンプルの投稿で作っています。</p>
+ <h3 class="cat">行く</h3><div class="strip"><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/go.jpg" data-src="demo/go.mp4" aria-label="行きたかった店が、地図に並ぶの画面"></video></div><figcaption><b>行きたかった店が、地図に並ぶ</b><span>InstagramやTikTokで保存したお店を、店名と場所を読み取って地図に並べます。いつか行きたい店が、今いる場所の近くで見つかります。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/open.jpg" data-src="demo/open.mp4" aria-label="おなかすいた。今あいてる店がすぐ出るの画面"></video></div><figcaption><b>おなかすいた。今あいてる店がすぐ出る</b><span>保存したお店の中から、今の時間にあいている店だけを出します。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/near.jpg" data-src="demo/near.mp4" aria-label="近くを通ったら、そっと教えてくれるの画面"></video></div><figcaption><b>近くを通ったら、そっと教えてくれる</b><span>保存したお店の近くに来たとき、通知で教えます。うっかり素通りしません。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/trip.jpg" data-src="demo/trip.mp4" aria-label="旅行の保存が、そのまま旅程にの画面"></video></div><figcaption><b>旅行の保存が、そのまま旅程に</b><span>旅行先で行きたい場所の保存を、日ごとの旅程にまとめます。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/event.jpg" data-src="demo/event.mp4" aria-label="チケット発売日、うっかり忘れないの画面"></video></div><figcaption><b>チケット発売日、うっかり忘れない</b><span>ライブやイベントの投稿から日付を読み取り、発売日や開催日の前に知らせます。</span></figcaption></figure></div><h3 class="cat">作る</h3><div class="strip"><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/cook.jpg" data-src="demo/cook.mp4" aria-label="レシピ動画が、材料と買い物リストにの画面"></video></div><figcaption><b>レシピ動画が、材料と買い物リストに</b><span>レシピの投稿から材料と分量、手順を書き出します。足りない材料は、そのまま買い物リストへ入れられます。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/cookmode.jpg" data-src="demo/cookmode.mp4" aria-label="料理中は、大きな文字で1手順ずつの画面"></video></div><figcaption><b>料理中は、大きな文字で1手順ずつ</b><span>作るときは、手順を1つずつ大きな文字で出します。タイマーも付いています。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/menu.jpg" data-src="demo/menu.mp4" aria-label="1週間の献立を、保存したレシピだけでの画面"></video></div><figcaption><b>1週間の献立を、保存したレシピだけで</b><span>保存したレシピから1週間の献立を組み、材料をまとめて買い物リストにします。</span></figcaption></figure></div><h3 class="cat">買う</h3><div class="strip"><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/buy.jpg" data-src="demo/buy.mp4" aria-label="欲しかったものの値下がりがわかるの画面"></video></div><figcaption><b>欲しかったものの値下がりがわかる</b><span>気になった服や雑貨の保存は、値段が下がったときにわかります。</span></figcaption></figure></div><h3 class="cat">観る</h3><div class="strip"><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/watch.jpg" data-src="demo/watch.mp4" aria-label="観たい作品を、観る日まで決められるの画面"></video></div><figcaption><b>観たい作品を、観る日まで決められる</b><span>観たい映画やドラマの保存に、観る日を決めて予定に入れられます。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/tv.jpg" data-src="demo/tv.mp4" aria-label="推しの出演番組、見逃さないの画面"></video></div><figcaption><b>推しの出演番組、見逃さない</b><span>番組の放送日を読み取り、放送の前に通知します。</span></figcaption></figure></div><h3 class="cat">知る</h3><div class="strip"><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/learn.jpg" data-src="demo/learn.mp4" aria-label="長い投稿も、3行でわかるの画面"></video></div><figcaption><b>長い投稿も、3行でわかる</b><span>長い説明の投稿や記事を、3行の要点にまとめます。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/ask.jpg" data-src="demo/ask.mp4" aria-label="「あのカフェどこだっけ」に答えてくれるの画面"></video></div><figcaption><b>「あのカフェどこだっけ」に答えてくれる</b><span>自分の保存の中から、話しかけるように聞いて探せます。</span></figcaption></figure></div><h3 class="cat">決める・記録する</h3><div class="strip"><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/shake.jpg" data-src="demo/shake.mp4" aria-label="迷ったら、缶を振るの画面"></video></div><figcaption><b>迷ったら、缶を振る</b><span>どこに行くか決められないときは、スマホを振ると保存の中から1つ選びます。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/done.jpg" data-src="demo/done.mp4" aria-label="行ったら、ハンコがたまるの画面"></video></div><figcaption><b>行ったら、ハンコがたまる</b><span>行った・作ったものに「とっといた」のハンコを押して、記録が残ります。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/recap.jpg" data-src="demo/recap.mp4" aria-label="今月やったことを、1枚の画像にの画面"></video></div><figcaption><b>今月やったことを、1枚の画像に</b><span>月ごとに、行った店や作った料理を1枚のふりかえり画像にまとめます。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/daily.jpg" data-src="demo/daily.mp4" aria-label="忘れたころに、缶から1枚届くの画面"></video></div><figcaption><b>忘れたころに、缶から1枚届く</b><span>前に保存したものを、忘れたころに1つずつ思い出させます。</span></figcaption></figure></div><h3 class="cat">見つける・いっしょに使う</h3><div class="strip"><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/discover.jpg" data-src="demo/discover.mp4" aria-label="近くで、みんながとっといている店の画面"></video></div><figcaption><b>近くで、みんながとっといている店</b><span>近くでほかの人がよく保存しているお店を見つけられます。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/together.jpg" data-src="demo/together.mp4" aria-label="行きたい所を、ふたりで1つのリストにの画面"></video></div><figcaption><b>行きたい所を、ふたりで1つのリストに</b><span>恋人や友だちと、行きたい所を1つのリストにまとめられます。</span></figcaption></figure></div><h3 class="cat">整理する・まとめて入れる</h3><div class="strip"><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/organize.jpg" data-src="demo/organize.mp4" aria-label="「渋谷の店は1つに」と頼むだけで整理の画面"></video></div><figcaption><b>「渋谷の店は1つに」と頼むだけで整理</b><span>ことばで頼むだけで、保存をリストに分けて整理します。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/screenshot.jpg" data-src="demo/screenshot.mp4" aria-label="スクショも、ちゃんと使える形にの画面"></video></div><figcaption><b>スクショも、ちゃんと使える形に</b><span>SNSを見ながら撮ったスクショからも、お店やレシピを読み取ります。</span></figcaption></figure><figure class="f"><div class="ph"><video muted playsinline loop preload="none" poster="poster/import.jpg" data-src="demo/import.mp4" aria-label="今までの保存も、まとめてお引っ越しの画面"></video></div><figcaption><b>今までの保存も、まとめてお引っ越し</b><span>これまでSNSに保存してきた投稿も、まとめてとっとくに移せます。</span></figcaption></figure></div>
+</section>
+
+<section>
+ <h2>SNSの保存との違い</h2>
+ <p class="sec-lead">ためておくだけの保存から、行く・作る・観るための保存へ。</p>
+ <table><thead><tr><th></th><th>SNSの保存</th><th>とっとく</th></tr></thead><tbody><tr><th scope="row">保存の場所</th><td>SNSごとにばらばら</td><td>ひとつにまとまる</td></tr><tr><th scope="row">分け方</th><td>自分でフォルダを作る</td><td>行く・作る・買う・観る・知るに自動で分ける</td></tr><tr><th scope="row">お店</th><td>投稿を開き直して店名を調べる</td><td>地図に並び、今あいてる店や近くの店がわかる</td></tr><tr><th scope="row">レシピ</th><td>動画を止めて材料を書き出す</td><td>材料が買い物リストに入る</td></tr><tr><th scope="row">番組・発売日</th><td>自分で覚えておく</td><td>前もって通知が来る</td></tr><tr><th scope="row">行ったあと</th><td>そのまま</td><td>ハンコと月のふりかえりで記録が残る</td></tr></tbody></table>
+</section>
+
+<section>
+ <h2>料金</h2>
+ <p class="sec-lead">無料で始められます。もっと便利にしたい方には「とっとく＋」があります。</p>
+ <div class="price">
+  <div><b>無料</b><span>0円</span></div>
+  <div><b>とっとく＋ ライト</b><span>月300円・年3,000円</span></div>
+  <div><b>とっとく＋ スタンダード</b><span>月600円・年6,000円</span></div>
+  <div><b>とっとく＋ たっぷり</b><span>月1,200円・年12,000円</span></div>
+ </div>
+ <p class="note">有料プランには7日間の無料お試しがあります。地図と動画の読み取り、近くに来たら通知、旅程の自動づくりなどは、とっとく＋で使えます。</p>
+</section>
+
+<section>
+ <h2>よくある質問</h2>
+ <details><summary>とっとくとは何ですか？</summary><p>とっとくは、Instagram・TikTok・X・YouTubeなどで保存した投稿を、使えるかたちに作り直すiPhoneアプリです。投稿を「共有」から送ると、中身を読み取って「行く・作る・買う・観る・知る」に分け、お店は地図に、レシピの材料は買い物リストに、番組や発売日は通知に変えます。</p></details><details><summary>SNSの保存機能と何が違いますか？</summary><p>SNSの保存は、そのSNSの中に投稿をためておくだけです。とっとくは、いろいろなSNSの保存を1か所にまとめたうえで、地図・買い物リスト・通知・旅程など、実際に行く・作る・観るための形に作り直します。</p></details><details><summary>無料で使えますか？</summary><p>無料で始められます。地図と動画の読み取り、近くに来たら通知、旅程の自動づくりなどは、有料の「とっとく＋」（月300円から、7日間の無料お試しあり）で使えます。</p></details><details><summary>どのSNSに対応していますか？</summary><p>Instagram、TikTok、X、YouTubeなど、「共有」ボタンがあるアプリやサイトから保存できます。スクショやLINEから送ることもできます。</p></details><details><summary>Androidでも使えますか？</summary><p>とっとくは今はiPhoneアプリです。Android版は準備中です。</p></details><details><summary>保存したものは、ほかの人に見えますか？</summary><p>見えません。自分で公開したリストを除き、保存はあなたのアカウントだけが見られます。</p></details><details><summary>投稿した人に、保存したことが伝わりますか？</summary><p>伝わりません。とっとくは、あなたが共有した投稿を読むだけで、SNSに書き込んだり通知したりしません。</p></details><details><summary>データを消したいときは？</summary><p>保存はひとつずつ消せます。すべてのデータを消すときは、アプリの「設定」のいちばん下「アカウントを削除する」を押してください。</p></details>
+ <p class="note">くわしい使い方は<a href="help/">使い方とサポート</a>のページにあります。</p>
+</section>
+</main>
+</div>
+
+<section class="end"><div class="w">
+ <img src="tin.svg" alt="">
+ <h2>保存したら、使えるかたちに。</h2>
+ <p>気になった投稿は、とっとくにしまっておきましょう。</p>
+ <a class="btn" href="https://apps.apple.com/jp/app/id6839922621">App Storeで「とっとく」を入れる（無料）</a>
+</div></section>
+<footer><div class="w">
+ <p><a href="help/">使い方とサポート</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><a href="https://x.com/tottokuapp">X</a><a href="https://www.instagram.com/tottokuapp/">Instagram</a></p>
+ <p>お問い合わせ：<a href="mailto:donpanillo@gmail.com">donpanillo@gmail.com</a><br>とっとく 運営：DonPanillo</p>
+</div></footer>
+
+<script>
+(function(){
+ var vs=document.querySelectorAll('video[data-src]');
+ if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.src=v.dataset.src;});return;}
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;
+  if(en.isIntersecting){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  else if(v.src){v.pause();}
+ });},{threshold:0.5});
+ vs.forEach(function(v){io.observe(v);});
+})();
+</script>
+</body>
+</html>
