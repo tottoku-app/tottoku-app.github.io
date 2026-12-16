@@ -1089,7 +1089,7 @@ async function renderLists() {
   const m = $("main");
   if (!S.lists) {
     m.innerHTML = '<p class="muted">読み込んでいます…</p>';
-    const { data } = await sb.from("lists").select("id, title, color, is_public, invite_code, owner_id, list_items(count)").order("created_at", { ascending: false });
+    const { data } = await sb.from("lists").select("id, title, color, is_public, invite_code, public_code, owner_id, list_items(count)").order("created_at", { ascending: false });
     S.lists = data ?? [];
     if (S.view !== "lists") return;
   }
@@ -1116,7 +1116,7 @@ async function renderListItems() {
   const items = (data ?? []).filter((x) => x.saves);
   for (const it of items) S.extra[it.saves.id] = it.saves; // 共有リストの他の人の保存も開けるように
   const mine = l.owner_id === S.me.profileId;
-  const share = `https://tottoku-app.jp/l/?code=${encodeURIComponent(l.invite_code)}`;
+  const share = `https://tottoku-app.jp/l/?code=${encodeURIComponent(l.is_public && l.public_code ? l.public_code : l.invite_code)}`; // 公開中は公開リンク、そうでなければ招待リンク（監査29）
   $("lv").innerHTML = `<div class="box" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <span class="sw" style="background:${esc(l.color)};width:16px;height:16px"></span><b style="font-size:18px;flex:1">${esc(l.title)}</b>
       <button class="btn out sm" id="cp">共有リンクをコピー</button>${mine ? `<button class="btn danger sm" id="dl">リストを消す</button>` : ""}</div>
