@@ -35,6 +35,18 @@ fetch(API + "?code=" + encodeURIComponent(code)).then(r => r.ok ? r.json() : Pro
   const desc = l.description ? `<p>${esc(l.description)}</p>` : "";
   const meta = [`${l.items.length}件`, l.copies ? `${l.copies}人がとっといた` : "", l.members > 1 ? `${l.members}人で作っています` : ""].filter(Boolean).join("・");
   document.getElementById("root").innerHTML = `<h1>${esc(l.title)}</h1>${by}${desc}<p class="muted">${meta}</p>${items || '<p class="muted">まだ何もありません</p>'}`;
-  if (l.isPublic) document.getElementById("open").textContent = "このリストをまるごと、とっとく";
+  if (l.isPublic) {
+    document.getElementById("open").textContent = "このリストをまるごと、とっとく";
+    const help = document.createElement("details");
+    help.innerHTML = '<summary style="padding:12px 0;cursor:pointer">初めて使う方へ</summary><p>インストール後にこのページに戻って「このリストをまるごと、とっとく」を押してください。</p><button type="button" style="min-height:44px;font:inherit">公開リンクをコピー</button><p role="status" class="muted"></p>';
+    help.querySelector("button").onclick = async () => {
+      const status = help.querySelector("[role=status]");
+      try {
+        await navigator.clipboard.writeText(location.origin + location.pathname + "?code=" + encodeURIComponent(code));
+        status.textContent = "コピーしました。アプリの「じぶん」→「自分のリスト・ふたりのリスト」で、下の入力欄に貼って開けます。";
+      } catch { status.textContent = "コピーできませんでした。ブラウザの共有からリンクをコピーしてください。"; }
+    };
+    document.querySelector("#root h1").after(help);
+  }
 }).catch(() => { document.getElementById("root").innerHTML = '<h1>リストが見つかりません</h1><p class="muted">リンクがまちがっているか、消されたリストです。</p>'; });
 </script></body></html>
