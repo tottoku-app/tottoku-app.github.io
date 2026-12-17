@@ -5,7 +5,7 @@
 - 公式サイト: https://tottoku-app.jp/
 - App Store: https://apps.apple.com/jp/app/id6839922621
 - 使い方とサポート: https://tottoku-app.jp/help/
-- 開発・運営: DonPanillo（お問い合わせ donpanillo@gmail.com）
+- 開発・運営: DonPanillo（お問い合わせ support@tottoku-app.jp）
 - SNS: X・Instagram・TikTok・Threads（@tottokuapp）
 
 ## 使い方
