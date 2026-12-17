@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>とっとく リスト</title>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>とっとく リスト</title>
 <link rel="icon" href="../icon.png"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 body{font-family:"Zen Kaku Gothic New",-apple-system,"Hiragino Sans",sans-serif;background:#F5F4F0;color:#1A1A1E;margin:0}
@@ -22,19 +22,41 @@ const CAT = { go:["行く","#FFEDD5","#9A3412"], cook:["作る","#DCFCE7","#1665
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const code = new URLSearchParams(location.search).get("code") || "";
 document.getElementById("open").href = "tottoku://list?code=" + encodeURIComponent(code);
-const maps = (p) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([p.name, p.address].filter(Boolean).join(" ")) + (p.google_place_id ? "&query_place_id=" + p.google_place_id : "");
+const maps = (p) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([p.name, p.address].filter(Boolean).join(" ")) + (p.google_place_id ? "&query_place_id=" + encodeURIComponent(p.google_place_id) : "");
 fetch(API + "?code=" + encodeURIComponent(code)).then(r => r.ok ? r.json() : Promise.reject()).then((l) => {
   document.title = l.title + "｜とっとく";
   const items = l.items.map((s) => `<div class="item">
     <div>${(s.categories||[]).map(c => CAT[c] ? `<span class="tag" style="background:${CAT[c][1]};color:${CAT[c][2]}">${CAT[c][0]}</span>` : "").join("")}</div>
     <b>${esc(s.title)}</b>${s.note ? `<div class="muted">${esc(s.note)}</div>` : ""}
     ${(s.places||[]).map(p => `<div class="place"><span>${esc(p.name)}<br><span class="muted">${esc((p.address||"").replace(/^日本、?/,""))}</span></span><a href="${maps(p)}">地図</a></div>`).join("")}
-    ${s.source_url ? `<div style="margin-top:8px"><a class="muted" href="${esc(s.source_url)}">元の投稿</a></div>` : ""}
+    ${/^https?:\/\//i.test(s.source_url || "") ? `<div style="margin-top:8px"><a class="muted" href="${esc(s.source_url)}">元の投稿</a></div>` : ""}
   </div>`).join("");
   const by = l.by || l.handle ? `<p class="muted">作った人：${esc(l.by || "")}${l.handle ? ` <a href="https://www.instagram.com/${encodeURIComponent(l.handle.replace(/^@/, ""))}/" rel="noopener">@${esc(l.handle.replace(/^@/, ""))}</a>` : ""}</p>` : "";
+  const profile = l.isPublic && by ? '<section aria-label="作った人">'+by+'<a class="muted" href="tottoku://list?code='+encodeURIComponent(code)+'">アプリでこのリストをフォローする</a></section>' : by;
   const desc = l.description ? `<p>${esc(l.description)}</p>` : "";
   const meta = [`${l.items.length}件`, l.copies ? `${l.copies}人がとっといた` : "", l.members > 1 ? `${l.members}人で作っています` : ""].filter(Boolean).join("・");
-  document.getElementById("root").innerHTML = `<h1>${esc(l.title)}</h1>${by}${desc}<p class="muted">${meta}</p>${items || '<p class="muted">まだ何もありません</p>'}`;
+  document.getElementById("root").innerHTML = `<h1>${esc(l.title)}</h1>${profile}${desc}<p class="muted">${meta}</p>${items || '<p class="muted">まだ何もありません</p>'}`;
+  if (l.isPublic && location.hash === "#vote" && l.items.length >= 2) {
+    const prompt = document.createElement("p");
+    prompt.textContent = "どれがいい？ 候補を選んで、元のトークに返そう。集計や投票の保存はありません。";
+    document.querySelector("#root h1").after(prompt);
+    document.querySelectorAll("#root .item").forEach((card,i)=>{
+      const reply = document.createElement("button");
+      reply.textContent = "これがいいと返信";
+      reply.style.cssText = "background:#1F4A3C;color:#F6EFE1;border:0;border-radius:24px;padding:12px 20px;margin-top:12px;font-size:15px";
+      const text = "「"+l.title+"」なら、"+(i+1)+"番の「"+l.items[i].title+"」がいい！";
+      reply.onclick = async ()=>{
+        try {
+          if(navigator.share){ await navigator.share({text}); return; }
+          await navigator.clipboard.writeText(text);
+          reply.textContent = "コピーしました。トークに貼り付けてね";
+        } catch(e) {
+          if(e.name !== "AbortError") reply.textContent = text;
+        }
+      };
+      card.append(reply);
+    });
+  }
   if (l.isPublic) {
     document.getElementById("open").textContent = "このリストをまるごと、とっとく";
     const help = document.createElement("details");
