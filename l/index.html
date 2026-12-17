@@ -36,15 +36,15 @@ fetch(API + "?code=" + encodeURIComponent(code)).then(r => r.ok ? r.json() : Pro
   const desc = l.description ? `<p>${esc(l.description)}</p>` : "";
   const meta = [`${l.items.length}件`, l.copies ? `${l.copies}人がとっといた` : "", l.members > 1 ? `${l.members}人で作っています` : ""].filter(Boolean).join("・");
   document.getElementById("root").innerHTML = `<h1>${esc(l.title)}</h1>${profile}${desc}<p class="muted">${meta}</p>${items || '<p class="muted">まだ何もありません</p>'}`;
-  if (l.isPublic && location.hash === "#vote" && l.items.length >= 2) {
+  if (l.isPublic && location.hash === "#vote" && l.items.length >= 1) {
     const prompt = document.createElement("p");
-    prompt.textContent = "どれがいい？ 候補を選んで、元のトークに返そう。集計や投票の保存はありません。";
+    prompt.textContent = l.items.length===1?"一緒に行く？ アプリなしで元のトークに返信できます。":"どれがいい？ 候補を選んで、元のトークに返そう。集計や投票の保存はありません。";
     document.querySelector("#root h1").after(prompt);
     document.querySelectorAll("#root .item").forEach((card,i)=>{
       const reply = document.createElement("button");
-      reply.textContent = "これがいいと返信";
+      reply.textContent = l.items.length===1?"「行きたい！」と返信":"これがいいと返信";
       reply.style.cssText = "background:#1F4A3C;color:#F6EFE1;border:0;border-radius:24px;padding:12px 20px;margin-top:12px;font-size:15px";
-      const text = "「"+l.title+"」なら、"+(i+1)+"番の「"+l.items[i].title+"」がいい！";
+      const text = l.items.length===1?"「"+l.items[i].title+"」行きたい！":"「"+l.title+"」なら、"+(i+1)+"番の「"+l.items[i].title+"」がいい！";
       reply.onclick = async ()=>{
         try {
           if(navigator.share){ await navigator.share({text}); return; }
