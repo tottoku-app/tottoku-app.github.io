@@ -7,7 +7,7 @@ p,li{font-size:15px}.muted{color:#5F6068;font-size:13px}a{color:#1A1A1E}
 .card{background:#fff;border:1px solid #E4E2DC;border-radius:16px;padding:18px 20px;margin:14px 0}
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.cats span{font-weight:700;font-size:13px;border-radius:8px;padding:2px 10px}
 footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{margin-right:16px;font-size:14px}
-</style></head><body><main><a class="brand" href="./"><img src="icon.png" alt=""><b>とっとく</b></a>
+</style></head><body><main id="japanese"><a href="?lang=en" lang="en">English</a><a class="brand" href="./"><img src="icon.png" alt=""><b>とっとく</b></a>
 
 <h1>利用規約</h1>
 <p class="muted">2026年11月27日 制定・2026年11月29日 改定</p>
@@ -53,4 +53,34 @@ footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{ma
 
 <h3>11. お問い合わせ先</h3>
 <p>とっとく 運営者　support@tottoku-app.jp</p>
-<footer><a href="./">サポート</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><p class="muted">とっとく 運営者　support@tottoku-app.jp</p></footer></main></body></html>
+<footer><a href="./">サポート</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><p class="muted">とっとく 運営者　support@tottoku-app.jp</p></footer></main><main lang="en" id="english" hidden><a class="brand" href="./"><img src="icon.png" alt=""><b>Tottoku</b></a><a href="terms.html" lang="ja">日本語原文</a><h1>Terms of Use</h1><p class="muted">English translation of the Japanese text</p>
+<p>Effective November 27, 2026 · Revised November 29, 2026</p>
+<p>These terms govern your use of Tottoku. By using the app, you agree to them.</p>
+<h2>1. What the app does</h2>
+<p>Tottoku reads social posts and images you share or send, organizes them with AI and saves them for you to revisit.</p>
+<h2>2. Saved content</h2>
+<p>Copyright and other rights remain with the respective creators. Save content only for your own private reference. Do not publish or distribute it without permission.</p>
+<h2>3. Prohibited uses</h2>
+<ul><li>Violating the law, public order or standards of decency.</li><li>Infringing anyone’s rights or privacy.</li><li>Overloading or misusing the app or servers.</li><li>Repurposing the app commercially without the operator’s permission.</li><li>Including abusive, discriminatory, violent, sexual or unlawful content or impersonation in public lists, names or descriptions.</li></ul>
+<p>Report inappropriate content using the report option on the list or the contact below. After review, the operator aims to remove content that violates these terms or suspend the poster’s publishing privileges within 24 hours.</p>
+<h2>4. AI results</h2>
+<p>AI and map matching generate categories, places, ingredients and other details automatically and can make mistakes. Check opening hours, deadlines, prices and other details against the original post or official information before heading out or buying.</p>
+<h2>5. Social platforms</h2>
+<p>Instagram, TikTok, X, YouTube and LINE do not provide or endorse Tottoku. Changes to their services may prevent the app from reading posts.</p>
+<h2>6. Tottoku+ subscriptions</h2>
+<p>Tottoku+ renews automatically. The price shown in the App Store for your country or region applies. For Japan, the Japanese terms list these tax-inclusive prices in yen, monthly or yearly respectively. Light costs ¥300 or ¥3,000, Standard ¥600 or ¥6,000, and Max (たっぷり) ¥1,200 or ¥12,000. Approximate monthly allowances for map matching and video processing and availability of automatic X likes imports vary by plan.</p>
+<p>First-time subscribers may qualify for a seven-day free trial. It converts to a paid subscription unless canceled at least 24 hours before the trial ends. Your Apple ID is charged. Subscriptions renew for the same period at the same price unless canceled at least 24 hours before the period ends.</p>
+<p>To cancel, open Settings on your iPhone, select your Apple ID, then Subscriptions. Access continues until the end of the current period. Apple’s refund rules apply. We will announce price or service changes in the app in advance.</p>
+<h2>7. Changes and suspension</h2><p>The operator may change the app or stop providing it.</p>
+<h2>8. Liability</h2><p>The operator is not liable for damage arising from use of the app except in cases of intentional misconduct or gross negligence by the operator.</p>
+<h2>9. Changes to these terms</h2><p>Changes will be announced here and in the app.</p>
+<h2>10. Governing law</h2><p>Japanese law governs these terms.</p>
+<h2>11. Contact</h2>
+<p>Tottoku operator · <a href="mailto:support@tottoku-app.jp">support@tottoku-app.jp</a></p><footer><a href="privacy.html?lang=en">Privacy Policy</a><a href="terms.html?lang=en">Terms of Use</a></footer></main><script>
+if(new URLSearchParams(location.search).get('lang')==='en'){
+  document.getElementById('japanese').hidden=true;
+  document.getElementById('english').hidden=false;
+  document.documentElement.lang='en';
+  document.title='Tottoku · '+document.querySelector('#english h1').textContent;
+}
+</script></body></html>

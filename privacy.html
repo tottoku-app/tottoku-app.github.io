@@ -7,10 +7,10 @@ p,li{font-size:15px}.muted{color:#5F6068;font-size:13px}a{color:#1A1A1E}
 .card{background:#fff;border:1px solid #E4E2DC;border-radius:16px;padding:18px 20px;margin:14px 0}
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.cats span{font-weight:700;font-size:13px;border-radius:8px;padding:2px 10px}
 footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{margin-right:16px;font-size:14px}
-</style></head><body><main><a class="brand" href="./"><img src="icon.png" alt=""><b>とっとく</b></a>
+</style></head><body><main id="japanese"><a href="?lang=en" lang="en">English</a><a class="brand" href="./"><img src="icon.png" alt=""><b>とっとく</b></a>
 
 <h1>プライバシーポリシー</h1>
-<p class="muted">2026年11月27日 制定・2026年12月19日 改定</p>
+<p class="muted">2026年11月27日 制定・2026年12月22日 改定</p>
 <p>とっとく（以下「本アプリ」）の運営者は、利用者の情報を次のとおり取り扱います。</p>
 
 <h3>1. 集める情報</h3>
@@ -25,7 +25,7 @@ footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{ma
 </ul>
 <p>氏名・メールアドレス・電話番号・位置情報の記録は集めません。地図で現在地を表示するとき、「近くに来たら知らせる」を使うときは、端末の中だけで使います。お店の看板・外観を撮って保存するとき・音声メモを保存するときは、その場所の近くの店と照合するために、また保存したお店までの歩き・電車の時間を出すときは、その時間を調べるために、現在地をサーバーと Google Maps Platform に送りますが、記録はしません。予定をカレンダーに入れるときは、端末のカレンダーに直接書き込み、カレンダーの中身は読みません。投稿の画像のうち1枚は、元の画像の住所が数日で使えなくなるため、一覧の表示用に写して保管します（保存用のスクショは一覧用に複製しません）。</p>
 <p><b>見つける（みんなの数）</b>：「見つける」では、近くのお店のうち<b>3人以上</b>の利用者がとっといたお店だけを、人数として表示します。だれがとっといたかは表示しません。また、あなたと同じお店をとっといた利用者たち（3人以上）がほかにとっといているお店を「好みが近い人に人気」として表示します。ここでも個人は分かりません。この数に入れたくない場合は、設定の「みんなの数に入れる」をオフにしてください。「見つける」で現在地を使うときは、近くを探すためにサーバーと Google Maps Platform に送りますが、記録はしません。</p>
-<p><b>スクショの自動チェック</b>：設定でオンにした場合だけ、アプリを開いたときに前回以降に撮ったスクショを端末の中で探し、1枚ずつ縮小してサーバーに送り、AIが読みます。お店・レシピ・商品・予定が写っていないものは、保存せずにその場で消します。オフにするといつでも止まります。</p>
+<p><b>スクショの自動チェック</b>：今は止めています。使えるときに、設定でオンにした場合だけ、アプリを開いたときに前回以降に撮ったスクショを端末の中で探し、1枚ずつ縮小してサーバーに送り、AIが読みます。お店・レシピ・商品・予定が写っていないものは、保存せずにその場で消します。オフにするといつでも止まります。</p>
 <p><b>値下がりのお知らせ・苦手なもの</b>：値段を見張るように選んだ商品は、その商品ページのリンクと値段を保管し、1日1回まで値段を確かめます。設定に入れた「苦手なもの・アレルギー」は、レシピの注意・献立・材料の置き換えにだけ使います。</p>
 
 <p><b>開発者にひとこと</b>：送信を選んだときに画面の種類、選択した項目、入力した本文、受付時刻と重複を防ぐための送信番号を記録します。画像の報告と読みものの評価はタップで送信されます。投稿や検索語を自動で添付することはありません。元投稿の公開URL、期待した内容、実際の表示内容を任意で加えた場合は本文に含めて記録します。URLや画像から個人がわかる場合があります。非公開・招待リンクや個人情報は送らないでください。送信にはアプリの認証を使いますが、回答に利用者IDを記録しません。連投防止のため日別の識別値と件数を別に管理し、翌日の定期処理で消します。本文には個人情報を書かないでください。</p>
@@ -58,12 +58,14 @@ footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{ma
 <li><b>Expo</b>（650 Industries, Inc.）：アプリの配信・更新と、通知の送信に使います。</li>
 <li><b>RevenueCat</b>（RevenueCat, Inc.）：とっとく＋の購入の状態を確かめるために、名前のない利用者IDと購入の記録を送ります。</li>
 <li><b>楽天ウェブサービス</b>（楽天グループ株式会社）：買い物の保存で、商品名とブランド名を送り、楽天市場の商品と価格を調べます（値下がりのお知らせに使います）。</li>
-<li><b>Apple</b>（Apple Inc.）：Appleでログインする場合のログインと、とっとく＋のお支払いに使います。</li>
+<li><b>Yahoo!ショッピング</b>（LINEヤフー株式会社）：商品名とブランド名を送り、商品と価格を調べます。</li>
+<li><b>Apple</b>（Apple Inc.）：Appleでログインする場合のログインと、とっとく＋のお支払いに使います。旅程で移動時間を出すときは、となり合う2か所の位置をAppleのマップに送ります。</li>
 </ul>
 
 <h3>5. 解析・広告</h3>
-<p>利用状況の解析ツールや、画面に表示する広告は使っていません。アプリを開いた日付と、機能ごとに使われた回数（例：「やった」のスワイプが1日に何回あったか）だけを記録し、アプリをよくするために使います。使われた回数は日ごとの合計だけを残し、だれが使ったか・何をとっといたかとは結びつけません。外部には送りません。</p>
-<p>買い物の保存には、楽天市場・Amazonの商品リンクを表示することがあります。これらのリンクにはアフィリエイト（成果報酬型広告）が含まれ、リンク先で購入されると運営者が紹介料を受け取ることがあります。価格は変わりません。リンクを開いたあとの情報の扱いは、楽天グループ株式会社・Amazonの方針に従います。</p>
+<p>アプリを開いた日付と、機能ごとに使われた回数（例：「やった」のスワイプが1日に何回あったか）だけを記録し、アプリをよくするために使います。使われた回数は日ごとの合計だけを残し、だれが使ったか・何をとっといたかとは結びつけません。</p>
+<p>商品を探すときは、表示された品名やブランドなどの検索語が、選んだお店や検索サービスに渡ります。贈る相手の名前や連絡先は入力しないでください。購入先を開く操作の集計には、品名、リンク、保存の識別子を含めません。</p>
+<p>これまでに配信した版では、楽天市場・Amazonの商品リンクにアフィリエイト（成果報酬型広告）が含まれ、リンク先で購入されると運営者が紹介料を受け取ることがあります。価格は変わりません。リンクを開いたあとの情報の扱いは、各サービスの方針に従います。</p>
 <p>とっとくは、Amazon.co.jpを宣伝しリンクすることによってサイトが紹介料を獲得できる手段を提供することを目的に設定されたアフィリエイトプログラムである、Amazonアソシエイト・プログラムの参加者です。</p>
 
 <h3>6. 保存の期間と削除</h3>
@@ -78,4 +80,58 @@ footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{ma
 
 <h3>9. お問い合わせ先</h3>
 <p>とっとく 運営者　support@tottoku-app.jp</p>
-<footer><a href="./">サポート</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><p class="muted">とっとく 運営者　support@tottoku-app.jp</p></footer></main></body></html>
+<footer><a href="./">サポート</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><p class="muted">とっとく 運営者　support@tottoku-app.jp</p></footer></main><main lang="en" id="english" hidden><a class="brand" href="./"><img src="icon.png" alt=""><b>Tottoku</b></a><a href="privacy.html" lang="ja">日本語原文</a><h1>Privacy Policy</h1><p class="muted">English translation of the Japanese text</p>
+<p>Effective November 27, 2026 · Revised December 22, 2026</p>
+<p>This policy describes how the operator of Tottoku handles your information.</p>
+<h2>1. Information we collect</h2>
+<ul><li>Links, captions and images such as screenshots you share or send to save.</li>
+<li>AI-generated titles, summaries, categories, places, ingredients and products, and place information matched on a map.</li>
+<li>Corrections, notes, shopping lists, visit and completion marks, scheduled dates and star ratings you enter.</li>
+<li>Recordings and transcripts if you use voice notes.</li>
+<li>An anonymous user ID, an Apple-issued user ID if you sign in with Apple, a device key for sharing (only a transformed value is stored on the server), a browser user ID if you connect the web version, and a device notification ID with the language you use, so notifications arrive in that language.</li>
+<li>Your Tottoku+ purchase status, such as active or expired. Apple handles payment information and the operator does not receive it.</li>
+<li>Your LINE user ID, messages and images if you use the official LINE account.</li></ul>
+<p>We do not collect names, email addresses, phone numbers or location histories. Showing your location on a map and nearby reminders use your location on your device. To match nearby places when you save a storefront photo or a voice note, or calculate walking or train times to a saved place, we send your location to our server and Google Maps Platform without recording it. We write events directly to your calendar without reading its contents. Because original image URLs can expire within days, we keep a copy of one post image for list display. We do not duplicate submitted screenshots for that purpose.</p>
+<p><strong>Discover.</strong> We show counts for nearby places saved by at least three users without identifying them. We also show other places saved by people with similar tastes when at least three people saved the same place as you. Turn off participation in community counts in Settings to opt out. Discover sends your location to our server and Google Maps Platform for nearby searches without recording it.</p>
+<p><strong>Automatic screenshot checks.</strong> This feature is currently paused. When available and enabled in Settings, opening the app looks on your device for screenshots taken since the last check, resizes each one and sends it to the server for AI processing. We immediately discard those without a place, recipe, product or event. Turn the setting off at any time.</p>
+<p><strong>Price alerts and dietary preferences.</strong> We store watched product links and prices and check prices up to once a day. We use dislikes and allergies only for recipe warnings, meal planning and ingredient substitutions.</p>
+<p><strong>Feedback.</strong> When you send feedback, we record the screen type, choices, message, receipt time and a submission number to prevent duplicates. Image reports and reading ratings are sent by tapping. Posts and search terms are never attached automatically. A public post URL, expected result or actual result you add becomes part of your message. URLs and images may identify people. Do not include personal information, private links or invitations. We authenticate submissions without recording a user ID in the response. We keep daily identifiers and counts separately to prevent repeated submissions and delete them in the next day’s scheduled job.</p>
+<p><strong>Optional screenshot.</strong> We encrypt one edited image you confirm on your device before sending it. We do not send the original file. Operations staff review it privately to investigate problems. Crop or cover personal information before sending. Attachments expire 30 days after receipt and are deleted by a scheduled job after expiry.</p>
+<p><strong>Report updates.</strong> If requested, a receipt key stays on your device and a verification hash on our server. You can check progress on that device for 90 days from submission and opt out separately for each report.</p>
+<h2>2. Purposes</h2><p>We use this information only to process, organize and display saves in lists, maps and shopping lists, improve classification using your corrections for your own future saves, respond to inquiries, aggregate feedback, improve features and investigate issues. We do not use it for advertising or other purposes.</p>
+<h2>3. Reading posts</h2><p>We read posts you share or send. For Instagram, TikTok and Facebook, your phone opens only the specific shared post to read its caption. We do not access following or saved lists without permission. The following exceptions require your authorization through the service’s login screen.</p>
+<ul><li>X bookmark imports read bookmarked post IDs once and immediately revoke the authorization after use.</li>
+<li>If connected in Settings, we periodically read YouTube and X likes to save new items. We read only the list and public text. We do not post, comment or send messages. Connection credentials stay on the server and are deleted immediately on disconnection or account deletion. You can also revoke access in <a href="https://myaccount.google.com/permissions">Google Account connections</a> or X’s connected apps settings.</li></ul>
+<p>Our use of YouTube API data follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including Limited Use requirements. Using YouTube features constitutes agreement to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
+<p>When you share a family shopping list, anyone with its link can view, check and add items without the app or a login. Stopping sharing invalidates the old link.</p>
+<h2>4. Services that receive information</h2>
+<ul><li><strong>Supabase, Inc.</strong> hosts saved data in Tokyo and handles login.</li>
+<li><strong>Anthropic, PBC</strong> receives captions and images for AI classification and, if applicable, folder names and descriptions to match your folders. AI search and organization may send titles, summaries and tags. Data is used only for those tasks. Turn off AI reading in Settings to save links without sending content to AI.</li>
+<li><strong>Google Gemini API (Google LLC)</strong> receives videos when captions are insufficient to extract speech and visible text, and voice recordings for transcription.</li>
+<li><strong>Google Maps Platform (Google LLC)</strong> receives place names and areas for matching, the place ID and language when you open a place in another language, and your location and destination for travel times.</li>
+<li><strong>Notion Labs, Inc.</strong> receives titles, categories, places, notes, plans and completion status on your chosen page only if you connect the export feature. The server alone keeps the connection key and deletes it on disconnection.</li>
+<li><strong>AI services you connect</strong> such as ChatGPT, Claude, Muse or Gemini can read titles, summaries, notes, tags, locations, plans and recipes and, at your request, add saves, edit notes or plans and add shopping items only after you generate a connection URL in Settings and paste it into that AI service. Its privacy policy applies. The URL is a key. We store only an irreversible hash. Disconnecting in Settings disables it immediately.</li>
+<li><strong>X API (X Corp.) and YouTube Data API (Google LLC)</strong> receive shared post IDs to retrieve public text. If connected, we read likes as authorized. <a href="https://policies.google.com/privacy">Google’s privacy policy</a> applies to YouTube data.</li>
+<li><strong>LINE (LY Corporation)</strong> handles messages with the official account.</li>
+<li><strong>Expo (650 Industries, Inc.)</strong> distributes and updates the app and delivers notifications.</li>
+<li><strong>RevenueCat, Inc.</strong> receives an anonymous ID and purchase history to verify Tottoku+ status.</li>
+<li><strong>Rakuten Web Service (Rakuten Group, Inc.)</strong> receives product and brand names to look up products and prices on Rakuten Ichiba for price alerts.</li>
+<li><strong>Yahoo! Shopping (LY Corporation)</strong> receives product and brand names to look up products and prices.</li>
+<li><strong>Apple Inc.</strong> handles Sign in with Apple and Tottoku+ payments. Apple Maps receives the locations of two stops on your plan to show travel times.</li></ul>
+<h2>5. Analytics and advertising</h2><p>We record dates the app opens and feature use counts to improve the app. Only daily aggregate usage counts are kept, without linking them to individuals or saved items.</p>
+<p>Product searches send search terms such as names and brands to the selected merchant or search service. Do not enter gift recipients’ names or contact details. Counts of visits to merchants exclude product names, links and save IDs.</p>
+<p>Previously released versions may include affiliate links to Rakuten Ichiba or Amazon. We may earn a commission if you buy something through one of these links, at no extra cost to you. Each service’s policies apply after you follow a link.</p>
+<p>Tottoku is a participant in the Amazon Associates Program, an affiliate program designed to provide a way for sites to earn commissions by advertising and linking to Amazon.co.jp.</p>
+<h2>6. Retention and deletion</h2><p>Anonymous feedback is not linked to users, so deleting an account does not erase it. A daily process deletes it after 90 days from receipt. Anonymous aggregate results remain.</p>
+<p>Other data stays until you delete it. Delete individual saves in the app or browser, or erase all data immediately using Delete account in Settings. If you cannot use the app, for example if you use only LINE, contact us below. After verification we will delete the data within 30 days.</p>
+<h2>7. Children</h2><p>We do not knowingly collect information from children under 13.</p>
+<h2>8. Changes</h2><p>We will announce changes here and in the app.</p>
+<h2>9. Contact</h2>
+<p>Tottoku operator · <a href="mailto:support@tottoku-app.jp">support@tottoku-app.jp</a></p><footer><a href="privacy.html?lang=en">Privacy Policy</a><a href="terms.html?lang=en">Terms of Use</a></footer></main><script>
+if(new URLSearchParams(location.search).get('lang')==='en'){
+  document.getElementById('japanese').hidden=true;
+  document.getElementById('english').hidden=false;
+  document.documentElement.lang='en';
+  document.title='Tottoku · '+document.querySelector('#english h1').textContent;
+}
+</script></body></html>
