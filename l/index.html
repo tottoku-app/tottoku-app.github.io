@@ -1,55 +1,93 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>とっとく リスト</title>
-<link rel="icon" href="../icon.png"><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#1F4A3C"><title>とっとく リスト</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="とっとく"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="リストが届いています · A list for you"><meta property="og:description" content="アプリがなくても、このまま見られます。 Opens without the app."><meta property="og:image" content="https://tottoku-app.jp/og-list.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script data-app>/* iPhoneの上に出る、標準のアプリの案内。入れている人は、このリストがそのまま開く */
+document.write('<meta name="apple-itunes-app" content="app-id=6839922621, app-argument=https://tottoku-app.jp/l/?code='+(new URLSearchParams(location.search).get("code")||"").replace(/[^\w-]/g,"")+'">')</script>
+<link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-body{font-family:"Zen Kaku Gothic New",-apple-system,"Hiragino Sans",sans-serif;background:#F5F4F0;color:#1A1A1E;margin:0}
-main{max-width:640px;margin:0 auto;padding:24px 18px 120px}
-h1{font-size:24px;font-weight:900;margin:8px 0 2px;line-height:1.4}.muted{color:#5F6068;font-size:13px}
-.item{background:#fff;border:1px solid #E4E2DC;border-radius:16px;padding:14px 16px;margin:10px 0}
-.item b{font-size:16px}.tag{display:inline-block;font-weight:700;font-size:12px;border-radius:6px;padding:0 7px;margin-right:4px}
-.place{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #E4E2DC;margin-top:10px;padding-top:10px;font-size:14px}
-.place a{flex:none;text-decoration:none;font-weight:700;font-size:12px;color:#fff;background:#1A1A1E;border-radius:10px;padding:6px 10px}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#F5F4F0;border-top:1px solid #E4E2DC;padding:12px 18px 24px}
-.bar a{display:block;max-width:640px;margin:0 auto;text-align:center;background:#1A1A1E;color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:15px}
-.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:#1A1A1E;font-weight:900}.brand img{width:32px;height:32px;border-radius:8px}
+*{box-sizing:border-box}body{font-family:"Zen Maru Gothic",-apple-system,"Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:500;background:#1F4A3C;color:#F6EFE1;margin:0;line-height:1.6;-webkit-text-size-adjust:100%}
+main{max-width:600px;margin:0 auto;padding:20px 20px calc(168px + env(safe-area-inset-bottom))}
+a{color:inherit}button{font:inherit;color:inherit}
+h1{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;font-size:26px;line-height:1.45;margin:20px 0 6px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.muted{color:#B7C7BD;font-size:13px;margin:0}
+.brand{display:inline-flex;gap:10px;align-items:center;min-height:44px;text-decoration:none;font-family:"Dela Gothic One",sans-serif;font-size:17px}.brand img{width:44px;height:auto}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#1F4A3C;border-top:1px solid #3E6B5B;padding:12px 20px calc(8px + env(safe-area-inset-bottom))}
+.bar>*{max-width:560px;margin:0 auto}
+.main{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:25px;background:#F6EFE1;color:#1F4A3C;text-decoration:none;font-weight:900;font-size:16px}
+.text{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;font-weight:700;text-decoration:none}
+.item{background:#285646;border-radius:18px;padding:16px;margin:12px 0}.item h2{font-size:17px;line-height:1.5;font-weight:900;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.cats{display:flex;gap:10px;margin:0 0 2px;font-size:13px;font-weight:900}.note{margin:4px 0 0;font-size:14px;color:#B7C7BD}
+.place{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #3E6B5B;margin-top:12px;padding-top:12px;font-size:15px;font-weight:700}
+.place .muted{font-weight:500;line-height:1.5}.place a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #F6EFE1;border-radius:22px;text-decoration:none;font-size:14px}
+.src{display:inline-flex;align-items:center;min-height:44px;margin-bottom:-12px;color:#B7C7BD;font-size:13px}
+.reply{display:block;width:100%;min-height:48px;margin-top:12px;border:1px solid #F6EFE1;border-radius:24px;background:none;font-size:15px;font-weight:700}
+details{margin:20px 0 0;border-top:1px solid #3E6B5B;padding-top:4px}summary{display:flex;align-items:center;min-height:48px;font-weight:700;cursor:pointer}summary::-webkit-details-marker{display:none}summary:after{content:"開く";margin-left:auto;color:#B7C7BD;font-size:13px}details[open] summary:after{content:"とじる"}
+details ol{margin:0;padding-left:1.4em}details li{margin:6px 0}details button{min-height:44px;margin-top:8px;padding:0 18px;border:1px solid #3E6B5B;border-radius:22px;background:none;font-weight:700}
 </style></head><body><main>
-<a class="brand" href="../"><img src="../icon.png" alt="">とっとく</a>
-<div id="root"><p class="muted">読み込んでいます…</p></div>
+<a class="brand" href="../"><img src="../risu-run.png" alt="" width="480" height="434">とっとく</a>
+<div id="root"><p class="muted" role="status">読み込んでいます…</p></div>
 </main>
-<div class="bar"><a id="open" href="#">とっとくアプリで開く</a><a href="https://apps.apple.com/jp/app/id6839922621" style="background:none;color:#5F6068;padding:8px 0 0;font-size:13px">アプリをまだ入れていない方はこちら</a></div>
+<div class="bar"><a class="main" href="https://apps.apple.com/jp/app/id6839922621">アプリを入れる（無料）</a><a class="text" id="open" href="#">アプリがある人は、こちらで開く</a></div>
 <script>
+const english = !/^ja(?:-|$)/i.test(navigator.language || 'ja');
+if(english){
+  document.documentElement.lang='en';
+  document.title='Tottoku · List';
+  document.querySelector('.brand').lastChild.textContent='Tottoku';
+  document.getElementById('root').textContent='Loading…';
+  document.getElementById('open').textContent='Already have the app? Open this list there';
+  const store=document.querySelector('.bar .main');
+  store.textContent='Get the app (free)';
+  store.href='https://apps.apple.com/app/id6839922621';
+}
 const API = "https://ckdlguqmscqhveuoeljf.supabase.co/functions/v1/lists";
-const CAT = { go:["行く","#FFEDD5","#9A3412"], cook:["作る","#DCFCE7","#166534"], buy:["買う","#EDE9FE","#5B21B6"], watch:["観る","#DBEAFE","#1E40AF"], learn:["知る","#FEF3C7","#92400E"] };
+const CAT = { go:["行く","#F7B48C"], cook:["作る","#C3E8B8"], buy:["買う","#D4C6F7"], watch:["観る","#AFCDF5"], learn:["知る","#F2D57E"], do:["やる","#9EE6D9"], gift:["贈る","#F7B5CF"] };
+if(english)for(const [key,label] of Object.entries({go:"Visit",cook:"Cook",buy:"Buy",watch:"Watch",learn:"Learn",do:"Do",gift:"Gift"}))CAT[key][0]=label;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+// 題は、言葉の途中（楽し／める）で折らない。切ってよい所にだけ <wbr> を入れる
+const phrases = (t) => {
+  t = String(t ?? "");
+  if (!Intl.Segmenter) return esc(t);
+  const out = [];
+  for (const { segment: w } of new Intl.Segmenter("ja", { granularity: "word" }).segment(t)) {
+    const last = out.length - 1;
+    if (last >= 0 && (/^[\u3041-\u309fー、。，．！？!?・）)」』】\]…〜~]+$/.test(w) || /[（(「『【\[]$/.test(out[last]))) out[last] += w; else out.push(w);
+  }
+  return out.map(esc).join("<wbr>");
+};
 const code = new URLSearchParams(location.search).get("code") || "";
 document.getElementById("open").href = "tottoku://list?code=" + encodeURIComponent(code);
 const maps = (p) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([p.name, p.address].filter(Boolean).join(" ")) + (p.google_place_id ? "&query_place_id=" + encodeURIComponent(p.google_place_id) : "");
+const place = (p, title) => `<div class="place"><span>${p.name === title ? "" : esc(p.name)}<span class="muted" style="display:block">${esc((p.address||"").replace(/^日本、?\s*(〒[\d-]+\s*)?/,""))}</span></span><a href="${esc(maps(p))}" aria-label="${english ? `See ${esc(p.name)} on the map` : `${esc(p.name)}を地図で見る`}">${english ? "Map" : "地図"}</a></div>`;
 fetch(API + "?code=" + encodeURIComponent(code)).then(r => r.ok ? r.json() : Promise.reject()).then((l) => {
-  document.title = l.title + "｜とっとく";
-  const items = l.items.map((s) => `<div class="item">
-    <div>${(s.categories||[]).map(c => CAT[c] ? `<span class="tag" style="background:${CAT[c][1]};color:${CAT[c][2]}">${CAT[c][0]}</span>` : "").join("")}</div>
-    <b>${esc(s.title)}</b>${s.note ? `<div class="muted">${esc(s.note)}</div>` : ""}
-    ${(s.places||[]).map(p => `<div class="place"><span>${esc(p.name)}<br><span class="muted">${esc((p.address||"").replace(/^日本、?/,""))}</span></span><a href="${maps(p)}">地図</a></div>`).join("")}
-    ${/^https?:\/\//i.test(s.source_url || "") ? `<div style="margin-top:8px"><a class="muted" href="${esc(s.source_url)}">元の投稿</a></div>` : ""}
-  </div>`).join("");
-  const by = l.by || l.handle ? `<p class="muted">作った人：${esc(l.by || "")}${l.handle ? ` <a href="https://www.instagram.com/${encodeURIComponent(l.handle.replace(/^@/, ""))}/" rel="noopener">@${esc(l.handle.replace(/^@/, ""))}</a>` : ""}</p>` : "";
-  const profile = l.isPublic && by ? '<section aria-label="作った人">'+by+'<a class="muted" href="tottoku://list?code='+encodeURIComponent(code)+'">アプリでこのリストをフォローする</a></section>' : by;
-  const desc = l.description ? `<p>${esc(l.description)}</p>` : "";
-  const meta = [`${l.items.length}件`, l.copies ? `${l.copies}人がとっといた` : "", l.members > 1 ? `${l.members}人で作っています` : ""].filter(Boolean).join("・");
-  document.getElementById("root").innerHTML = `<h1>${esc(l.title)}</h1>${profile}${desc}<p class="muted">${meta}</p>${items || '<p class="muted">まだ何もありません</p>'}`;
+  document.title = l.title + (english ? " · Tottoku" : "｜とっとく");
+  const items = l.items.map((s) => `<article class="item">
+    <p class="cats">${(s.categories||[]).map(c => CAT[c] ? `<span style="color:${CAT[c][1]}">${CAT[c][0]}</span>` : "").join("")}</p>
+    <h2>${phrases(s.title)}</h2>${s.note ? `<p class="note">${esc(s.note)}</p>` : ""}
+    ${(s.places||[]).map(p => place(p, s.title)).join("")}
+    ${/^https?:\/\//i.test(s.source_url || "") ? `<a class="src" href="${esc(s.source_url)}" rel="noopener">${english ? "See the original post" : "元の投稿を見る"}</a>` : ""}
+  </article>`).join("");
+  const handle = (l.handle || "").replace(/^@/, "");
+  const by = l.by || handle ? `<p class="muted">${english ? "By " : "作った人　"}${esc(l.by || "")}${handle ? ` <a href="https://www.instagram.com/${encodeURIComponent(handle)}/" rel="noopener">@${esc(handle)}</a>` : ""}</p>` : "";
+  const n = l.items.length;
+  const meta = (english ? [`${n} ${n === 1 ? "item" : "items"}`, l.copies ? `Saved by ${l.copies} ${l.copies === 1 ? "person" : "people"}` : "", l.members > 1 ? `Made by ${l.members} people` : ""] : [`${n}件`, l.copies ? `${l.copies}人がとっといた` : "", l.members > 1 ? `${l.members}人で作っています` : ""]).filter(Boolean).join(english ? " · " : "・");
+  document.getElementById("root").innerHTML = `<h1>${phrases(l.title)}</h1><p class="muted">${meta}</p>${by}${l.description ? `<p style="margin:12px 0 0">${esc(l.description)}</p>` : ""}<div class="items">${items || `<p class="muted" style="margin-top:20px">${english ? "Nothing here yet" : "まだ何もありません"}</p>`}</div>`;
   if (l.isPublic && location.hash === "#vote" && l.items.length >= 1) {
     const prompt = document.createElement("p");
-    prompt.textContent = l.items.length===1?"一緒に行く？ アプリなしで元のトークに返信できます。":"どれがいい？ 候補を選んで、元のトークに返そう。集計や投票の保存はありません。";
+    prompt.textContent = english?(l.items.length===1?"Want to go together? Reply in your original chat without the app.":"Pick a place and reply in your original chat. Votes are not recorded or counted."):l.items.length===1?"一緒に行く？ アプリなしで元のトークに返信できます。":"どれがいい？ 候補を選んで、元のトークに返そう。集計や投票の保存はありません。";
     document.querySelector("#root h1").after(prompt);
     document.querySelectorAll("#root .item").forEach((card,i)=>{
       const reply = document.createElement("button");
-      reply.textContent = l.items.length===1?"「行きたい！」と返信":"これがいいと返信";
-      reply.style.cssText = "background:#1F4A3C;color:#F6EFE1;border:0;border-radius:24px;padding:12px 20px;margin-top:12px;font-size:15px";
-      const text = l.items.length===1?"「"+l.items[i].title+"」行きたい！":"「"+l.title+"」なら、"+(i+1)+"番の「"+l.items[i].title+"」がいい！";
+      reply.textContent = english?(l.items.length===1?"Reply: Let’s go!":"Reply with this choice"):l.items.length===1?"「行きたい！」と返信":"これがいいと返信";
+      reply.className = "reply";
+      const text = english?(l.items.length===1?"Let’s go to "+l.items[i].title+"!":l.title+" — I pick #"+(i+1)+": "+l.items[i].title):l.items.length===1?"「"+l.items[i].title+"」行きたい！":"「"+l.title+"」なら、"+(i+1)+"番の「"+l.items[i].title+"」がいい！";
       reply.onclick = async ()=>{
         try {
           if(navigator.share){ await navigator.share({text}); return; }
           await navigator.clipboard.writeText(text);
-          reply.textContent = "コピーしました。トークに貼り付けてね";
+          reply.textContent = english?"Copied. Paste it into your chat.":"コピーしました。トークに貼り付けてね";
         } catch(e) {
           if(e.name !== "AbortError") reply.textContent = text;
         }
@@ -58,17 +96,18 @@ fetch(API + "?code=" + encodeURIComponent(code)).then(r => r.ok ? r.json() : Pro
     });
   }
   if (l.isPublic) {
-    document.getElementById("open").textContent = "このリストをまるごと、とっとく";
+    document.getElementById("open").textContent = english ? "Already have the app? Save this whole list" : "アプリがある人は、このリストをまるごと入れる";
     const help = document.createElement("details");
-    help.innerHTML = '<summary style="padding:12px 0;cursor:pointer">初めて使う方へ</summary><p>インストール後にこのページに戻って「このリストをまるごと、とっとく」を押してください。</p><button type="button" style="min-height:44px;font:inherit">公開リンクをコピー</button><p role="status" class="muted"></p>';
+    help.innerHTML = english ? '<summary>How to add this list to your app</summary><ol><li>Tap “Get the app” below to install Tottoku</li><li>Come back to this page and tap “Already have the app?” at the bottom</li></ol><button type="button">Copy the link to this page</button><p role="status" class="muted" style="margin-top:8px"></p>'
+      : '<summary>このリストを、自分のアプリに入れるには</summary><ol><li>下の「アプリを入れる」から、とっとくを入れる</li><li>このページにもどって、いちばん下の「アプリがある人は」を押す</li></ol><button type="button">このページのリンクをコピー</button><p role="status" class="muted" style="margin-top:8px"></p>';
     help.querySelector("button").onclick = async () => {
       const status = help.querySelector("[role=status]");
       try {
         await navigator.clipboard.writeText(location.origin + location.pathname + "?code=" + encodeURIComponent(code));
-        status.textContent = "コピーしました。アプリの「じぶん」→「自分のリスト・ふたりのリスト」で、下の入力欄に貼って開けます。";
-      } catch { status.textContent = "コピーできませんでした。ブラウザの共有からリンクをコピーしてください。"; }
+        status.textContent = english?"Copied. Open your lists in Profile, then paste the link at the bottom.":"コピーしました。アプリの「じぶん」→「自分のリスト・ふたりのリスト」で、下の入力欄に貼って開けます。";
+      } catch { status.textContent = english?"Copy failed. Use Share in your browser to copy this link.":"コピーできませんでした。ブラウザの共有からリンクをコピーしてください。"; }
     };
-    document.querySelector("#root h1").after(help);
+    document.querySelector("#root .items").after(help);
   }
-}).catch(() => { document.getElementById("root").innerHTML = '<h1>リストが見つかりません</h1><p class="muted">リンクがまちがっているか、消されたリストです。</p>'; });
+}).catch(() => { document.getElementById("root").innerHTML = english?'<h1>List not found</h1><p class="muted">Check the link. This list may have been deleted.</p>':'<h1>リストが見つかりません</h1><p class="muted">リンクがまちがっているか、消されたリストです。</p>'; });
 </script></body></html>
