@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>今年よかった9つ・来年やりたい9つを、1枚の絵に｜とっとく</title>
+<meta name="description" content="買ってよかったもの、行ってよかったお店、来年やりたいこと。9つ選ぶと、そのままシェアできる1枚の絵になります。アプリも登録もいりません。無料です。">
+<link rel="canonical" href="https://tottoku-app.jp/9/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="とっとく">
+<meta property="og:title" content="9つ選ぶと、1枚の絵になります">
+<meta property="og:description" content="今年買ってよかった9つ、来年やりたい9つ。アプリも登録もいりません。">
+<meta property="og:url" content="https://tottoku-app.jp/9/">
+<meta property="og:image" content="https://tottoku-app.jp/9/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@tottokuapp">
+<meta name="theme-color" content="#1F4A3C">
+<link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" href="font/black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="nine.css">
+</head>
+<body>
+<header><h1>9つを、1枚の絵に</h1><div id="modes" role="group" aria-label="年"></div></header>
+<div id="kinds" role="group" aria-label="種類"></div>
+<main>
+<section class="stage" aria-label="絵">
+<div id="card"><canvas id="cv" width="1080" height="1350" role="img"></canvas></div>
+<div class="row"><p id="note" role="status"></p><button id="tall" class="text" type="button">縦長にする</button></div>
+<div id="after" hidden></div>
+<div id="bar" hidden><div><button id="peek" type="button" aria-label="絵を見る"><canvas id="mini" width="192" height="240"></canvas></button><button id="share" class="main" type="button">この絵をシェア</button></div></div>
+</section>
+<section class="side" aria-label="入れるもの">
+<form id="write"><input id="name" type="text" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="入れるものを書く"><button id="put" class="main" type="submit">入れる</button></form>
+<div id="edit" class="row" hidden></div>
+<div id="heads" class="row"><h2>例から選ぶ</h2><button id="auto" class="text" type="button"></button><button id="more" class="text" type="button">ほかの例</button></div>
+<div id="ideas"></div>
+<div id="tools" class="row"></div>
+<noscript><p>絵を作るには、ブラウザーのJavaScriptを使えるようにしてください。</p></noscript>
+<div class="app"><img src="../icon.png" alt="" width="48" height="48"><div><b>とっとく</b><p>お店やレシピの投稿を、共有するだけでしまえるiPhoneアプリ。行ったり作ったりすると、絵にハンコがつきます。</p></div>
+<a class="sub" href="https://apps.apple.com/app/apple-store/id6839922621?pt=128590581&amp;ct=nine&amp;mt=8" target="_blank" rel="noopener">App Storeで見る</a></div>
+<details><summary>アプリは要りますか</summary><p>要りません。このページだけで作れて、登録もありません。無料です。</p></details>
+<details><summary>入れた言葉は、だれかに見えますか</summary><p>見えません。絵はこの端末の中で作り、入れた言葉はどこにも送りません。見えるのは、自分で絵をシェアしたときだけです。</p></details>
+<details><summary>つづきから作れますか</summary><p>同じブラウザーで開けば、つづきから作れます。しばらく開かないと消えることがあるので、絵は写真に保存しておいてください。</p></details>
+</section>
+</main>
+<footer><a href="../">とっとくのサイト</a><a href="../privacy.html">プライバシー</a></footer>
+<dialog id="out" aria-label="絵を保存"><img id="shot" alt="できた絵"><p>絵を長押しすると、写真に保存できます。保存できないときは、SafariかChromeで開いてください。</p><div><button id="copy" class="main" type="button">投稿の文をコピー</button><button id="close" class="text" type="button">閉じる</button></div></dialog>
+<script src="core.js"></script><script src="draw.js"></script><script src="words.js"></script><script src="app.js"></script>
+</body>
+</html>
