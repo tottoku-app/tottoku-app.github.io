@@ -5,6 +5,7 @@ const { roundText, roundPair, breaks } = typeof module !== "undefined" ? require
 const W = 1080, D = 294, GX = 22, GY = 14, LEFT = (W - D * 3 - GX * 2) / 2, TOP = 312;
 const BG = "#1F4A3C", CARD = "#285646", INK = "#F6EFE1", SUB = "#B7C7BD", STAMP = "#F0644C";
 const ZEN = '"Nine Zen", system-ui, sans-serif', DELA = '"Nine Dela", system-ui, sans-serif';
+const PLAIN = '-apple-system, "Segoe UI", Roboto, "Noto Sans", system-ui, sans-serif'; // Zen Maru に字が足りない言葉は、1字ずつ混ざらないように、全部を端末の書体で（日本語の Windows の system-ui には、ベトナム語などの字が無い）
 const heightOf = (tall) => (tall ? 1920 : 1350);
 // ストーリーズは、上と下がアプリの表示で隠れるので、まん中に寄せて空ける
 const shift = (tall) => (tall ? 250 : 0);
@@ -46,6 +47,13 @@ function line(c, text, x, y, size, { w = 900, color = INK, font = ZEN, align = "
     const wide = c.measureText(text).width;
     if (wide > box) set((size *= Math.max(0.5, box / wide)));
   }
+  // Safari（iOS 26.5〜26.6）は、タイ語・ヒンディー語・タミル語などを center で描くと、まん中から右へ描く（WebKit の不具合 316235）。幅を測って、左の端を自分で決める
+  if (align === "center" && /[\u0590-\u1dff]/.test(text)) {
+    set(100);
+    x -= (c.measureText(text).width / 200) * size;
+    align = "left";
+    set(size);
+  }
   c.fillStyle = color;
   c.textAlign = align;
   c.direction = /^[^\p{L}]*[֐-ࣿ]/u.test(text) ? "rtl" : "ltr";
@@ -70,13 +78,22 @@ function ring(c, text, x, y, r, size, seed, turn, { fill = false, font = ZEN } =
 
 // 名前の切れ目。自由に書かれた文でも、言葉の途中で切らないように、ブラウザーの辞書があれば使う（無ければ、アプリと同じ決め方だけ）
 const dict = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("ja", { granularity: "word" }) : null;
+const THAI = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff]/; // 空白で語を分けない文字（タイ語・ラオス語・ミャンマー語・クメール語）
 const JOIN = /^[をがはもにでとへの]$/; // うしろで切ってよい助詞
 const TAIL = /^(?:[ぁ-んー]|ながら|けれど|ください|だった|である|です|でした|ました|ません|られる|させる|すぎる|すぎ|くらい|ばかり|みたい|らしい|なかっ|たい|ない|から|まで|より|だけ|ほど|よう|って|ます|じゃ|とか)$/; // 行のはじめに置かない言葉
 function cuts(text) {
   const base = breaks(text);
+  let n = 0, before = "";
+  if (dict && THAI.test(text)) {
+    const at = new Map(base);
+    for (const { segment } of new Intl.Segmenter("th", { granularity: "word" }).segment(text)) {
+      if (n && THAI.test(segment[0]) && !/^[ๆฯ]/.test(segment) && !at.has(n)) at.set(n, 5); // 地名や外来語は、辞書だと途中でも切れるので、なるべく空白で
+      n += [...segment].length;
+    }
+    return [...at].sort((a, b) => a[0] - b[0]);
+  }
   if (!dict || !/[ぁ-んァ-ヶ一-龠]/.test(text)) return base;
   const x = [...text], starts = new Map();
-  let n = 0, before = "";
   for (const { segment } of dict.segment(text)) {
     starts.set(n, [before, segment]);
     before = segment;
@@ -107,8 +124,8 @@ function japanName(l) {
   return only && (!both || only.size > both.size) ? { ...only, foot: "" } : both ? { ...both, foot: small.text } : null;
 }
 // 日本語の名前の下に、読める字（英語の名前など）か、街の名前。ハンコがあるときは、よけて上へ寄せる
-function worldName(l) {
-  const area = { ...AREA, ...(l.done ? { keep: { x: MARK_W.x, y: MARK_W.y + 4, r: MARK_W.r + 6 } } : null) };
+function worldName(l, wide) {
+  const area = { ...AREA, wide, min: wide?.(l.name, false) ? 21 : AREA.min, ...(l.done ? { keep: { x: MARK_W.x, y: MARK_W.y + 4, r: MARK_W.r + 6 } } : null) };
   const tails = l.done ? [0, 16, 32, 48, 64, 80] : [0];
   const pair = l.read ? roundPair(l.name, l.read, area, tails) : null;
   if (pair) return pair;
@@ -118,9 +135,29 @@ function worldName(l) {
     .flatMap(({ foot, got }) => (got ? [{ ...got, foot, score: got.size + (foot && got.size >= 30 ? 12 : 0) - (got.lines.some((x) => x.text.endsWith("…")) ? 40 : 0) }] : []))
     .sort((a, b) => b.score - a.score)[0] ?? null;
 }
+// 日本の字と英数字のほかの名前（ヒンディー語・タイ語など）は、使う書体で幅を測る。決まった表の幅では、丸からはみ出したり、小さくなりすぎたりするため。端末の書体で書く、下の小さい字も同じ
+function ruler(c, l, plain) {
+  const odd = l.plain || /[^\0-ÿ　-ヿ㐀-鿿！-･]/.test(l.name), seen = new Map();
+  if (!odd && !plain) return undefined;
+  return (text, small) => {
+    if (small ? !plain : !odd) return undefined;
+    const font = small ? `700 100px ${PLAIN}` : `900 100px ${l.plain ? PLAIN : ZEN}`;
+    if (!seen.has(font + text)) (c.font = font), seen.set(font + text, c.measureText(text).width / 100);
+    return seen.get(font + text);
+  };
+}
+// 置き方は、名前が同じあいだ、使い回す（入れたときの動きで、何度も描くため）。書体があとから来て幅が変わったら、計算し直す
+const laid = new Map();
+function layout(c, l, o) {
+  const wide = o.ja ? undefined : ruler(c, l, o.plain);
+  const key = [o.ja, l.name, l.read, l.foot, !!l.done, wide?.(l.name, false), wide?.(l.read || l.foot || "", true)].join("\n");
+  if (!laid.has(key)) laid.set(key, o.ja ? japanName(l) : worldName(l, wide));
+  return laid.get(key);
+}
 
 // o：tall 縦長／ja 日本語の絵／head [年, 題]／lids 9つ（null は空き。{name, foot, read, done, paint}）／blank 空きの言葉
 //    call いちばん下の言葉／tag 合い言葉／brand 名前／at 作れる場所／risu 絵／grow ふたごとの大きさ（入れたときの動き）
+// plain：小さい字と下の言葉を、端末の書体で（ふたの plain は、そのふたの名前）
 function draw(c, o) {
   const dy = shift(o.tall), H = heightOf(o.tall);
   c.fillStyle = BG;
@@ -168,10 +205,11 @@ function draw(c, o) {
     c.strokeStyle = BG;
     c.lineWidth = 4;
     c.stroke(round(x, y - 4, r - 16, i + 30, 0.006));
-    const n = o.ja ? japanName(l) : worldName(l);
-    n?.lines.forEach((t) => line(c, t.text, x, y - 4 + t.y, n.size, { color: BG }));
-    if (n && "footSize" in n) n.foot.forEach((t) => line(c, t.text, x, y - 4 + t.y, n.footSize, { w: 700, color: CARD }));
-    else if (n?.foot) line(c, n.foot, x, y - 4 + n.footY, 29, { w: 700, color: CARD });
+    const n = layout(c, l, o);
+    const small = { w: 700, color: CARD, font: o.plain ? PLAIN : ZEN };
+    n?.lines.forEach((t) => line(c, t.text, x, y - 4 + t.y, n.size, { color: BG, font: l.plain ? PLAIN : ZEN }));
+    if (n && "footSize" in n) n.foot.forEach((t) => line(c, t.text, x, y - 4 + t.y, n.footSize, small));
+    else if (n?.foot) line(c, n.foot, x, y - 4 + n.footY, 29, small);
     if (l.done) {
       const m = o.ja ? MARK : MARK_W;
       ring(c, l.done, x + m.x, y + m.y, m.r, o.ja && [...l.done].length < 3 ? 46 : m.size, 90 + i, -14 + (i % 3) * 9, { fill: true });
@@ -182,7 +220,7 @@ function draw(c, o) {
   if (o.ja) line(c, o.call, 64, dy + 1306, 35, { align: "left", box: 560 });
   else {
     line(c, o.tag, 64, dy + 1272, 26, { w: 700, color: SUB, align: "left" });
-    line(c, o.call, 64, dy + 1316, 36, { align: "left", box: 640 });
+    line(c, o.call, 64, dy + 1316, 36, { align: "left", box: 640, font: o.plain ? PLAIN : ZEN });
   }
   line(c, o.brand, 1018, dy + 1280, 42, { font: DELA, align: "right" });
   line(c, o.at, 1018, dy + 1322, o.ja ? 27 : 24, { w: 700, color: o.ja ? INK : SUB, align: "right" });

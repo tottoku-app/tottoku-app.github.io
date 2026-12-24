@@ -34,7 +34,7 @@ h2{font-size:13px;color:var(--sub);margin:0}
 .lid:active{background:rgba(0,0,0,.14)}
 .lid[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:3px;animation:beat 1.2s ease-in-out infinite}
 @keyframes beat{50%{outline-offset:6px}}
-#note{font-size:13px;color:var(--sub);margin:0 auto 0 0;line-height:1.6}
+#note{font-size:13px;color:var(--sub);margin:0;margin-inline-end:auto;line-height:1.6}
 .stage .text{flex:none}
 .text{min-height:44px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
 #after{background:var(--card);border-radius:18px;padding:16px;margin:8px 0;scroll-margin-bottom:104px}
@@ -49,7 +49,7 @@ h2{font-size:13px;color:var(--sub);margin:0}
 .main{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;padding:8px 20px;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:900;font-size:17px;line-height:1.4;text-align:center;text-decoration:none}
 #put{width:auto;flex:none}
 .row{display:flex;align-items:center;gap:20px;min-height:44px}
-.row>:first-child{margin-right:auto}
+.row>:first-child{margin-inline-end:auto}
 .app{display:flex;flex-wrap:wrap;gap:12px;background:var(--card);border-radius:18px;padding:16px;margin:28px 0 12px}
 .app img{border-radius:12px}
 .app>div{flex:1;min-width:180px}

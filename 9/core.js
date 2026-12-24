@@ -66,17 +66,19 @@ function breaks(text        )                     {
 const LINE = 1.14; // 名前の行の高さ
 const FOOT = 1.42; // 名前の下の、小さい文字の行の高さ
 const LONG = 32; // これより長い名前は、はじめから「…」にする
+const SLIM = 48; // 英語など、1字の幅がせまい文字だけの名前のとき
 const footStep = (foot                           ) => foot.size * (foot.rows && foot.rows.length > 1 ? 1.2 : FOOT);
 function roundText(name        , area      )                   {
   const { r, max, min, foot, keep } = area;
-  const text = cut(name.trim().replace(/[\s　]+/g, " "), LONG);
+  const text = cut(name.trim().replace(/[\s　]+/g, " "), /[ぁ-ヿ㐀-鿿가-힣]/.test(name) ? LONG : SLIM);
   const x = [...text];
   if (!x.length) return null;
   const at = area.cuts ? area.cuts(text) : breaks(text);
   const rows = foot ? foot.rows ?? [foot.text] : [];
   const step = foot ? footStep(foot) : 0;
   const footH = step * rows.length + (foot?.tail ?? 0); // tail：さらに下を空ける（ハンコを押す所）
-  const footW = rows.map((t) => textWidth(t) * foot .size);
+  const em = (t        , small = false) => area.wide?.(t, small) ?? textWidth(t);
+  const footW = rows.map((t) => em(t, true) * foot .size);
   const inside = (mid        , half        , w        ) => {
     const y = Math.max(Math.abs(mid - half), Math.abs(mid + half));
     if (keep && Math.hypot(Math.max(0, keep.x - w / 2), Math.max(0, Math.abs(keep.y - mid) - half)) < keep.r) return false;
@@ -97,7 +99,7 @@ function roundText(name        , area      )                   {
       from = i;
       cost += c;
     }
-    const w = lines.map(textWidth);
+    const w = lines.map((t) => em(t));
     if (!fits(w, min)) return;
     let lo = min;
     let hi = max;
@@ -151,7 +153,10 @@ function roundPair(name        , read        , area                    , tails =
 }
 function cut(text        , n        ) {
   const x = [...text];
-  return x.length <= n ? text : x.slice(0, n - 1).join("").replace(/[…\s]+$/, "") + "…";
+  if (x.length <= n) return text;
+  let to = n - 1;
+  while (to > 1 && /\p{M}/u.test(x[to])) to--;
+  return x.slice(0, to).join("").replace(/[…\s]+$/, "") + "…";
 }
 const CLASSICS        = [
   ["浅草寺", "Senso-ji", "浅草", "Asakusa", "센소지"],

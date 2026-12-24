@@ -18,17 +18,18 @@ function start(page, now, search, kept) {
   const q = new URLSearchParams(search), k = q.get("k"), mode = q.has("y") ? "past" : "next";
   if (page.kinds[mode].includes(k)) return { mode, kind: k };
   if (/^(?:past|next)$/.test(kept?.mode) && page.kinds[kept.mode].includes(kept.kind)) return { mode: kept.mode, kind: kept.kind };
-  const first = now.getMonth() === 11 && now.getDate() >= 20 && now.getDate() <= 30 ? "past" : "next";
+  const first = page.first ?? (now.getMonth() === 11 && now.getDate() >= 20 && now.getDate() <= 30 ? "past" : "next");
   return { mode: first, kind: page.kinds[first][0] };
 }
-const linkOf = (page, mode, kind, year) => `${page.link}?k=${kind}${mode === "past" ? "&y=" + year : ""}`;
+const linkOf = (page, mode, kind, year) => (page.one ? page.link : `${page.link}?k=${kind}${mode === "past" ? "&y=" + year : ""}`);
 function titleOf(page, mode, kind, year) {
   const [a, b] = page.title[mode][kind];
   return year ? [fill(a, year), b] : [page.later, b];
 }
-// 書いた名前：絵文字と見えない字を外す。長すぎる名前は、丸に入る長さまで
+// 書いた名前：絵文字と見えない字を外す。丸に入らない長さは、絵のほうで「…」にする
+// 200c・200d（つなぐ印）は、インドの言葉やウルドゥー語の、字と字のあいだでは要る。絵文字をつないでいたものは外す
 const clean = (v) =>
-  [...v.replace(/[\u{1f000}-\u{1faff}\u{2600}-\u{27bf}\u{2b00}-\u{2bff}\u{fe0f}\u{200b}-\u{200f}\u{202a}-\u{202e}\u{2060}-\u{2069}\u{0000}-\u{001f}]/gu, " ").replace(/[\s　]+/g, " ").trim()].slice(0, 32).join("").trim();
+  [...v.replace(/[\u{1f000}-\u{1faff}\u{2600}-\u{27bf}\u{2b00}-\u{2bff}\u{fe0f}\u{200b}\u{200e}\u{200f}\u{202a}-\u{202e}\u{2060}-\u{2069}\u{0000}-\u{001f}]/gu, " ").replace(/(^|[^\p{L}\p{M}])[\u{200c}\u{200d}]+|[\u{200c}\u{200d}]+(?![\p{L}\p{M}])/gu, "$1 ").replace(/[\s　]+/g, " ").trim()].slice(0, 48).join("").trim();
 
 // 入れる順番。「やりたい」は、まん中を最後に（空けたままだと「募集中」になる）
 const order = (mode) => (mode === "next" ? [...RING, 4] : [0, 1, 2, 3, 4, 5, 6, 7, 8]);
@@ -56,8 +57,8 @@ function auto(slots, items, mode, rnd = Math.random) {
 }
 function shareText(page, mode, kind, year, slots) {
   const tag = page.tag ?? "#" + titleOf(page, mode, kind, year).join("");
-  const open = slots.some((s) => !s) && mode === "next";
-  return [tag, open ? page.ask : "", linkOf(page, mode, kind, year)].filter(Boolean).join("\n");
+  const ask = page.callOf ? page.callOf(slots, mode) : slots.some((s) => !s) && mode === "next" ? page.ask : "";
+  return [tag, ask, linkOf(page, mode, kind, year)].filter(Boolean).join("\n");
 }
 // 控え：形のちがうものは捨てる
 function read(text) {
@@ -88,19 +89,20 @@ const KEEP = P.keepAs ?? "tottoku.nine.web.v1";
 const now = new Date(), years = L.season(now);
 const store = { get: () => { try { return localStorage.getItem(KEEP); } catch { return null; } }, set: (v) => { try { localStorage.setItem(KEEP, v); } catch {} } };
 const kept = L.read(store.get());
-const S = { ...L.start(P, now, location.search, kept), sets: kept?.sets ?? {}, tall: false, sel: -1, hand: null, page: 0, gone: null, sent: false, tell: "" };
+const S = { ...L.start(P, now, location.search, kept), sets: kept?.sets ?? {}, tall: false, sel: -1, hand: null, page: 0, gone: null, sent: false, tell: "", find: "" };
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const coarse = matchMedia("(pointer: coarse)").matches;
 const cv = $("cv"), pen = cv.getContext("2d");
 const LIST = 12; // 例は、一度に12こ
 
 const year = (mode = S.mode) => years[mode];
-const keyOf = () => `${year() ?? "any"}-${S.mode}-${S.kind}`;
+const keyOf = () => `${(!P.one && year()) || "any"}-${S.mode}-${S.kind}`; // one：年が変わっても、同じ9つを見せる（海外むけ）
 const own = () => S.sets[keyOf()] ?? null;
 const items = () => P.items(S.mode, S.kind);
 const slots = () => own() ?? L.sample(items().map((x) => x.slot), S.mode);
 const lids = () => slots().map((s, i) => s && { ...P.lid(s), done: S.mode === "past" ? P.done[S.kind] : null, paint: S.kind === "all" ? P.paints?.[i] : undefined });
 const title = (mode = S.mode) => L.titleOf(P, mode, S.kind, year(mode));
+const nameOf = (slot) => P.nameOf?.(slot) ?? P.lid(slot).name; // 画面の文で呼ぶ名前（海外の絵のふたは日本語なので、本人の言葉の名前）
 const say = (text) => text.replace("{u}", P.unit?.[S.kind] ?? "");
 function save() {
   store.set(JSON.stringify({ mode: S.mode, kind: S.kind, sets: S.sets }));
@@ -125,11 +127,11 @@ const loaded = {};
 // 書いた名前の字の書体は、分け方の一覧が大きいので、はじめの絵のあとに読む
 const more = new Promise((ok) => {
   const link = Object.assign(document.createElement("link"), { rel: "stylesheet", href: P.fonts, onload: ok, onerror: ok });
-  document.head.append(link);
+  document.querySelector("link[rel=stylesheet]").before(link); // あとの書体のほうが先に使われるので、いちばん前に置く
 });
 function what(grow) {
   const list = lids(), open = list.some((l) => !l);
-  return { tall: S.tall, ja: !!P.ja, head: title(), lids: list, blank: P.blank[S.mode], call: say(open ? P.call.open[S.mode] : P.call.full), tag: P.tag, brand: P.brand, at: P.at, risu: loaded[pose()], grow };
+  return { tall: S.tall, ja: !!P.ja, head: title(), lids: list, blank: P.blank[S.mode], call: P.callOf ? P.callOf(slots(), S.mode) : say(open ? P.call.open[S.mode] : P.call.full), plain: P.plain, tag: P.tag, brand: P.brand, at: P.at, risu: loaded[pose()], grow };
 }
 // 名前の字の書体を先に読む。来ないときは、端末の書体で描いて、来てから描き直す
 function type() {
@@ -200,13 +202,13 @@ function place(slot) {
   const at = S.sel >= 0 ? S.sel : L.spot(list, S.mode);
   if (at < 0) {
     S.hand = slot;
-    tell(L.fill(P.note.which, P.lid(slot).name));
+    tell(L.fill(P.note.which, nameOf(slot)));
     return up();
   }
   keep(L.put(list, at, slot));
   S.sel = -1;
   S.hand = null;
-  S.tell = "";
+  S.tell = S.find = "";
   $("name").value = "";
   void show([at]);
 }
@@ -223,15 +225,15 @@ function choose(i) {
   if (S.hand && i >= 0) return (S.sel = i), place(S.hand);
   if (i >= 0 && !own()) keep(L.empty()), void show();
   S.sel = S.sel === i ? -1 : i;
-  S.tell = "";
+  S.tell = S.find = "";
   const s = S.sel >= 0 && own()[S.sel];
-  $("name").value = s ? P.lid(s).name : "";
+  $("name").value = s ? nameOf(s) : "";
   controls();
   if (S.sel >= 0) coarse ? $("write").scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" }) : $("name").select();
 }
 function clear() {
   const was = own(), { [keyOf()]: _gone, ...rest } = S.sets;
-  Object.assign(S, { sets: rest, sel: -1, hand: null, sent: false, gone: was, tell: "" });
+  Object.assign(S, { sets: rest, sel: -1, hand: null, sent: false, gone: was, tell: "", find: "" });
   save();
   void show();
 }
@@ -243,10 +245,11 @@ function tell(text) {
   controls();
 }
 function go(mode, kind) {
-  Object.assign(S, { mode, kind, sel: -1, hand: null, page: 0, gone: null, sent: false, tell: "" });
+  Object.assign(S, { mode, kind, sel: -1, hand: null, page: 0, gone: null, sent: false, tell: "", find: "" });
   $("name").value = "";
   save();
-  try { history.replaceState(null, "", L.linkOf(P, mode, kind, year(mode)).replace(/^.*\?/, "?") + (P.query?.() ?? "")); } catch {}
+  const query = [L.linkOf(P, mode, kind, year(mode)).split("?")[1], P.query].filter(Boolean).join("&");
+  try { history.replaceState(null, "", location.pathname + (query && "?" + query)); } catch {}
   void show();
 }
 
@@ -267,8 +270,9 @@ function swap(box, list) {
 const spots = Array.from({ length: 9 }, (_, i) => node("button", { type: "button", className: "lid", onclick: () => choose(i) }));
 $("card").append(...spots);
 function controls() {
-  const list = own(), n = list ? L.count(list) : 0, all = lids(), name = title().join("");
+  const list = own(), n = list ? L.count(list) : 0, all = lids(), seen = slots(), name = title().filter(Boolean).join(P.ja ? "" : " ");
   document.documentElement.classList.toggle("tall", S.tall);
+  document.documentElement.dataset.mode = S.mode;
   swap($("modes"), Object.keys(P.kinds).map((m) => {
     const b = button(P.mode?.[m] ?? (year(m) ? L.fill(P.yearly, year(m)) : P.later), () => m !== S.mode && go(m, P.kinds[m].includes(S.kind) ? S.kind : P.kinds[m][0]), "seg");
     b.setAttribute("aria-pressed", m === S.mode);
@@ -285,7 +289,7 @@ function controls() {
   spots.forEach((b, i) => {
     const { x, y, d } = D.lidAt(i, S.tall), h = D.heightOf(S.tall);
     b.style.cssText = `left:${((x - d / 2) / D.W) * 100}%;top:${((y - d / 2) / h) * 100}%;width:${(d / D.W) * 100}%`;
-    b.setAttribute("aria-label", L.fill(P.lidSay.spot, i + 1, all[i] ? [all[i].name, all[i].done].filter(Boolean).join(P.lidSay.join) : P.lidSay.empty));
+    b.setAttribute("aria-label", L.fill(P.lidSay.spot, i + 1, all[i] ? [nameOf(seen[i]), all[i].done].filter(Boolean).join(P.lidSay.join) : P.lidSay.empty));
     b.setAttribute("aria-pressed", i === S.sel);
   });
   $("note").textContent = S.tell || say(
@@ -296,10 +300,9 @@ function controls() {
     : n === 9 ? P.note.full
     : n === 8 && S.mode === "next" && !list[4] ? P.note.center
     : P.note.more);
-  // ふたを選んでいるあいだは、例の見出しのかわりに、そのふたのボタンを出す
+  // ふたを選んでいるあいだは、例の見出しのかわりに、そのふたのボタンを出す（例の見出しは、下で決める）
   const edit = S.sel >= 0;
   $("edit").hidden = !edit;
-  $("heads").hidden = edit;
   swap($("edit"), !edit ? [] : [
     list?.[S.sel] ? button(P.tool.empty, () => { keep(L.put(own(), S.sel, null)); S.sel = -1; $("name").value = ""; void show(); }) : node("span"),
     button(P.tool.cancel, () => choose(-1)),
@@ -311,20 +314,21 @@ function controls() {
   swap($("tools"), S.gone ? [button(P.tool.undo, () => { keep(S.gone); void show(); })] : n ? [button(P.tool.clear, clear)] : []);
   $("name").placeholder = P.hint[S.mode][S.kind];
   $("put").textContent = P.put;
-  const picks = items(), pages = Math.ceil(picks.length / LIST);
+  const picks = items(), shown = (S.find.trim() && P.narrow?.(picks, S.find)) || picks, pages = Math.ceil(picks.length / LIST);
   S.page %= pages;
   // 自分で書いたものも、はじめに並べる（入ったことが、すぐ分かるように。押すと外せる）
-  const mine = (list ?? []).filter((s) => s && !picks.some((x) => L.same(s, x.slot))).map((s) => ({ label: P.lid(s).name, slot: s }));
-  const from = [...mine, ...(P.long ? picks : picks.slice(S.page * LIST, S.page * LIST + LIST))];
+  const mine = (list ?? []).filter((s) => s && !picks.some((x) => L.same(s, x.slot))).map((s) => ({ label: nameOf(s), slot: s }));
+  const from = [...mine, ...(P.long ? shown : picks.slice(S.page * LIST, S.page * LIST + LIST))];
   swap($("ideas"), from.map((x) => {
     const b = node("button", { type: "button", className: "pill", onclick: () => pick(x) }, node("span", { textContent: x.label }));
     b.setAttribute("aria-pressed", !!list?.some((s) => L.same(s, x.slot)));
     return b;
   }));
   $("more").hidden = P.long || pages < 2;
+  $("heads").hidden = edit || !shown.length;
   $("bar").hidden = !n;
   $("share").disabled = n < L.MIN;
-  $("share").textContent = n < L.MIN ? L.fill(P.left, L.MIN - n) : coarse ? P.share : P.keep;
+  $("share").textContent = n < L.MIN ? L.fill(P.left, L.MIN - n, n) : coarse ? P.share : P.keep;
   const after = $("after");
   after.hidden = !S.sent;
   if (S.sent) {
@@ -340,9 +344,10 @@ $("write").onsubmit = (e) => {
   e.preventDefault();
   const n = L.clean($("name").value);
   if (!n) return $("name").focus();
-  const known = P.find?.(n, items());
+  const known = P.find?.(items(), n);
   place(known ? known.slot : { n });
 };
+$("name").oninput = () => P.narrow && ((S.find = $("name").value), controls());
 $("more").onclick = () => { S.page++; controls(); };
 $("auto").onclick = () => {
   const before = own() ?? L.empty();
@@ -408,6 +413,5 @@ $("copy").onclick = copy;
 $("close").onclick = () => out.close();
 out.onclose = () => done();
 out.onclick = (e) => e.target === out && out.close();
-P.ready?.({ show: () => void show(), state: S });
 void show();
 })();
