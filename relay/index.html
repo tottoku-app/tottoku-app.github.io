@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>とっとく｜旅のしおり</title>
+<link rel="stylesheet" href="./page.css"><script defer src="./relay.js"></script>
+</head>
+<body><main>
+<header><b>とっとく</b><select aria-label="Language" id="lang"><option value="ja">日本語</option><option value="en">English</option><option value="zh">繁體中文</option><option value="ko">한국어</option></select></header>
+<nav><button id="trip"></button><button id="sort"></button></nav>
+<h1 id="title"></h1><p id="explain"></p>
+<label for="raw" id="hint"></label>
+<textarea id="raw" rows="5" autocomplete="off" spellcheck="false"></textarea>
+<div><button id="start" class="main"></button><button id="example"></button></div>
+<p id="status" role="status"></p>
+<section id="editor" hidden>
+<div id="items"></div>
+<button id="add"></button>
+<h2 id="recap"></h2><div id="trail"></div><button id="save"></button><button id="reload"></button><p id="note"></p>
+<textarea id="result" rows="7" aria-labelledby="note" readonly></textarea>
+<button class="main" id="copy"></button>
+<span id="message" role="status"></span>
+</section>
+<footer><button id="clear"></button><a id="store" href="https://apps.apple.com/app/id6839922621?ct=relay"></a></footer>
+</main></body></html>
