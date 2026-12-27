@@ -1,0 +1,97 @@
+/* 「缶みくじ」のページ。色・大きさ・角の丸みは、アプリの design-system.md と同じ。紙の形は slip.css */
+:root{--bg:#1F4A3C;--card:#285646;--ink:#F6EFE1;--sub:#B7C7BD;--line:#3E6B5B;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 15px/1.7 "Kan Zen",system-ui,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent;overflow-x:clip}
+button,summary{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+button{cursor:pointer;background:none;border:0;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header,main,footer{max-width:960px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+#tools{display:flex;gap:18px}
+header a{color:inherit;text-decoration:none;font-size:17px;font-weight:900;min-height:44px;display:flex;align-items:center;gap:8px}
+header img{border-radius:8px}
+h1{margin:0;text-align:center;font:400 clamp(56px,18vw,72px)/1.2 "Kan Dela",system-ui,sans-serif;white-space:nowrap}
+h1 small{display:block;font-size:26px;line-height:1.3}
+h1 span{display:block}
+.zh h1{font-size:clamp(50px,15.6vw,62px)}
+.en h1{font-size:clamp(36px,11.4vw,46px)}
+.ko h1{font-size:clamp(44px,14vw,56px)}
+.lead{margin:8px 0 0;text-align:center;font-size:15px}
+.lead span,.app span,#after span{display:inline-block}
+/* ひく前（缶を持ったリス）と、ひいた後（紙）は、同じ場所に重ねる。紙は、缶の口から出てくる */
+.stage{display:grid;max-width:440px;margin:0 auto;width:100%}
+#hero,#out{grid-area:1/1;min-width:0}
+/* はじめの画面は、缶とボタンだけ。案内は、その下 */
+#hero{min-height:calc(100svh - 148px);display:flex;flex-direction:column;justify-content:center;padding-bottom:20px}
+#tin{display:block;margin:12px auto 0;width:min(100%,320px,max(180px,(100svh - 344px)*1.09));touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#tin img{display:block;width:100%;height:auto;pointer-events:none}
+#again{display:block;margin:4px auto 0}
+.shaking #tin img{animation:rattle 1s ease-in-out}
+@keyframes rattle{0%,100%{transform:none}8%{transform:translateX(-14px) rotate(-4deg)}20%{transform:translateX(14px) rotate(4deg)}32%{transform:translateX(-14px) rotate(-4deg)}44%{transform:translateX(13px) rotate(4deg)}56%{transform:translateX(-11px) rotate(-3deg)}68%{transform:translateX(9px) rotate(2deg)}80%{transform:translateX(-5px) rotate(-1deg)}90%{transform:translateX(3px)}}
+/* 紙は、ボタンに隠れず1画面に入る大きさにする（紙の高さは、幅の1.56倍） */
+#out{--w:max(272px,min(100vw - 40px,(100svh - 148px)/1.56,400px));display:flex;flex-direction:column;align-items:center}
+#out:has(#from:not([hidden])){--w:max(272px,min(100vw - 40px,(100svh - 180px)/1.56,400px))}
+#slip:focus{outline:0}
+#from{margin:0 0 6px;line-height:26px;font-size:13px;color:var(--sub)}
+/* 出てくる動き：紙が飛び出す → 番号だけ見える → 運勢 → 中身 */
+.fresh .slip{animation:pop .62s cubic-bezier(.2,.8,.3,1) both;transform-origin:66% 62%}
+@keyframes pop{0%{transform:translate(8%,2%) rotate(-24deg) scale(.08,.2);opacity:0}20%{opacity:1}55%{transform:translate(0,-3%) rotate(3deg) scale(.9)}100%{transform:none}}
+.fresh .rank{animation:slam .34s .95s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes slam{0%{transform:scale(2.4);opacity:0}60%{opacity:1}100%{transform:none}}
+.fresh .seal{animation:seal .3s 1.35s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes seal{0%{transform:rotate(-12deg) scale(1.8);opacity:0}100%{transform:rotate(-12deg);opacity:.92}}
+.fresh .mean{animation:fade .3s 1.2s ease-out both}
+.fresh .say,.fresh dl>div,.fresh .first{animation:fade .3s 1.5s ease-out both}
+.fresh dl>div:nth-child(1){animation-delay:1.75s}.fresh dl>div:nth-child(2){animation-delay:1.85s}.fresh dl>div:nth-child(3){animation-delay:1.95s}.fresh dl>div:nth-child(4){animation-delay:2.05s}.fresh dl>div:nth-child(5){animation-delay:2.15s}.fresh dl>div:nth-child(6){animation-delay:2.25s}
+.fresh .first{animation-delay:2.45s}
+@keyframes fade{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.text{min-height:44px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.main,.sub{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;min-height:52px;padding:8px 12px;border-radius:24px;font-weight:900;font-size:clamp(14px,4.4vw,17px);line-height:1.4;text-align:center;text-decoration:none;white-space:nowrap}
+.main{background:var(--ink);color:var(--bg)}
+.sub{border:1px solid var(--sub);color:var(--ink)}
+.main:active,.sub:active,.text:active{opacity:.7}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px max(20px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));z-index:1}
+#bar>div{display:flex;gap:12px;max-width:440px;margin:0 auto}
+/* シェアを開いたあと：アプリの案内が大きいボタン、シェアは小さいボタン */
+/* せまい画面では、2行にしてよい（英語などは、1行に入らない） */
+.sent #store{order:-1;padding:6px 12px;line-height:1.3;white-space:normal;word-break:keep-all;text-wrap:balance}
+.sent #one,.sent #two{flex:none;min-width:56px;background:none;border:1px solid var(--sub);color:var(--ink)}
+#after{margin:0 auto 10px;max-width:440px;text-align:center;font-size:13px;line-height:1.6}
+/* アプリの案内 */
+.side{max-width:440px;margin:0 auto}
+.app{background:var(--card);border-radius:18px;padding:0 20px 20px;margin:24px 0 0;overflow:hidden}
+.app img{display:block;width:calc(100% + 40px);height:auto;margin:0 -20px 16px}
+.app h2{font-size:17px;font-weight:900;line-height:1.5;margin:0}
+.app p{font-size:13px;margin:4px 0 16px}
+.nine{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.nine span{color:var(--sub);font-size:13px;text-decoration:underline;text-underline-offset:4px;flex:none}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--sub)}
+[open] summary::after{content:"\2212"}
+details p{margin:0 0 16px;color:var(--sub);font-size:13px}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;margin-top:20px}
+footer a{color:var(--sub);font-size:13px;min-height:44px;display:flex;align-items:center}
+dialog{border:0;border-radius:18px;background:var(--card);color:inherit;padding:16px;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog img{display:block;width:100%;max-height:60vh;object-fit:contain;-webkit-touch-callout:default}
+dialog p{font-size:13px;margin:12px 0}
+dialog .text{width:100%}
+@media(min-width:860px){
+#hero{min-height:0}
+#tin{width:320px}
+#out,#out:has(#from:not([hidden])){--w:400px}
+main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:48px;align-items:start}
+.side{margin:0;max-width:none}
+.app{margin-top:0}
+#bar{position:static;border:0;padding:16px 0 0}
+body{padding-bottom:40px}
+footer{justify-content:flex-start}
+}
+/* 横向きなど、とても低い画面では、下のボタンを紙にかぶせない */
+@media(max-height:460px){#bar{position:static;border:0}body{padding-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.shaking #tin img,.fresh .slip,.fresh .slip *{animation:none}}
