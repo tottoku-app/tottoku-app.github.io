@@ -31,7 +31,7 @@ form button{height:48px;border:0;border-radius:24px;background:#F6EFE1;color:#1F
 <p class="muted" id="info" role="status">読み込んでいます…</p>
 <div id="list"></div>
 <section class="own hide" id="app"><p style="margin:0">このリストは「とっとく」で作られています。アプリを入れたらこのリンクに戻ってね。</p>
-<a class="main" href="https://apps.apple.com/jp/app/id6839922621">アプリで買い物リストを共有（無料）</a><a class="text" id="open" href="#">アプリがある人は、アプリで一緒に使う</a></section>
+<a class="main" href="https://apps.apple.com/jp/app/id6839922621?pt=128590581&amp;ct=shop&amp;mt=8">アプリで買い物リストを共有（無料）</a><a class="text" id="open" href="#">アプリがある人は、アプリで一緒に使う</a></section>
 </main>
 <form class="bar" id="add"><div><input id="name" placeholder="足す（例：卵）" aria-label="足すもの" autocomplete="off" maxlength="60" enterkeyhint="done"><button>足す</button></div></form>
 <script>
@@ -54,7 +54,7 @@ if (english) {
   document.querySelector("#app p").textContent = "This list was made with Tottoku. After installing the app, return to this link.";
   const store = document.querySelector("#app .main");
   store.textContent = "Get the app (free)";
-  store.href = "https://apps.apple.com/app/id6839922621";
+  store.href = "https://apps.apple.com/app/id6839922621?pt=128590581&ct=shop&mt=8";
   $("open").textContent = "Already have the app? Use this list there";
 }
 let items = [], busy = false, loaded = false;

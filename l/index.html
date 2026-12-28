@@ -30,7 +30,7 @@ details ol{margin:0;padding-left:1.4em}details li{margin:6px 0}details button{mi
 <div id="root"><p class="muted" role="status">読み込んでいます…</p></div>
 <p class="muted" id="returnHint">とっとくを入れたら、このリンクをもう一度開いてね。招待リンクは参加する人だけに渡してください。</p>
 </main>
-<div class="bar"><a class="main" href="https://apps.apple.com/jp/app/id6839922621">アプリを入れる（無料）</a><a class="text" id="open" href="#">とっとくで開く</a></div>
+<div class="bar"><a class="main" href="https://apps.apple.com/jp/app/id6839922621?pt=128590581&amp;ct=list&amp;mt=8">アプリを入れる（無料）</a><a class="text" id="open" href="#">とっとくで開く</a></div>
 <script>
 const english = !/^ja(?:-|$)/i.test(navigator.language || 'ja');
 if(english){
@@ -42,7 +42,7 @@ if(english){
   document.getElementById('open').textContent='Already have the app? Open this list there';
   const store=document.querySelector('.bar .main');
   store.textContent='Get the app (free)';
-  store.href='https://apps.apple.com/app/id6839922621';
+  store.href='https://apps.apple.com/app/id6839922621?pt=128590581&ct=list&mt=8';
 }
 const API = "https://ckdlguqmscqhveuoeljf.supabase.co/functions/v1/lists";
 const CAT = { go:["行く","#F7B48C"], cook:["作る","#C3E8B8"], buy:["買う","#D4C6F7"], watch:["観る","#AFCDF5"], learn:["知る","#F2D57E"], do:["やる","#9EE6D9"], gift:["贈る","#F7B5CF"] };
@@ -98,6 +98,7 @@ fetch(API + "?code=" + encodeURIComponent(code)).then(r => r.ok ? r.json() : Pro
     });
   }
   if (l.isPublic) {
+    document.getElementById("returnHint").textContent = english ? "After installing Tottoku, reopen this link." : "とっとくを入れたら、このリンクをもう一度開いてね。";
     document.getElementById("open").textContent = english ? "Already have the app? Save this whole list" : "アプリがある人は、このリストをまるごと入れる";
     const help = document.createElement("details");
     help.innerHTML = english ? '<summary>How to add this list to your app</summary><ol><li>Tap “Get the app” below to install Tottoku</li><li>Come back to this page and tap “Already have the app?” at the bottom</li></ol><button type="button">Copy the link to this page</button><p role="status" class="muted" style="margin-top:8px"></p>'
