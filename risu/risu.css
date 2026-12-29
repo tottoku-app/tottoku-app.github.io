@@ -80,6 +80,11 @@ body[data-at=look] #acts { visibility: hidden; height: 178px; }
 .app-free { text-align: center; margin-bottom: -8px; }
 #app:not([href]) .app-free { margin-bottom: 0; }
 body[data-at=start] #app { order: 1; }
+/* 結果では、もう1枚を選ぶ人に保存の使い方を一つだけ伝える。 */
+.app-short, body[data-at=done] #app :is(.app-story, .app-plus), body[data-at=done] #app[href] #appnote { display: none; }
+body[data-at=done] #app { row-gap: 12px; }
+body[data-at=done] .app-short { display: block; }
+body[data-at=done] .app-free { margin-bottom: 0; }
 .app-cta { display: none; }
 #app[href] .app-cta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; padding: 12px 16px; min-height: 52px; border-radius: 24px; background: var(--cream); color: var(--green); font-size: 17px; }
 #app[href]:active .app-cta { opacity: .82; }
