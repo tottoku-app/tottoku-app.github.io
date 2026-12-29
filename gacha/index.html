@@ -7,19 +7,19 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; font-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>あとでガチャ｜2026 年末のとっとく</title>
-<meta name="description" content="スクショや写真を引いて、覚えてたか答えるだけ。あなたの「あとで」に賞を贈ります。保存を見返せるiPhoneアプリ「とっとく」より。">
+<meta name="description" content="写真いらず、3問であなたの保存グセを診断。自分のスクショや写真でも遊べるよ。全部で57種類、あなたは何賞？">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="今年の「あとで見る」、覚えてる？｜あとでガチャ">
-<meta property="og:description" content="自分で保存したのに、初対面？ スクショや写真で遊ぶ年末の「あとで」診断。あなたは何賞？">
+<meta property="og:description" content="3問で保存グセがわかる。写真なしですぐ遊べる、とっとくの年末診断。あなたは何賞？">
 <meta property="og:url" content="https://tottoku-app.jp/gacha/">
 <meta property="og:image" content="https://tottoku-app.jp/gacha/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="main.png">
-<link rel="stylesheet" href="gacha.css?v=3">
-<script defer src="gacha.js?v=3"></script>
+<link rel="stylesheet" href="gacha.css?v=4">
+<script defer src="gacha.js?v=4"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -51,7 +51,7 @@
     <p id="intro-copy">今年の「あとで見る」、覚えてる？</p>
     <p id="friend" hidden></p>
   </div>
-  <button class="toy" id="toy" aria-label="写真を選んで回す">
+  <button class="toy" id="toy" aria-label="写真なしで3問診断">
     <svg viewBox="0 0 520 480" class="machine" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <path id="spark" d="M0-19Q2-2 14 0Q2 2 0 19Q-2 2-14 0Q-2-2 0-19Z"/>
@@ -131,20 +131,23 @@
     </svg>
   </button>
   <div class="actions">
-    <p id="lead">スクショも写真も、1枚から。<br>まとめて選ぶと最大30枚をランダム抽選！</p>
+    <p id="lead">写真いらず。あなたの保存グセ、何賞？</p>
+    <button id="quick" class="solid"><svg class="ic"><use href="#turn"/></svg>3問で診断する</button>
     <input id="picker" hidden type="file" multiple accept="image/*">
-    <button id="choose" class="solid"><svg class="ic"><use href="#gallery"/></svg>写真を選んで回す</button>
+    <input id="folder" hidden type="file" multiple webkitdirectory accept="image/*">
     <button id="again" class="solid" hidden><svg class="ic"><use href="#turn"/></svg><span>ガチャを回す</span></button>
     <div class="methods">
-      <button class="plain" id="paste" hidden><svg class="ic"><use href="#clip"/></svg>コピーした画像を使う</button>
-      <button class="plain" id="demo"><svg class="ic"><use href="#turn"/></svg>写真なしで遊ぶ</button>
+      <button class="plain" id="choose"><svg class="ic"><use href="#gallery"/></svg>写真で回す</button>
+      <button class="plain" id="pick-folder" hidden>フォルダから引く</button>
+      <button class="plain" id="paste" hidden><svg class="ic"><use href="#clip"/></svg>貼り付け</button>
       <button class="plain" id="add" hidden>写真を足す</button>
       <button class="plain" id="mix-again" hidden>もう一度混ぜる</button>
     </div>
     <div id="manage" hidden><button id="replace" class="plain">選び直す</button><button id="clear" class="plain">写真を外す</button></div>
     <div id="state" role="status" aria-live="polite"></div>
     <p class="small drop-hint">この画面に画像をドロップしても遊べます</p>
-    <p class="privacy"><svg class="ic"><use href="#lock"/></svg>写真は端末の外に送られません</p>
+    <p class="privacy"><svg class="ic"><use href="#lock"/></svg>写真は端末内で抽選。外には送りません</p>
+    <a id="open-app" hidden href="tottoku://gacha">とっとくをお持ちの方はアプリで自動抽選</a>
     <button class="plain book-link" id="home-book" hidden></button>
   </div>
 </main>
@@ -156,20 +159,34 @@
   <button class="x" aria-label="閉じる"><svg class="ic"><use href="#close"/></svg></button>
   <h2 id="guide-title">ガチャの遊び方</h2>
   <ol>
-   <li>「写真を選んで回す」でスクショや写真をまとめて選んでね。31枚以上なら、自動で30枚を抽選。見本は「写真なしで遊ぶ」で試せます。</li>
+   <li>ガチャ台をタップして3問に答えると、27種類の賞からあなたの保存グセを診断。写真の許可はいりません。</li>
+   <li>iPhoneの「とっとく」では「じぶん」の「あとでガチャ」から、缶の中や許可したスクショを自動で引けます。</li>
+   <li>「写真で回す」でスクショや写真をまとめて選ぶと、最大30枚を抽選。写真で集められる賞も30種類あるよ。</li>
    <li>何のために残したか、覚えてた？ 答えた写真を集計して、リスが賞を贈るよ。画像の中身は分析しません。</li>
    <li>続けて引くと結果が変わるかも。同じ1枚に答え直したら最後の答えだけを数えます。「選び直す」で最初から。</li>
   </ol>
   <p>昔のスクショを探すなら、iPhoneの写真選択画面で「スクリーンショット」を探してみてね。写真アプリでは「コレクション」の「メディアタイプ」にあります。選んでいない写真にはアクセスしません。</p>
   <p>「次の1枚」は同じ回の続き。31枚以上なら「混ぜて最初から」で前の回答をリセットし、選び直さずにまだ出ていない写真から順に引きます。</p>
-  <p>すでに画像をコピーしたら「コピーした画像を使う」で追加できます。パソコンでは Ctrl＋V や ⌘＋V でも。写真はこのページを開いている間だけ使います。</p>
-  <p>共有する画像と文章には、賞と結果、自分で書いたひとことが入ります。リンクに含むのは回答ごとの枚数だけ。元の写真はどれにも入りません。</p>
+  <p id="folder-info" hidden>「フォルダから引く」では、指定したフォルダとその中のフォルダにある画像が対象です。写真アプリのアルバムは「写真で回す」から選んでね。</p>
+  <p>コピー済みの画像は「貼り付け」で追加。パソコンでは Ctrl＋V や ⌘＋V でも。写真はこのページを開いている間だけ使います。</p>
+  <p>画像と文章には賞やひとことが入ります。共有リンクには3問診断の賞の番号か、写真の回答ごとの枚数だけが入ります。元の写真はどれにも入りません。</p>
   <p>X・Threads・LINEには文章とリンクを用意します。画像を付けるなら「画像保存」で保存してから添付してね。Instagramにはストーリーズ用の縦長画像を用意します。ほかのSNSには「結果をシェア」か、画像保存とリンクのコピーで。</p>
   <div id="motion-choice" hidden>
    <button id="motion" class="outline" aria-pressed="false">スマホを振って回す</button>
    <p id="motion-info" role="status">対応端末で、動きの利用を許可したときだけ使えます。</p>
   </div>
   <button class="solid ok">遊んでみる</button>
+  <button class="plain" id="demo">見本の写真でおためし</button>
+ </div>
+</dialog>
+<dialog id="quiz" aria-labelledby="question-title">
+ <div class="panel">
+  <button class="x" aria-label="診断を閉じる"><svg class="ic"><use href="#close"/></svg></button>
+  <p id="step"></p>
+  <img id="scene" alt="" width="300" height="148">
+  <h2 id="question-title" tabindex="-1"></h2>
+  <div id="choices"></div>
+  <button class="plain" id="previous">ひとつ戻る</button>
  </div>
 </dialog>
 <dialog id="win" aria-labelledby="result-title">
@@ -248,11 +265,15 @@
   <button class="x" aria-label="賞あつめを閉じる"><svg class="ic"><use href="#close"/></svg></button>
   <h2 id="album-title">賞あつめ</h2>
   <p id="album-hint"></p>
-  <div id="stamps"></div>
   <label for="remember"><input type="checkbox" id="remember">集めた賞だけこの端末に残す</label>
   <p class="small" role="status" id="memory-note"></p>
   <button class="solid" id="keep-playing">遊びに戻る</button>
   <button class="plain" id="restart">混ぜて最初から</button>
+  <div class="methods" role="group" aria-label="賞の種類">
+   <button class="plain" id="quiz-book">3問診断</button>
+   <button class="plain" id="photo-book">写真ガチャ</button>
+  </div>
+  <div id="stamps"></div>
  </div>
 </dialog>
 <dialog id="large" aria-label="引いた写真の拡大表示"><button class="x" aria-label="拡大表示を閉じる"><svg class="ic"><use href="#close"/></svg></button><img id="full" alt="引いた写真"></dialog>

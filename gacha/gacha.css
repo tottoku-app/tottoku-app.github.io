@@ -1,5 +1,5 @@
-@font-face{font-family:Dela;src:url(dela.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Zen;src:url(zen.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Dela;src:url(dela.woff2?v=4) format("woff2");font-display:swap}
+@font-face{font-family:Zen;src:url(zen.woff2?v=4) format("woff2");font-weight:700;font-display:swap}
 :root{
   --bg:#1F4A3C;--ink:#F6EFE1;--sub:#B7C7BD;--line:#3E6B5B;--card:#285646;--red:#F0644C;
   font:700 15px/1.6 Zen,"Hiragino Maru Gothic ProN",sans-serif;
@@ -72,6 +72,7 @@ body.dropping main{outline:2px dashed var(--ink);outline-offset:-4px;border-radi
 .privacy,.small,footer{font-size:13px;color:var(--sub)}
 .privacy{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:4px}
 .privacy .ic{width:15px;height:15px}
+#open-app{display:inline-flex;align-items:center;min-height:44px;font-size:13px}
 #state:not(:empty),#notice:not(:empty){margin:8px auto}
 #state:empty,#notice:empty{display:none}
 footer{border-top:1px solid var(--line);padding:16px 0 max(16px,env(safe-area-inset-bottom));flex-wrap:wrap}
@@ -79,7 +80,7 @@ footer a{display:flex;align-items:center;min-height:44px}
 @media(hover:hover){
  .drop-hint{display:block}
  .toy:not(.spinning):hover .dial{transform:rotate(14deg)}
- .solid:not(:disabled):hover{transform:translateY(-3px)}
+ .solid:not(:disabled):hover{text-decoration:underline;text-underline-offset:4px}
  .plain:hover,header button:hover,footer a:hover{color:white}
  #answers button:hover,.outline:hover{background:var(--line)}
 }
@@ -88,6 +89,18 @@ dialog::backdrop{background:rgba(27,27,26,.76)}
 .panel{padding:24px 20px 20px;position:relative;background:var(--card);border-radius:18px}
 .x{position:absolute;z-index:2;top:8px;right:8px;width:44px;height:44px;border-radius:50%}
 #guide h2{font-size:26px;margin:16px 0}
+#step{font-size:15px;min-height:32px}
+#scene{display:block;width:100%;height:min(25svh,196px);border-radius:18px;object-fit:cover;margin-top:8px}
+#question-title{font-size:22px;line-height:1.5;margin:16px auto;outline:none;text-wrap:balance}
+#choices{display:grid;gap:12px}
+#choices .outline{min-height:52px;background:var(--bg);font-size:15px;padding:12px}
+#choices .outline:is(:active,:focus-visible){background:var(--ink);color:var(--bg)}
+#previous{margin-top:8px}
+#album [aria-pressed]{font-size:15px}
+#album [aria-pressed=true]{background:var(--ink);color:var(--bg);border-radius:24px;padding:4px 12px;text-decoration:none}
+#album .methods{margin-top:16px}
+#step,#album-hint{color:var(--ink)}
+#quiz .panel{padding-top:16px}
 #guide ol,#guide p{text-align:left;line-height:1.8}
 #guide ol{padding-left:24px}
 li{margin-bottom:12px;padding-left:4px}
@@ -132,7 +145,7 @@ li{margin-bottom:12px;padding-left:4px}
 .share-tools a:not([href]){opacity:.6;cursor:default}
 #story-help{padding:8px 8px 0;border:1px solid var(--line);border-radius:18px;margin-bottom:8px}
 #story-help .plain{font-size:14px}
-#privacy-note{text-wrap:balance;font-size:12px}
+#privacy-note{text-wrap:balance;font-size:12px;white-space:pre-line}
 .options{justify-content:space-evenly;margin-top:4px;flex-wrap:wrap}
 .showing-card #next{padding:4px 12px;border:1px solid var(--ink);border-radius:24px;min-height:44px;min-width:40%;text-decoration:none}
 .book-link{font-size:13px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--sub)}
@@ -204,11 +217,13 @@ li{margin-bottom:12px;padding-left:4px}
  #lead{font-size:15px}
  .toy{width:min(98%,43svh);min-width:240px}
  .methods{margin-top:4px}
+ .methods .plain{font-size:13px}
+ .methods{gap:12px}
  .solid{min-height:56px}
 }
 @media(max-width:360px){
  .methods .plain{font-size:13px}
- .methods{gap:12px}
+ .methods{gap:8px}
 }
 @media(max-width:820px) and (max-height:730px){
  main{padding:8px 0 16px}
