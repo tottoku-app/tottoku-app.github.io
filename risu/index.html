@@ -21,10 +21,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <!--/WEB-->
 <meta name="theme-color" content="#1F4A3C">
-<link rel="stylesheet" href="risu.css?v=app2">
+<link rel="stylesheet" href="risu.css?v=media1">
 <script defer src="draw.js"></script>
 <script defer src="ask.js"></script>
-<script defer src="risu.js?v=app1"></script>
+<script defer src="risu.js?v=media1"></script>
 </head>
 <body data-at="start">
 <main>
@@ -59,19 +59,26 @@
       <textarea id="post-text" rows="4" autocomplete="off" spellcheck="false" placeholder="ここに投稿文を書けます"></textarea>
       <p id="post-note" role="status"></p>
     </div>
-    <button type="button" id="send" class="main" hidden>画像と投稿文をシェア</button>
-    <p id="perk" hidden>シェアすると、缶がもう1回あく。</p>
+    <button type="button" id="send" class="main" aria-describedby="attach" hidden>
+      <img id="share-thumb" alt="" width="32" height="40" hidden>
+      <span id="send-label">画像と投稿文をシェア</span>
+    </button>
     <div id="nets" hidden>
-      <div id="intents">
-        <a id="x" target="_blank" rel="noopener noreferrer" aria-label="投稿文を入れてXを開く">Xで投稿</a>
-        <a id="threads" target="_blank" rel="noopener noreferrer" aria-label="投稿文を入れてThreadsを開く">Threads</a>
-        <a id="line-app" target="_blank" rel="noopener noreferrer" aria-label="投稿文を入れてLINEを開く">LINE</a>
-      </div>
-      <p id="attach"><span>この3つは投稿文のみ。</span><span>画像は保存して添付してね。</span></p>
+      <p id="attach"></p>
       <div class="other">
         <a id="save" download="tottoku-suteru.jpg">画像を保存</a>
-        <a id="facebook" target="_blank" rel="noopener noreferrer">Facebookにリンクを送る</a>
+        <button type="button" id="copy-image" hidden>画像をコピー</button>
       </div>
+      <details id="share-help" hidden>
+        <summary>画像や文が付かないとき</summary>
+        <p>上の「コピー」で投稿文をコピーしてから、画像だけをシェア。投稿先で文を貼り付けてね。</p>
+        <button type="button" id="image-only">画像だけをシェア</button>
+      </details>
+      <p id="share-note" role="status"></p>
+    </div>
+    <div id="perk" hidden>
+      <p id="bonus-hint">シェアすると、缶がもう1回あく。</p>
+      <button type="button" id="reopen" hidden>缶をもう1回あける</button>
     </div>
     <div id="tools" hidden>
       <button type="button" id="keep">でも、とっとく</button>
