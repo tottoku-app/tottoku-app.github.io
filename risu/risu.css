@@ -1,6 +1,6 @@
 /* 1画面に、カード1枚と押す所だけ。待つのも、判定も、オマケも、ぜんぶカードの中で起きる */
-@font-face { font-family: "Dela Gothic One"; src: url(dela.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Zen Maru Gothic"; src: url(zen.woff2?v=media1) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Dela Gothic One"; src: url(dela.woff2?v=lines1) format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Maru Gothic"; src: url(zen.woff2?v=lines1) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   --green: #1F4A3C; --card: #285646; --cream: #F6EFE1; --soft: #B7C7BD; --line: #3E6B5B; --ink: #1B1B1A;
   --head: "Dela Gothic One", "Hiragino Sans", sans-serif;

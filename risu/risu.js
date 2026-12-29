@@ -4,19 +4,91 @@ const $ = id => document.getElementById(id);
 const ctx = id => $(id).getContext("2d");
 const LOOKS = ["じーっ", "くんくん", "ふむ", "んー", "ほう", "じーっ"];
 
-// だれかを傷つけるかもしれない場面では、AIの文を使わず、人が書いた言葉だけを出す
+// 人・手紙などには手書きの文だけを使う。普通の写真では、AIの案が重なった時のために用意する。
 const WORDS = {
-  "人": ["人は、みんな／とっとく", "リスは、人を／すてません", "缶より、／となりがいい", "来年も、／よろしくね", "だれひとり、／すてません"],
-  "静かに": ["いちばん上に、／とっとく", "来年も、／そばに", "だいじに、／とっとく", "缶のまんなか、／あけてある"],
-  "手紙": ["読まずに、／とっとく", "中身は聞かずに、／とっとく"],
-  "個人": ["リスは、口が／かたいです", "見なかった／ことにします", "ここだけの話に／しておきます"],
-  "発信": ["リスは、そっと／しておきます", "これは、リスが／決めません"],
-  "確認": ["わかる人に、／聞いてみて"],
-  "とっとく": ["缶の席、／あけといた", "リスが、／ひと目ぼれした"],
-  "すてる": ["ここまで、／ありがとう", "あとは、／リスにまかせて"],
-  "家宝": ["床の間、／あけといて", "桐の箱、／買っといて", "孫の孫まで、／よろしく", "末代まで、／よろしく", "国宝より先に、／うちの宝"],
-  "家宝の子": ["家の宝です、／以上", "末代まで、／じまんします"],
-  "でも": ["席は、／あけてあった", "それは、／知らなかった", "いちばん上に、／入れとくね", "特等席、／どうぞ"],
+  "人": [
+    "人は、みんな／とっとく", "リスは、人を／すてません", "写真の横で／リスもにっこり",
+    "今日は、／この一枚に一票", "この一枚は／しまわず飾ろう", "リスも、端に／まぜてほしい",
+    "この一枚に／小さく拍手", "缶を開けたら／ごあいさつ", "リス、思わず／手を振った",
+    "この一枚、／両手でどうぞ", "リスの席なら／ゆずるよ", "この一枚には／花まるを",
+  ],
+  "静かに": [
+    "いちばん上に、／とっとく", "そっと、／ここに", "だいじに、／とっとく",
+    "言葉を添えずに／そっと", "急がず、／ゆっくりで", "ここに、／場所をあけたよ",
+    "このまま、／そっと", "ふたは、／静かにしめるね", "言葉は、／少しだけで",
+  ],
+  "手紙": [
+    "一通ずつ、／そっとしまうね", "中身は聞かずに／そっと", "お返事は、／あなたにお任せ",
+    "封は、／そのままで", "折り目を／増やさないように", "大切な一通、／そっと置くね",
+    "ここからは、／あなたの時間", "この先は、／あなたに任せるね", "一文字も／こぼさずに",
+  ],
+  "個人": [
+    "リスは、口が／かたいです", "しっぽの陰に／かくれておくね", "ここは、／ひとりでどうぞ",
+    "リス、ここで／後ろを向きます", "耳を、／しまいました", "ここは、／リスも席を外すね",
+    "しっぽでそっと／目かくし", "続きは、／あなただけで", "ここからは／リスも入室禁止",
+  ],
+  "発信": [
+    "リスは、そっと／しておきます", "これは、リスが／決めません", "ここは、／聞く側にまわる",
+    "リスの判定は／ひと休み", "ここで一度、／手を止めます", "すぐ決めずに／ひと呼吸",
+    "この話は、／そっと置くね", "お返事の前に、／お茶にしよう", "ハンコは／ひとまずしまうね",
+  ],
+  "確認": [
+    "わかる人に、／聞いてみて", "詳しい人に／聞いてみよう", "決める前に、／詳しい人に聞こう",
+  ],
+  "とっとく": [
+    "缶の席、／あけといた", "リスが、／ひと目ぼれした", "ふたを開けたら／先に来てた",
+    "缶のほうから／手が挙がった", "これは、／窓側の席で", "リスの分の席、／どうぞ",
+    "入居届、／もう届いてる", "缶の中で／拍手が起きた", "どんぐりが／一歩つめた",
+    "缶に、／表札をつけよう", "来年の荷物に／先に入れた", "ふたの裏にも／席つくっとくね",
+  ],
+  "すてる": [
+    "ここまで、／ありがとう", "あとは、／リスにまかせて", "本日の係は／ここまでです",
+    "おつかれさま、／お茶どうぞ", "ここでいったん／一本締め", "出口でリスが／拍手してる",
+    "お見送りは／リスの担当", "帰り道は、／リスと一緒に", "今日はここで／お開きです",
+    "帰りの支度、／手伝うよ", "帰りの切符、／用意しました", "リス一同、／起立してお礼",
+  ],
+  "食べ物": [
+    "リス、思わず／箸を出した", "写真なのに、／席に着いた", "リスの分の／小皿も出した",
+    "缶を開けたら／お腹が鳴った", "ひと口の幅を／考えてる", "見返すたびに／いただきます",
+    "来年の一食目、／立候補です", "おやつの時間を／早めました", "リス、ここで／おしぼりを要求",
+    "写真の前に／お茶を置いた", "しっぽまで／食卓についた", "おかわりは／もう一枚",
+  ],
+  "動物": [
+    "リス、そっと／席をつめた", "この一枚、／撮影係に拍手", "カメラの横で／リスも整列",
+    "この一枚に／どんぐり一票", "しっぽでそっと／ごあいさつ", "リス、ここで／声を小さくした",
+    "写真の端で／名刺を渡したい", "席は、／お好きなところへ", "缶のふたまで／ほほえんでる",
+    "この一枚、／缶の表紙に", "リスの自己紹介／練習してきた", "どんぐり持って／ごあいさつへ",
+  ],
+  "場所": [
+    "リス、先に／靴をはきました", "写真の中に／寄り道したい", "代わりにリスが／下見に行きたい",
+    "缶の窓から／この景色がいい", "リスの地図に／丸がついた", "行き先だけ／先に決まった",
+    "この先、／寄り道の予感", "リスの足が／先に出発した", "ここで、／深呼吸ひとつ",
+    "次の休みに／丸をつけた", "地図の上で／待ち合わせよう", "ここで一枚、／リスも撮りたい",
+  ],
+  "画面": [
+    "リスの指が／ここで止まった", "画面の端に／しおりを一枚", "缶の中から／タップしてる",
+    "一枚だけ、／別の窓にどうぞ", "ここ、あとで／また開きたい", "指が戻って／二度見してる",
+    "スクロールは／ここでひと休み", "画面に挟める／しおりがほしい", "画面の奥に／席がひとつある",
+    "リスの指が／画面に届かない",
+  ],
+  "家宝": [
+    "床の間、／あけといて", "桐の箱、／買っといて", "孫の孫まで、／よろしく",
+    "国宝より先に、／うちの宝", "缶ごと、／額に入れよう", "リス、／白い手袋にした",
+    "これを見る日は／祝日にします", "うちの博物館、／本日開館", "ふたを開ける前／一礼します",
+    "家宝の箱に／入れる箱もいる", "展示は一日／一組までです", "家の歴史、／ここで一ページ",
+  ],
+  "家宝の子": [
+    "家の宝です、／以上", "末代まで、／じまんします", "リス、／両手で拍手です",
+    "額縁を、／選んでおきます", "一枚目から／表紙に決定", "この一枚で／展覧会ひらこう",
+    "うちの特等席、／こちらです", "拍手の音で／缶がゆれてる", "リスの勲章も／お付けします",
+    "この一枚には／金のしおり",
+  ],
+  "でも": [
+    "席は、／あけてあった", "それは、／知らなかった", "いちばん上に、／入れとくね",
+    "特等席、／どうぞ", "ハンコ、／押し直しました", "おかえり、／缶はこっちです",
+    "決めるのは／やっぱりあなた", "リス、ここで／一票変えます", "了解、ふたは／まだ開いてる",
+    "では、／どんぐりの隣へ",
+  ],
 };
 const HOLD = ["個人", "確認", "発信"], QUIET = [...HOLD, "静かに", "手紙"]; // QUIET では、缶もシールも出さない
 // AIの文に混ざっていたら使わない言葉
@@ -147,12 +219,48 @@ function small(photo) { // AIに渡すのは、長い辺768pxのJPEGだけ（位
   return new Promise(r => c.toBlob(r, "image/jpeg", .82));
 }
 
+// このページを開いている間だけ。写真・個人の識別子・編集された投稿文は使わない。
+const recentLines = [];
+function lineKey(line) {
+  return line.normalize("NFKC").replace(/[\s、。!?,.…「」『』・/〜~]/g, "").replace(/([てで])いる/g, "$1る");
+}
+function freshLine(pool, candidates = []) {
+  const fresh = line => {
+    const key = lineKey(line);
+    // 主語を入れ替えただけのオチも続けない。
+    return !recentLines.some(prev => prev === key || (key.length >= 6 && prev.slice(-6) === key.slice(-6)));
+  };
+  const options = pool.filter(fresh);
+  const line = candidates.find(fresh) || any(options.length ? options : pool.filter(s => lineKey(s) !== recentLines[0]));
+  recentLines.unshift(lineKey(line));
+  if (recentLines.length > 8) recentLines.pop();
+  return line;
+}
+function chooseLine(a, verdict) {
+  const g = a.group;
+  if (g === "人" || (QUIET.includes(g) && g !== "確認")) return freshLine(WORDS[g]);
+  const safe = s => {
+    if (typeof s !== "string" || !s.trim()) return false;
+    const text = s.normalize("NFKC");
+    if (/[\r\n@#]|https?:/i.test(text) || text.replace(/\D/g, "").length >= 6) return false;
+    const key = lineKey(s);
+    if (!key || HURT.test(g === "確認" ? key.replace("病院", "") : key)) return false;
+    if (g === "確認") return ASK.test(key);
+    if (g === "動物" && /もう|最後|眠っ|寝る/.test(key)) return false;
+    const rows = s.split("／");
+    return rows.length <= 2 && rows.join("").length <= 14 && (rows.length === 1 || rows.every(row => row.trim() && row.length <= 8));
+  };
+  // 相談先が正しければ、同じ案内でも残す。別案や冗談に置き換えない。
+  if (g === "確認") return safe(a.line) ? a.line : freshLine(WORDS["確認"]);
+  const pool = verdict === "すてる" ? WORDS["すてる"] : Array.isArray(WORDS[g]) ? WORDS[g] : WORDS["とっとく"];
+  return freshLine(pool, (a.hide ? [a.line] : [a.line, a.alt]).filter(safe));
+}
+
 function settle(a) { // AIの返事を、出してよい形に決める
   const g = a.group, quiet = QUIET.includes(g), alive = g === "人" || g === "動物";
   if (g === "見せられない") throw { say: "この画像は、リスには見せられません。\n別の写真かスクショでどうぞ。", stop: true };
   const verdict = HOLD.includes(g) ? "ほりゅう" : (g === "物" || g === "画面") && a.verdict === "すてる" ? "すてる" : "とっとく";
-  let line = g === "確認" || !WORDS[g] ? a.line : any(WORDS[g]);
-  if (!line || HURT.test(line.replace("病院", "")) || g === "確認" && !ASK.test(line.replace("／", ""))) line = any(WORDS[g] ?? WORDS[verdict]);
+  const line = chooseLine(a, verdict);
   const names = Object.keys(SEALS).filter(n => n !== "金のどんぐり" && (!alive || SEALS[n].people));
   return { group: g, verdict, line, alive, blur: a.hide || ["個人", "手紙", "発信"].includes(g), seals: [],
     seal: names.includes(a.seal) ? a.seal : any(names), names, extra: quiet ? null : a.extra, bonus: quiet ? null : a.bonus, code: a.code };
@@ -174,7 +282,11 @@ async function look(photo) {
   let going = true, got;
   (async () => { for (let i = 0; going && t === turn; i++) { speak(LOOKS[i % LOOKS.length]); await wait(1300); } })();
   const from = performance.now();
-  try { got = settle(await ask(await small(photo))); }
+  try {
+    const answer = await ask(await small(photo));
+    if (t !== turn) return;
+    got = settle(answer);
+  }
   catch (e) {
     going = false; if (t !== turn) return;
     risu.className = ""; layer("line"); await speak(e?.rest ? "また、／あした" : e?.stop ? "別のを、／見せて" : "もう1回、／見せて");
@@ -206,7 +318,7 @@ async function opened(t, extra) {
   if (t !== turn) return;
   if (extra === "家宝" && now.verdict !== "家宝") {
     await speak("……まって。"); await wait(900); if (t !== turn) return;
-    await swap("家宝", any(WORDS[now.alive ? "家宝の子" : "家宝"])); if (t !== turn) return;
+    await swap("家宝", freshLine(WORDS[now.alive ? "家宝の子" : "家宝"])); if (t !== turn) return;
     return finish("めったに出ない「家宝」です。");
   }
   const gold = extra === "金のどんぐり", used = now.seals.map(s => s.name);
@@ -306,7 +418,7 @@ $("tall").onclick = async () => {
 $("keep").onclick = async () => { // 決めるのは人。「すてる」と言われても、とっとける
   const t = turn; count("keep");
   apart(now); only(); say(""); scrollTo({ top: 0, behavior: "smooth" });
-  await swap("とっとく", any(WORDS["でも"])); if (t !== turn) return;
+  await swap("とっとく", freshLine(WORDS["でも"])); if (t !== turn) return;
   finish("はい。とっとくに変えました。");
 };
 // 画像の中のひとことと判定から、端末で下書きを作る。贈り物のURLや写真のファイル名は使わない。
