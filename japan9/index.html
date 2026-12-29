@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>My Japan 9 · 9 places you want to go, in one picture</title>
+<meta name="description" content="Pick 9 places in Japan and get one picture to share. Choose famous places or type your own. Free. No app or sign-up needed.">
+<link rel="canonical" href="https://tottoku-app.jp/japan9/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tottoku">
+<meta property="og:title" content="My Japan 9">
+<meta property="og:description" content="9 places you want to go, in one picture. Free. No app or sign-up needed.">
+<meta property="og:url" content="https://tottoku-app.jp/japan9/">
+<meta property="og:image" content="https://tottoku-app.jp/japan9/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F4A3C">
+<link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" href="font/names.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="../9/nine.css">
+<link rel="stylesheet" href="japan9.css">
+</head>
+<body>
+<a id="ja" href="../9/?k=go" lang="ja" hidden>日本語で「行く9軒」を作る</a>
+<header><h1>My Japan 9</h1><div id="modes" role="group" aria-label="My Japan 9"></div><p id="lead"><span data-t="lead">9 places you want to go, in one picture</span><br><span data-t="free">Free. No app or sign-up needed.</span></p></header>
+<div id="kinds" hidden></div>
+<main>
+<section class="stage" aria-label="My Japan 9">
+<div id="card"><canvas id="cv" width="1080" height="1350" role="img"></canvas></div>
+<div class="row"><p id="note" role="status"></p><button id="tall" class="text" type="button"></button></div>
+<div id="after" hidden></div>
+<div id="bar" hidden><div><button id="peek" type="button" aria-label="My Japan 9"><canvas id="mini" width="192" height="240"></canvas></button><button id="share" class="main" type="button"></button></div></div>
+</section>
+<section class="side" data-label="famous">
+<form id="write"><input id="name" type="text" maxlength="48" autocomplete="off" enterkeyhint="done" data-label="hint"><button id="put" class="main" type="submit"></button></form>
+<div id="edit" class="row" hidden></div>
+<div id="heads" class="row"><h2 data-t="famous">Famous places</h2><button id="auto" class="text" type="button"></button><button id="more" type="button" hidden></button></div>
+<div id="ideas"></div>
+<div id="tools" class="row"></div>
+<noscript><p>To make a picture, turn on JavaScript in your browser.</p></noscript>
+<div class="app"><img src="../icon.png" alt="" width="48" height="48"><div><b data-t="name">Tottoku: Japan Travel Planner</b><p data-t="sub">Saved posts to map &amp; itinerary</p></div>
+<a class="sub" href="https://apps.apple.com/app/apple-store/id6839922621?pt=128590581&amp;ct=japan9&amp;mt=8" target="_blank" rel="noopener" data-t="store">View on the App Store</a></div>
+<p id="local" data-t="local">Your picture is made on this device. What you type isn’t sent anywhere.</p>
+</section>
+</main>
+<footer><select id="language" aria-label="Language"></select><a href="../privacy.html?lang=en" hreflang="en" data-t="privacy">Privacy Policy</a><a href="../terms.html?lang=en" hreflang="en" data-t="terms">Terms of Use</a></footer>
+<dialog id="out" aria-label="My Japan 9"><img id="shot" alt="My Japan 9"><p data-t="hold">Press and hold the picture to save it.</p><div><button id="copy" class="main" type="button" data-t="copy"></button><button id="close" class="text" type="button" data-t="close"></button></div></dialog>
+<script src="../9/core.js"></script><script src="../9/draw.js"></script><script src="words.js"></script><script src="world.js"></script><script src="../9/app.js"></script>
+</body>
+</html>

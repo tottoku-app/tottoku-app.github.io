@@ -1,0 +1,30 @@
+/* 「My Japan 9」のページだけの決まり。ほかは ../9/nine.css と同じ */
+/* 本文の書体に字が足りない言葉は、画面を全部、端末の書体で（1つの語の中で、字の形が混ざらないように） */
+.plain body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif}
+:lang(ko){word-break:keep-all}
+#lead,#note,#local{text-wrap:pretty}
+#ja{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;background:var(--card);color:var(--ink);font-size:13px;text-underline-offset:4px}
+/* 題と切りかえは1行に。入りきらない言葉では、切りかえを次の行へ */
+header{flex-wrap:wrap;gap:4px 12px;padding-top:6px;padding-bottom:10px}
+h1{font-size:22px;white-space:nowrap}
+#modes{max-width:100%}
+.seg{line-height:1.3}
+#lead{flex-basis:100%;margin:0;font-size:13px;line-height:1.6;min-height:3.2em;color:var(--sub)}
+/* 「行ったところ」のときは「行きたい場所を9つ」の行を出さない（高さはそのまま。絵が動かないように） */
+[data-mode=past] #lead [data-t=lead],[data-mode=past] #lead br{display:none}
+/* 絵の上の押す所は、右から左の言葉でも、絵と同じ左からの並び */
+#card{direction:ltr}
+#after p{white-space:pre-line}
+/* 長い言葉でも、書く所の案内が読めるように */
+#name::placeholder{font-size:15px}
+#name:placeholder-shown{text-overflow:ellipsis}
+#put{padding:8px 16px}
+#local{margin:0;font-size:13px;line-height:1.6;color:var(--sub)}
+footer{flex-wrap:wrap;gap:0 20px;margin-top:28px}
+#language{min-height:44px;max-width:100%;padding:0 14px;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;margin-inline-end:auto}
+@media(min-width:860px){
+#lead{min-height:0}#lead br{display:none}
+html:not([data-mode=past]) #lead [data-t=free]{margin-inline-start:16px}
+#card{max-width:min(100%,calc((100vh - 290px)*.8))}
+.tall #card{max-width:min(100%,calc((100vh - 290px)*.5625))}
+}
