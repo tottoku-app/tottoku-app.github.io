@@ -1,6 +1,6 @@
 /* 1画面に、カード1枚と押す所だけ。待つのも、判定も、オマケも、ぜんぶカードの中で起きる */
 @font-face { font-family: "Dela Gothic One"; src: url(dela.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Zen Maru Gothic"; src: url(zen.woff2?v=post1) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Zen Maru Gothic"; src: url(zen.woff2?v=app1) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   --green: #1F4A3C; --card: #285646; --cream: #F6EFE1; --soft: #B7C7BD; --line: #3E6B5B; --ink: #1B1B1A;
   --head: "Dela Gothic One", "Hiragino Sans", sans-serif;
@@ -71,10 +71,23 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
 body[data-at=done] #picks { flex-direction: row; }
 body[data-at=done] #picks button { font-size: 16px; padding: 8px; line-height: 1.3; }
 body[data-at=look] #acts { visibility: hidden; height: 178px; }
-#app { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 8px; padding: 14px 12px; border-radius: 18px; background: var(--card); color: var(--cream); text-decoration: none; font-size: 16px; line-height: 1.45; }
-#app img { border-radius: 14px; flex: none; }
-#app b { display: block; font: 400 20px/1.4 var(--head); }
-#app i { font-style: normal; display: block; text-align: left; }
+#app { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px 12px; width: 100%; margin-top: 8px; padding: 16px; border-radius: 18px; background: var(--card); color: var(--cream); text-decoration: none; font-size: 15px; line-height: 1.45; }
+#app img { border-radius: 14px; }
+#app b { display: block; margin-bottom: 4px; font: 400 22px/1.4 var(--head); }
+#app i { font-style: normal; display: block; text-align: left; color: var(--soft); }
+.app-story, .app-plus, .app-free { grid-column: 1 / -1; line-height: 1.6; word-break: auto-phrase; }
+.app-plus { margin-top: -8px; color: var(--soft); }
+.app-free { text-align: center; margin-bottom: -8px; }
+#app:not([href]) .app-free { margin-bottom: 0; }
+body[data-at=start] #app { order: 1; }
+.app-cta { display: none; }
+#app[href] .app-cta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; padding: 12px 16px; min-height: 52px; border-radius: 24px; background: var(--cream); color: var(--green); font-size: 17px; }
+#app[href]:active .app-cta { opacity: .82; }
+@media (max-width: 359px) {
+  #app { padding: 12px; }
+  #app img { width: 48px; height: 48px; }
+  #app b { font-size: 17px; }
+}
 #note { color: var(--soft); font-size: 15px; margin-top: 6px; }
 
 #risu.look { animation: look 1.1s ease-in-out infinite; }

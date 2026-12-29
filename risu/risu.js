@@ -398,8 +398,11 @@ $("cam").onchange = $("lib").onchange = async e => {
   try { await look(await open(file)); }
   catch { say("この画像は開けませんでした。\n別の画像で試してください。"); }
 };
-if (phone() === "Android") { $("app").removeAttribute("href"); $("appnote").textContent = "iPhoneアプリ「とっとく」\nAndroid版は、準備中です。"; }
-$("app").onclick = () => count("app");
+if (phone() === "Android") {
+  $("app").removeAttribute("href"); $("appnote").textContent = "Android版は準備中です。";
+} else {
+  $("app").onclick = () => count("app");
+}
 count("open");
 const gifted = new URLSearchParams(location.search).get("d"), held = ticket(), code = gifted || held || "";
 /^[A-Za-z0-9]{6,64}$/.test(code) ? got(code, code === held) : demo();
