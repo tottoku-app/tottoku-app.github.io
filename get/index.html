@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F4A3C">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o+BEVbp+NcAwmIIRwMrMwxpBBN9XaLLkyphgQRxdmSo='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Tottoku · Turn saved posts into a Japan trip</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tottoku">
+<meta property="og:title" content="Turn saved posts into a Japan trip">
+<meta property="og:description" content="Save places from Instagram, TikTok and X, then map them day by day. Free to download on iPhone.">
+<meta property="og:image" content="https://tottoku-app.jp/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6839922621">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+html{color-scheme:dark;background:#1F4A3C}
+body{color:#F6EFE1;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;line-height:1.52;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+main{max-width:540px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+header,.brand{display:flex;align-items:center;gap:8px;justify-content:space-between}
+header{flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.brand{font-size:19px;font-weight:800;letter-spacing:-.03em}
+header img{width:45px;height:auto}
+select{color:inherit;max-width:49%;font:inherit;font-size:16px;min-height:44px;min-width:0;padding-inline:10px;background:#285646;border:1px solid #80A594;border-radius:14px;cursor:pointer;text-overflow:ellipsis}
+h1{font-size:clamp(30px,8.4vw,42px);line-height:1.17;margin:0;text-wrap:balance;letter-spacing:-.025em}
+:lang(ko) :is(h1,.lead,li,.get,.open){word-break:keep-all;text-wrap:pretty}
+:lang(th) h1,:lang(hi) h1,:lang(ar) h1{letter-spacing:normal;line-height:1.35}
+.lead{font-size:17px;margin:14px 0 22px;color:#DFEAE4;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+.actions{display:grid;gap:6px;margin-bottom:22px}
+.get,.open{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 18px;min-height:48px;font-weight:700}
+.get{background:#F6EFE1;color:#1F4A3C;font-size:18px;line-height:1.3;min-height:56px;border-radius:28px;text-decoration:none;gap:12px}
+.get::after{content:"";border:solid;border-width:0 2.4px 2.4px 0;width:8px;height:8px;transform:rotate(-45deg);flex:none}
+[dir=rtl] .get::after{transform:rotate(135deg)}
+.get:active{background:#E1EDCB}
+.open{font-size:15px}
+ol{list-style:none;margin:0;padding:2px 18px;background:#295445;border-radius:18px;counter-reset:s}
+li{counter-increment:s;display:flex;align-items:center;gap:14px;padding:14px 0;font-weight:650;min-height:60px;text-wrap:pretty}
+li+li{border-top:1px solid #476D5F}
+li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:#F6EFE1;color:#1F4A3C;display:grid;place-items:center;font-weight:800}
+footer{display:flex;gap:2px 20px;flex-wrap:wrap;font-size:13px;color:#D1DFD7;margin-top:14px}
+footer a{min-height:44px;display:flex;align-items:center}
+:focus-visible{outline:3px solid #F7B48C;outline-offset:3px}
+@media(max-width:350px){header{margin-bottom:24px}.brand{font-size:17px;gap:5px}.brand img{width:38px}select{max-width:46%}.get{padding-inline:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<span class="brand" dir="ltr"><img src="../risu-run.png" alt="" width="480" height="434">Tottoku</span>
+<select id="language" aria-label="Language" hidden></select>
+</header>
+<h1 id="title">Turn saved posts into a Japan trip.</h1>
+<p class="lead" id="lead">Save places from Instagram, TikTok and X, then map them day by day. Free to download on iPhone.</p>
+<div class="actions">
+<a class="get" id="get" href="https://apps.apple.com/app/id6839922621?pt=128590581&amp;ct=app&amp;mt=8">Get Tottoku free</a>
+<a class="open" id="open" href="tottoku://">I already have Tottoku</a>
+</div>
+<ol role="list">
+<li id="s1">Save a post or screenshot</li>
+<li id="s2">Pick the places you like</li>
+<li id="s3">Plan each day on a map</li>
+</ol>
+<footer><a id="terms" href="../terms.html?lang=en" hreflang="en">Terms (EN)</a><a id="privacy" href="../privacy.html?lang=en" hreflang="en">Privacy (EN)</a></footer>
+</main>
+<script>
+const COPY = {
+  "en-US": {title:"Turn saved posts into a Japan trip.",lead:"Save places from Instagram, TikTok and X, then map them day by day. Free to download on iPhone.",steps:["Save a post or screenshot","Pick the places you like","Plan each day on a map"],cta:"Get Tottoku free",openApp:"I already have Tottoku"},
+  "en-GB": {title:"Turn saved posts into a Japan trip.",lead:"Save places from Instagram, TikTok and X, then map them day by day. Free to download on iPhone.",steps:["Save a post or screenshot","Pick the places you like","Plan each day on a map"],cta:"Get Tottoku free",openApp:"I already have Tottoku"},
+  "en-AU": {title:"Turn saved posts into a Japan trip.",lead:"Save places from Instagram, TikTok and X, then map them day by day. Free to download on iPhone.",steps:["Save a post or screenshot","Pick the places you like","Plan each day on a map"],cta:"Get Tottoku free",openApp:"I already have Tottoku"},
+  "en-CA": {title:"Turn saved posts into a Japan trip.",lead:"Save places from Instagram, TikTok and X, then map them day by day. Free to download on iPhone.",steps:["Save a post or screenshot","Pick the places you like","Plan each day on a map"],cta:"Get Tottoku free",openApp:"I already have Tottoku"},
+  "ko": {title:"저장한 게시물이 일본 여행이 됩니다.",lead:"인스타·틱톡·X에서 장소를 저장하고 날짜별 지도로 정리해 보세요. iPhone에서 무료로 다운로드할 수 있어요.",steps:["게시물이나 스크린샷 저장하기","마음에 드는 장소 고르기","지도에서 날짜별로 계획하기"],cta:"Tottoku 무료로 받기",openApp:"이미 Tottoku가 있어요"},
+  "zh-Hant": {title:"把收藏的貼文，變成日本旅行。",lead:"收藏 Instagram、TikTok 和 X 的地點，再按天排到地圖上。iPhone 可免費下載。",steps:["收藏貼文或截圖","挑選喜歡的地點","在地圖上安排每一天"],cta:"免費下載 Tottoku",openApp:"我已經有 Tottoku"},
+  "zh-Hans": {title:"把收藏的帖子，变成日本旅行。",lead:"收藏 Instagram、TikTok 和 X 的地点，再按天排到地图上。iPhone 可免费下载。",steps:["收藏帖子或截图","挑选喜欢的地点","在地图上安排每一天"],cta:"免费下载 Tottoku",openApp:"我已经有 Tottoku"},
+  "th": {title:"เปลี่ยนโพสต์ที่บันทึกไว้ให้เป็นทริปญี่ปุ่น",lead:"บันทึกสถานที่จาก Instagram, TikTok และ X แล้วจัดบนแผนที่รายวัน ฟรีบน iPhone",steps:["บันทึกโพสต์หรือภาพหน้าจอ","เลือกสถานที่ที่ชอบ","วางแผนแต่ละวันบนแผนที่"],cta:"รับ Tottoku ฟรี",openApp:"มี Tottoku แล้ว"},
+  "vi": {title:"Biến bài đã lưu thành chuyến đi Nhật.",lead:"Lưu địa điểm từ Instagram, TikTok và X rồi xếp lên bản đồ theo ngày. Miễn phí trên iPhone.",steps:["Lưu bài đăng hoặc ảnh chụp màn hình","Chọn những nơi bạn thích","Lên kế hoạch từng ngày trên bản đồ"],cta:"Tải Tottoku miễn phí",openApp:"Tôi đã có Tottoku"},
+  "id": {title:"Ubah postingan tersimpan jadi liburan ke Jepang.",lead:"Simpan tempat dari Instagram, TikTok, dan X lalu atur di peta per hari. Gratis di iPhone.",steps:["Simpan postingan atau tangkapan layar","Pilih tempat yang kamu suka","Rencanakan tiap hari di peta"],cta:"Dapatkan Tottoku gratis",openApp:"Saya sudah punya Tottoku"},
+  "ms": {title:"Tukar hantaran yang disimpan menjadi perjalanan ke Jepun.",lead:"Simpan tempat daripada Instagram, TikTok dan X, kemudian susun di peta ikut hari. Percuma di iPhone.",steps:["Simpan hantaran atau tangkapan skrin","Pilih tempat yang anda suka","Rancang setiap hari di peta"],cta:"Dapatkan Tottoku percuma",openApp:"Saya sudah ada Tottoku"},
+  "fil": {title:"Gawing biyahe sa Japan ang mga naka-save na post.",lead:"Mag-save ng lugar mula sa Instagram, TikTok at X, tapos ayusin sa mapa kada araw. Libre sa iPhone.",steps:["Mag-save ng post o screenshot","Piliin ang mga lugar na gusto mo","Planuhin bawat araw sa mapa"],cta:"Kunin ang Tottoku nang libre",openApp:"May Tottoku na ako"},
+  "hi": {title:"सहेजी पोस्ट को जापान यात्रा में बदलें।",lead:"Instagram, TikTok और X से जगहें सहेजें, फिर हर दिन के हिसाब से नक्शे पर लगाएँ। iPhone पर मुफ़्त।",steps:["पोस्ट या स्क्रीनशॉट सहेजें","पसंद की जगहें चुनें","नक्शे पर हर दिन की योजना बनाएँ"],cta:"Tottoku मुफ़्त पाएँ",openApp:"मेरे पास Tottoku है"},
+  "ar-SA": {title:"حوّل المنشورات المحفوظة إلى رحلة إلى اليابان.",lead:"احفظ الأماكن من Instagram وTikTok وX ثم رتّبها على الخريطة يومًا بيوم. مجاني على iPhone.",steps:["احفظ منشورًا أو لقطة شاشة","اختر الأماكن التي تعجبك","خطّط لكل يوم على الخريطة"],cta:"احصل على Tottoku مجانًا",openApp:"لديّ Tottoku بالفعل"},
+  "es-ES": {title:"Convierte tus publicaciones guardadas en un viaje a Japón.",lead:"Guarda lugares de Instagram, TikTok y X y colócalos en el mapa día a día. Gratis en iPhone.",steps:["Guarda una publicación o captura","Elige los lugares que te gustan","Planifica cada día en el mapa"],cta:"Descargar Tottoku gratis",openApp:"Ya tengo Tottoku"},
+  "es-MX": {title:"Convierte tus publicaciones guardadas en un viaje a Japón.",lead:"Guarda lugares de Instagram, TikTok y X y colócalos en el mapa día a día. Gratis en iPhone.",steps:["Guarda una publicación o captura","Elige los lugares que te gustan","Planifica cada día en el mapa"],cta:"Descargar Tottoku gratis",openApp:"Ya tengo Tottoku"},
+  "fr-FR": {title:"Transformez vos publications enregistrées en voyage au Japon.",lead:"Enregistrez des lieux depuis Instagram, TikTok et X, puis placez-les sur la carte jour par jour. Gratuit sur iPhone.",steps:["Enregistrez une publication ou une capture d’écran","Choisissez les lieux qui vous plaisent","Planifiez chaque jour sur la carte"],cta:"Obtenir Tottoku gratuitement",openApp:"J’ai déjà Tottoku"},
+  "fr-CA": {title:"Transformez vos publications enregistrées en voyage au Japon.",lead:"Enregistrez des lieux depuis Instagram, TikTok et X, puis placez-les sur la carte jour par jour. Gratuit sur iPhone.",steps:["Enregistrez une publication ou une capture d’écran","Choisissez les lieux qui vous plaisent","Planifiez chaque jour sur la carte"],cta:"Obtenir Tottoku gratuitement",openApp:"J’ai déjà Tottoku"},
+  "de-DE": {title:"Machen Sie aus gespeicherten Beiträgen eine Japanreise.",lead:"Orte von Instagram, TikTok und X speichern und Tag für Tag auf der Karte anordnen. Kostenlos auf dem iPhone.",steps:["Beitrag oder Screenshot speichern","Lieblingsorte auswählen","Jeden Tag auf der Karte planen"],cta:"Tottoku kostenlos holen",openApp:"Ich habe Tottoku schon"},
+  "it": {title:"Trasforma i post salvati in un viaggio in Giappone.",lead:"Salva luoghi da Instagram, TikTok e X e mettili sulla mappa giorno per giorno. Gratis su iPhone.",steps:["Salva un post o uno screenshot","Scegli i luoghi che ti piacciono","Pianifica ogni giorno sulla mappa"],cta:"Scarica Tottoku gratis",openApp:"Ho già Tottoku"},
+  "pt-BR": {title:"Transforme posts salvos em uma viagem ao Japão.",lead:"Salve lugares do Instagram, TikTok e X e organize no mapa dia a dia. Grátis no iPhone.",steps:["Salve um post ou print","Escolha os lugares de que gosta","Planeje cada dia no mapa"],cta:"Baixar Tottoku grátis",openApp:"Já tenho o Tottoku"},
+  "pt-PT": {title:"Transforme publicações guardadas numa viagem ao Japão.",lead:"Guarde locais do Instagram, TikTok e X e organize no mapa dia a dia. Grátis no iPhone.",steps:["Guarde uma publicação ou captura","Escolha os locais de que gosta","Planeie cada dia no mapa"],cta:"Obter o Tottoku grátis",openApp:"Já tenho o Tottoku"},
+  "ru": {title:"Превратите сохранённые посты в поездку в Японию.",lead:"Сохраняйте места из Instagram, TikTok и X и раскладывайте их по карте по дням. Бесплатно на iPhone.",steps:["Сохраните пост или скриншот","Выберите любимые места","Планируйте каждый день на карте"],cta:"Скачать Tottoku бесплатно",openApp:"У меня уже есть Tottoku"},
+  "tr": {title:"Kaydettiğin gönderileri Japonya gezisine dönüştür.",lead:"Instagram, TikTok ve X'ten yerleri kaydet, gün gün haritaya yerleştir. iPhone'da ücretsiz.",steps:["Gönderi veya ekran görüntüsü kaydet","Sevdiğin yerleri seç","Her günü haritada planla"],cta:"Tottoku'yu ücretsiz indir",openApp:"Tottoku zaten var"}
+};
+const SOURCES = ["trip","postcard","vote","app"];
+const params = new URLSearchParams(location.search);
+const labels={
+  "en-US":["English (US)","Terms","Privacy","Language"],"en-AU":["English (AU)"],"en-CA":["English (CA)"],"en-GB":["English (UK)"],
+  ko:["한국어","이용약관","개인정보 처리방침","언어"],"zh-Hant":["繁體中文","使用條款","隱私權政策","語言"],"zh-Hans":["简体中文","使用条款","隐私政策","语言"],
+  th:["ไทย","ข้อกำหนดการใช้งาน","นโยบายความเป็นส่วนตัว","ภาษา"],vi:["Tiếng Việt","Điều khoản","Quyền riêng tư","Ngôn ngữ"],
+  id:["Bahasa Indonesia","Ketentuan","Privasi","Bahasa"],ms:["Bahasa Melayu","Terma","Privasi","Bahasa"],fil:["Filipino","Mga tuntunin","Pagkapribado","Wika"],
+  hi:["हिन्दी","उपयोग की शर्तें","गोपनीयता","भाषा"],"ar-SA":["العربية","شروط الاستخدام","الخصوصية","اللغة"],
+  "es-ES":["Español (ES)","Condiciones","Privacidad","Idioma"],"es-MX":["Español (MX)"],
+  "fr-FR":["Français (FR)","Conditions","Confidentialité","Langue"],"fr-CA":["Français (CA)"],
+  "de-DE":["Deutsch","Nutzungsbedingungen","Datenschutz","Sprache"],it:["Italiano","Termini","Privacy","Lingua"],
+  "pt-BR":["Português (BR)","Termos","Privacidade","Idioma"],"pt-PT":["Português (PT)"],
+  ru:["Русский","Условия","Конфиденциальность","Язык"],tr:["Türkçe","Koşullar","Gizlilik","Dil"]
+};
+const keys=Object.keys(COPY);
+function pick(raw){
+  const tag=String(raw||"").trim().replace(/_/g,"-").toLowerCase();
+  const exact=keys.find(key=>key.toLowerCase()===tag);
+  if(exact)return exact;
+  if(!/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/.test(tag))return null;
+  const base=tag.split("-")[0];
+  if(base==="zh")return /-hant(?:-|$)/.test(tag)||(!tag.includes("-hans")&&/-(tw|hk|mo)(-|$)/.test(tag))?"zh-Hant":"zh-Hans";
+  if(base==="es")return tag==="es"||tag.startsWith("es-es")?"es-ES":"es-MX";
+  if(base==="tl")return "fil";
+  if(base==="pt")return tag.endsWith("-pt")?"pt-PT":"pt-BR";
+  return keys.find(key=>key.split("-")[0]===base)||null;
+}
+function render(lang){
+  const c=COPY[lang], local=labels[lang].length>1?labels[lang]:labels[pick(lang.split("-")[0])];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar-SA"?"rtl":"ltr";
+  for(const key of ["title","lead"])document.getElementById(key).textContent=c[key];
+  c.steps.forEach((s,i)=>{document.getElementById("s"+(i+1)).textContent=s;});
+  document.getElementById("get").textContent=c.cta;
+  document.getElementById("open").textContent=c.openApp;
+  document.getElementById("terms").textContent=local[1]+" (EN)";
+  document.getElementById("privacy").textContent=local[2]+" (EN)";
+  document.title="Tottoku · "+c.title;
+  menu.value=lang;menu.setAttribute("aria-label",local[3]);
+}
+const src=params.get("c");
+const ct=SOURCES.includes(src)?src:"app";
+document.getElementById("get").href="https://apps.apple.com/app/id6839922621?pt=128590581&ct="+ct+"&mt=8";
+const menu=document.getElementById("language");
+{
+  for(const key of keys){
+    const opt=document.createElement("option"); opt.lang=key; opt.value=key; opt.dir="auto"; opt.textContent=labels[key][0];
+    menu.appendChild(opt);
+  }
+  menu.hidden=false;
+  menu.addEventListener("change",()=>render(pick(menu.value)||"en-US"));
+}
+render(pick(params.get("l"))||pick(navigator.language)||"en-US");
+</script>
+</body>
+</html>
