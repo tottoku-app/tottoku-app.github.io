@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="main.png">
-<link rel="stylesheet" href="gacha.css?v=2">
-<script defer src="gacha.js?v=2"></script>
+<link rel="stylesheet" href="gacha.css?v=3">
+<script defer src="gacha.js?v=3"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -131,7 +131,7 @@
     </svg>
   </button>
   <div class="actions">
-    <p id="lead">スクショも写真も、1〜30枚。</p>
+    <p id="lead">スクショも写真も、1枚から。<br>まとめて選ぶと最大30枚をランダム抽選！</p>
     <input id="picker" hidden type="file" multiple accept="image/*">
     <button id="choose" class="solid"><svg class="ic"><use href="#gallery"/></svg>写真を選んで回す</button>
     <button id="again" class="solid" hidden><svg class="ic"><use href="#turn"/></svg><span>ガチャを回す</span></button>
@@ -139,11 +139,13 @@
       <button class="plain" id="paste" hidden><svg class="ic"><use href="#clip"/></svg>コピーした画像を使う</button>
       <button class="plain" id="demo"><svg class="ic"><use href="#turn"/></svg>写真なしで遊ぶ</button>
       <button class="plain" id="add" hidden>写真を足す</button>
+      <button class="plain" id="mix-again" hidden>もう一度混ぜる</button>
     </div>
     <div id="manage" hidden><button id="replace" class="plain">選び直す</button><button id="clear" class="plain">写真を外す</button></div>
     <div id="state" role="status" aria-live="polite"></div>
     <p class="small drop-hint">この画面に画像をドロップしても遊べます</p>
     <p class="privacy"><svg class="ic"><use href="#lock"/></svg>写真は端末の外に送られません</p>
+    <button class="plain book-link" id="home-book" hidden></button>
   </div>
 </main>
 <noscript>ガチャで遊ぶにはJavaScriptをオンにしてください。</noscript>
@@ -154,11 +156,12 @@
   <button class="x" aria-label="閉じる"><svg class="ic"><use href="#close"/></svg></button>
   <h2 id="guide-title">ガチャの遊び方</h2>
   <ol>
-   <li>「写真を選んで回す」でスクショや普通の写真を1〜30枚選んでね。見本で試すなら「写真なしで遊ぶ」を押してね。</li>
+   <li>「写真を選んで回す」でスクショや写真をまとめて選んでね。31枚以上なら、自動で30枚を抽選。見本は「写真なしで遊ぶ」で試せます。</li>
    <li>何のために残したか、覚えてた？ 答えた写真を集計して、リスが賞を贈るよ。画像の中身は分析しません。</li>
    <li>続けて引くと結果が変わるかも。同じ1枚に答え直したら最後の答えだけを数えます。「選び直す」で最初から。</li>
   </ol>
-  <p>iPhoneでスクショを探すなら、写真アプリの「コレクション」で「メディアタイプ」から「スクリーンショット」を開いてみてね。</p>
+  <p>昔のスクショを探すなら、iPhoneの写真選択画面で「スクリーンショット」を探してみてね。写真アプリでは「コレクション」の「メディアタイプ」にあります。選んでいない写真にはアクセスしません。</p>
+  <p>「次の1枚」は同じ回の続き。31枚以上なら「混ぜて最初から」で前の回答をリセットし、選び直さずにまだ出ていない写真から順に引きます。</p>
   <p>すでに画像をコピーしたら「コピーした画像を使う」で追加できます。パソコンでは Ctrl＋V や ⌘＋V でも。写真はこのページを開いている間だけ使います。</p>
   <p>共有する画像と文章には、賞と結果、自分で書いたひとことが入ります。リンクに含むのは回答ごとの枚数だけ。元の写真はどれにも入りません。</p>
   <p>X・Threads・LINEには文章とリンクを用意します。画像を付けるなら「画像保存」で保存してから添付してね。Instagramにはストーリーズ用の縦長画像を用意します。ほかのSNSには「結果をシェア」か、画像保存とリンクのコピーで。</p>
@@ -225,13 +228,31 @@
       <button id="back" class="plain">戻る</button>
     </div>
   </div>
-  <div class="options"><button class="plain" id="next">もう一度引く</button><button id="own" class="plain">自分の写真で</button><button id="more" class="plain" hidden>写真を足して回す</button></div>
+  <div class="options">
+    <button class="plain" id="next">もう一度引く</button>
+    <button id="own" class="plain">自分の写真で</button>
+    <button id="more" class="plain" hidden>写真を足して回す</button>
+    <button id="remix" class="plain" hidden>混ぜて最初から</button>
+  </div>
+  <button class="book-link" id="result-book" hidden></button>
   <a class="app" hidden href="https://apps.apple.com/jp/app/id6839922621?pt=128590581&amp;ct=gacha26_result&amp;mt=8" target="_blank" rel="noopener noreferrer">
     <strong id="benefit"></strong>
     <span id="feature"></span>
     <span class="install">とっとくを無料で入手</span>
     <small>iPhone用・月100件まで保存無料・アプリ内課金あり</small>
   </a>
+ </div>
+</dialog>
+<dialog id="album" aria-labelledby="album-title">
+ <div class="panel">
+  <button class="x" aria-label="賞あつめを閉じる"><svg class="ic"><use href="#close"/></svg></button>
+  <h2 id="album-title">賞あつめ</h2>
+  <p id="album-hint"></p>
+  <div id="stamps"></div>
+  <label for="remember"><input type="checkbox" id="remember">集めた賞だけこの端末に残す</label>
+  <p class="small" role="status" id="memory-note"></p>
+  <button class="solid" id="keep-playing">遊びに戻る</button>
+  <button class="plain" id="restart">混ぜて最初から</button>
  </div>
 </dialog>
 <dialog id="large" aria-label="引いた写真の拡大表示"><button class="x" aria-label="拡大表示を閉じる"><svg class="ic"><use href="#close"/></svg></button><img id="full" alt="引いた写真"></dialog>

@@ -4,7 +4,7 @@
   const toy = $("toy"), picker = $("picker"), win = $("win");
   const shots = [...document.querySelectorAll(".shot")];
   const covers = shots.map(el => el.getAttribute("href"));
-  const prompt = $("lead").textContent;
+  const prompt = Array.from($("lead").childNodes,n=>n.nodeName==="BR" ? "\n" : n.textContent).join("");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const samples = [
     ["go-dessert.webp", "パフェ保留賞", "パフェは別腹。\n行く日は別の日。"],
@@ -74,6 +74,74 @@
     if (result.total>=1 && result.total<=30) return result;
   }
   const friend = invitation();
+  // 各賞が初めて出せる最小の枚数で並べる。記録してよいのは集めた賞の番号だけ。
+  const catalog = [[1,0,0],[0,1,0],[0,0,1],[2,0,0],[0,2,0],[0,0,2],[1,1,0],[1,0,1],[0,1,1],
+    [2,1,0],[0,2,1],[1,0,2],[1,1,1],[2,2,1]].map(diagnose);
+  const albumKey = "tottoku.gacha.2026.awards";
+  const earned = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(albumKey));
+    if (Array.isArray(saved)) {
+      for (const id of saved) if (Number.isInteger(id) && catalog[id]) earned.add(id);
+      $("remember").checked = true;
+    }
+  } catch { /* 保存できない端末でもこの回は集められる */ }
+  function rememberAwards() {
+    const keep = $("remember").checked;
+    try {
+      if (keep) localStorage.setItem(albumKey,JSON.stringify([...earned]));
+      else localStorage.removeItem(albumKey);
+      $("memory-note").textContent = keep ? "写真やひとことは残りません。オフにすると記録を消します。" :
+        "このページを閉じるまで集められます。";
+    } catch {
+      $("remember").checked = !keep;
+      $("memory-note").textContent = keep ? "この端末ではページを閉じるまで集められます。" :
+        "記録を消せませんでした。ブラウザのサイトデータをご確認ください。";
+    }
+  }
+  function bookLink(result) {
+    const id = result?.counts ? catalog.findIndex(a=>a.title===result.title) : -1;
+    const isNew = id>=0 && !earned.has(id);
+    if (isNew) {
+      earned.add(id);
+      if ($("remember").checked) rememberAwards();
+    }
+    const label = "賞あつめ　"+earned.size+" / "+catalog.length;
+    $("home-book").hidden = !earned.size;
+    $("home-book").textContent = label;
+    $("result-book").hidden = id<0;
+    $("result-book").textContent = (isNew ? "新しい賞！　" : "")+label;
+  }
+  bookLink();
+  $("remember").onchange = rememberAwards;
+  $("home-book").onclick = $("result-book").onclick = () => {
+    $("album-title").textContent = "賞あつめ　"+earned.size+" / "+catalog.length;
+    const missing = catalog.find(a=>!earned.has(a.title));
+    $("album-hint").textContent = !missing ? "全種類そろった！今年の「あとで」名人。" :
+      missing.total===1 ? "1枚目だけでも出会える賞が3つ。「最初から」で別の1枚を引いてみよう。" :
+      missing.total===2 ? "2枚目で同じ答えが続いても、別々の答えでも、新しい賞に出会えるよ。" :
+      missing.total===3 ? "3枚の答えが全部違うときにも、特別な賞があるよ。" : "最後の賞は、5枚以上でふたつの答えが同率1位になると出会えるよ。";
+    $("restart").hidden = !pictures.length;
+    $("stamps").replaceChildren(...catalog.map((a,i)=>{
+      const stamp=document.createElement("span");
+      stamp.className = earned.has(i) ? "earned" : "";
+      stamp.textContent = earned.has(i) ? a.title : a.total+"枚から";
+      return stamp;
+    }));
+    if (!$("memory-note").textContent) $("memory-note").textContent = $("remember").checked ?
+      "写真やひとことは残りません。オフにすると記録を消します。" : "今はこのページを閉じるまで集められます。";
+    $("album").showModal();
+    $("album").scrollTop=0;
+  };
+  $("keep-playing").onclick = () => $("album").close();
+  $("restart").onclick = () => {
+    $("album").close();
+    if (win.open) win.close();
+    for (const picture of pictures) delete picture.feeling;
+    bag = [];
+    if (selection) spin(selection.files,false,true);
+    else spin();
+  };
   const app = document.querySelector("#win .app");
   if (friend) {
     $("intro-copy").textContent = "届いたのは「"+friend.title+"」";
@@ -140,6 +208,30 @@
   $("large").onclick = e => { if (e.target === $("full")) $("large").close(); };
 
   const limit = 30;
+  // 選択したファイルの参照は、このページを開いている間だけ。画像の展開は引くときの1枚だけ。
+  let selection = null;
+  function shuffled(values) {
+    for (let i=values.length-1;i>0;i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [values[i],values[j]]=[values[j],values[i]];
+    }
+    return values;
+  }
+  function round(source) {
+    const unseen=[], seen=[];
+    source.files.forEach((_,i)=>{
+      if (!source.failed.has(i)) (source.seen.has(i) ? seen : unseen).push(i);
+    });
+    // 既出分を混ぜるのは残りが30枚を切ってから。先頭30枚だけには偏らせない。
+    const order = shuffled(seen).concat(shuffled(unseen));
+    return {
+      take() {
+        const index=order.pop();
+        if (index===undefined) return;
+        return {index,file:source.files[index]};
+      }
+    };
+  }
   const paste = $("paste");
   const supportsPaste = typeof navigator.clipboard?.read === "function";
   function refresh() {
@@ -147,10 +239,18 @@
     $("choose").hidden = $("demo").hidden = !!count;
     $("again").hidden = $("manage").hidden = !count;
     paste.hidden = !supportsPaste || count >= limit;
-    $("add").hidden = count < 2 || count >= limit;
-    $("more").hidden = !count || count >= limit;
+    $("add").hidden = !!selection || count < 2 || count >= limit;
+    $("more").hidden = !!selection || !count || count >= limit;
+    $("remix").hidden = $("mix-again").hidden = !selection;
+    if (selection) {
+      paste.hidden = true;
+      const left = selection.files.length-selection.failed.size-selection.seen.size;
+      $("remix").textContent = "混ぜて最初から";
+      $("mix-again").textContent = left ? "混ぜて最初から（未登場"+left+"枚）" : "混ぜて最初から";
+    }
     $("again").querySelector("span").textContent = count===1 ? "写真を足して回す" : "ガチャを回す";
-    $("lead").textContent = count ? count+"枚の写真が入っているよ。" : prompt;
+    $("lead").textContent = selection ? selection.files.length+"枚からランダムに"+count+"枚。" :
+      count ? count+"枚の写真が入っているよ。" : prompt;
     toy.setAttribute("aria-label", count ? "選んだ写真でガチャを回す" : "写真を選んで回す");
     const drawn = pictures.filter(p => p.src);
     shots.forEach((el,i) => el.setAttribute("href",count ? drawn[shots.length-1-i]?.src || "main.png" : covers[i]));
@@ -158,11 +258,11 @@
   refresh();
   function setBusy(value) {
     busy = value;
-    [toy,paste,$("again"),$("choose"),$("demo"),$("add"),$("replace"),$("clear"),$("help")].forEach(b => b.disabled = value);
+    [toy,paste,$("again"),$("choose"),$("demo"),$("add"),$("replace"),$("clear"),$("mix-again"),$("help")].forEach(b => b.disabled = value);
   }
   function clearPictures() {
     for (const p of pictures) if (p.src) URL.revokeObjectURL(p.src);
-    pictures = []; bag = []; previous = active = null;
+    pictures = []; bag = []; previous = active = selection = null;
     picker.value = "";
     $("drawn").removeAttribute("src");
     $("full").removeAttribute("src");
@@ -231,7 +331,7 @@
       for (const item of items) {
         const type = item.types.find(t => imageType.test(t));
         if (type) files.push(await item.getType(type));
-        if (current !== generation || files.length + pictures.length > limit) break;
+        if (current !== generation || (pictures.length && files.length + pictures.length > limit)) break;
       }
     } catch {
       if (current === generation) message("貼り付けられませんでした。写真から選んでね。");
@@ -274,14 +374,23 @@
   });
 
   // 追加分から先に引き、未抽選の写真は次に残す。壊れた写真なら別の1枚を選ぶ。
-  async function draw(current,files,add) {
-    const fresh = files.map(f => ({file:f.slice(0,f.size,f.type)}));
+  async function draw(current,files,add,source) {
+    const deck = files.length && source ? round(source) : null;
+    const fresh = deck ? Array.from({length:limit},()=>deck.take()).filter(Boolean) :
+      files.map(f => ({file:f.slice(0,f.size,f.type)}));
+    if (deck && !fresh.length) return;
     const pool = fresh.length ? fresh : pictures;
     let remaining = fresh.length ? fresh.slice() : bag;
     let failed = 0;
     while (true) {
       if (!remaining.length) remaining = pool.length ? pool.slice() : samples.map(([src,...result])=>({src,result}));
-      const chosen = pick(previous && remaining.length>1 ? remaining.filter(p=>p.src !== previous) : remaining);
+      let eligible = remaining;
+      if (source) {
+        const unseen = remaining.filter(p=>!source.seen.has(p.index));
+        if (unseen.length) eligible=unseen;
+        else if (remaining.length>1) eligible=remaining.filter(p=>p.index!==source.last);
+      } else if (previous && remaining.length>1) eligible=remaining.filter(p=>p.src!==previous);
+      const chosen = pick(eligible);
       remaining.splice(remaining.indexOf(chosen),1);
       if (chosen.file) {
         const src = await localPicture(chosen.file);
@@ -292,17 +401,34 @@
         delete chosen.file;
         if (!src) {
           pool.splice(pool.indexOf(chosen),1);
+          if (source) {
+            source.failed.add(chosen.index);
+            const spare = (deck || source.deck)?.take();
+            if (spare) { pool.push(spare); remaining.push(spare); }
+          }
           failed++;
           if (!pool.length) break;
+          if (!(failed%24)) {
+            await new Promise(resolve=>setTimeout(resolve,0));
+            if (current!==generation) return;
+          }
           continue;
         }
         chosen.src = src;
       }
       if (files.length) {
         if (!add || !pictures.length) clearPictures();
+        if (source) {
+          selection=source;
+          source.deck=deck;
+        }
         pictures.push(...pool);
         bag.push(...remaining);
       } else bag = remaining;
+      if (source) {
+        source.seen.add(chosen.index);
+        source.last=chosen.index;
+      }
       previous = chosen.src;
       if (failed) message(failed+"枚を開けなかったので、ほかの写真から引いたよ。");
       return chosen;
@@ -328,6 +454,7 @@
   function showAward(result) {
     cleanupCard();
     award = result;
+    bookLink(result);
     app.hidden = $("award").hidden = $("result-actions").hidden = !result;
     $("prize").hidden = $("answers").hidden = !!result;
     const heading = result ? "award-name" : "result-title";
@@ -348,7 +475,7 @@
       prepareCard();
     } else {
       $("result-title").textContent = "これ、覚えてた？";
-      $("phrase").textContent = "写真をタップして拡大";
+      $("phrase").textContent = "タップで拡大。答えると賞が出るよ。";
     }
     win.scrollTop = 0;
     if (win.open) $(heading).focus({preventScroll:true});
@@ -361,14 +488,16 @@
     click(460);
     showAward(diagnose(counts));
   };
-  async function spin(files = [],add = false) {
-    if (busy || $("guide").open || $("large").open || (win.open && !files.length)) return;
-    const room = limit - (add ? pictures.length : 0);
-    if (files.length > room) {
-      message(room === limit ? "一度に選べるのは30枚までです。" :
+  async function spin(files = [],add = false,remix = false) {
+    if (busy || $("guide").open || $("large").open || $("album").open || (win.open && !files.length)) return;
+    const room = limit - pictures.length;
+    if (add && pictures.length && (selection || files.length > room)) {
+      message(selection ? "写真を入れ替えるには「選び直す」を押してね。" :
         room ? "追加できるのはあと"+room+"枚です。" : "30枚入っています。写真を選び直してね。");
       return;
     }
+    const source = !files.length || remix ? selection :
+      files.length>limit ? {files,seen:new Set(),failed:new Set()} : null;
     const current = ++generation;
     endDrag();
     setBusy(true);
@@ -376,15 +505,17 @@
     message("");
     $("lead").textContent = "ガチャガチャ……";
     toy.classList.add("spinning");
+    const repeat = !files.length && !!pictures.length;
+    toy.classList.toggle("quick",repeat);
     if (on) {
       audio.resume().catch(()=>{});
-      for (const delay of [0,110,210,316,470,630,850]) {
+      for (const delay of repeat ? [0,110,210,316,470] : [0,110,210,316,470,630,850]) {
         if (reduced.matches && delay) break;
         setTimeout(()=>{if (current===generation) click(delay<600 ? 780 : 350);},delay);
       }
     }
-    const animation = new Promise(resolve => setTimeout(resolve,reduced.matches ? 30 : 1050));
-    const chosen = await draw(current,files,add);
+    const animation = new Promise(resolve => setTimeout(resolve,reduced.matches ? 30 : repeat ? 540 : 1050));
+    const chosen = await draw(current,files,add,source);
     if (current !== generation) return;
     if (chosen) {
       active = chosen;
@@ -396,11 +527,13 @@
     refresh();
     setBusy(false);
     if (!chosen) return;
-    $("caption").textContent = active.feeling ? "答え直せるよ" : "あなたの1枚";
+    $("caption").textContent = active.feeling ? "答え直せるよ" :
+      selection ? selection.files.length+"枚から抽選　"+(pictures.length-bag.length)+" / "+pictures.length+"枚" :
+      pictures.length>1 ? (pictures.length-bag.length)+" / "+pictures.length+"枚" : "あなたの1枚";
     $("prize").classList.toggle("personal",!!pictures.length);
     $("own").hidden = !!pictures.length;
     $("next").textContent = pictures.length===1 ? "別の写真を選ぶ" :
-      pictures.length && bag.length ? "次を引く（残り"+bag.length+"枚）" : "もう一度引く";
+      pictures.length && bag.length ? "次の1枚" : selection ? "同じ写真で続ける" : "もう一度引く";
     showAward(active.result && {title:active.result[0],phrase:active.result[1],kind:"demo",link:landing+"#play"});
     win.showModal();
     win.scrollTop = 0;
@@ -417,6 +550,9 @@
     spin();
   };
   $("demo").onclick = () => spin();
+  $("remix").onclick = $("mix-again").onclick = () => {
+    if (selection) spin(selection.files,false,true);
+  };
   $("again").onclick = () => pictures.length===1 ? choose(true) : spin();
   toy.onclick = () => pictures.length ? spin() : choose(false);
   let drag;
