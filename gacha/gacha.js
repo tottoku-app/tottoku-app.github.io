@@ -17,25 +17,91 @@
   const awards = {
     new: [
       ["初対面賞", "はじめまして。\n私が保存したらしいです。"],
-      ["発掘大賞", "過去の私から\n心当たりのない贈り物。"],
+      ["全員初対面賞", "全部、私が保存した。\n全部、今日初めて見た。"],
       ["二度ぼれ賞", "これいいな。保存しよ。\n……もうしてた。"]
     ],
     yes: [
       ["再会賞", "これこれ！\nこれを忘れないようにしてた。"],
-      ["見る目あるで賞", "これ保存した日の私、\nなかなか趣味いいな。"],
-      ["年内すべりこみ賞", "「いつか」って、\n今日でもいいのか。"]
+      ["記憶力満点賞", "全部覚えてる。\nあとは、やるだけ。"],
+      ["あと一歩賞", "「いつか」って、\n今日でもいいのか。"]
     ],
     done: [
       ["有言実行賞", "見てる？ あの日の私。\nちゃんとやったよ。"],
-      ["伏線回収賞", "あの日のスクショが、\n今年の思い出になりました。"],
-      ["あとで卒業賞", "来年の私へ。\nこれはもう、やっといた。"]
+      ["あとで卒業賞", "あの日の「いつか」、\n全部やってました。"],
+      ["伏線回収賞", "あの日の「いつか」が、\n今年の思い出になりました。"]
     ]
   };
   const pick = a => a[Math.floor(Math.random()*a.length)];
-  // ローカルで開いた場合も画像を書き出せるよう、公式のハンコ絵だけはHTMLに内包。
-  const imageForCard = $("stamp-art");
+  const feelings = ["new","yes","done"];
+  const landing = "https://tottoku-app.jp/gacha/";
+  // 写真ごとの最後の返事を数える。同数なら両方の特徴を反映する。
+  function diagnose(counts) {
+    const [forgot,remembered,did] = counts;
+    const total = forgot+remembered+did, high = Math.max(...counts);
+    const leaders = feelings.filter((_,i) => counts[i]===high);
+    const kind = leaders[0];
+    const ties = {
+      "new-yes": [did ? "記憶の綱引き賞" : "半分初対面賞","覚えてた私と、\nすっかり忘れてた私。"],
+      "new-done": ["振れ幅大賞","やったことも、忘れたことも。\nどっちも私です。"],
+      "yes-done": ["着々と実行賞","覚えてた数だけ、\nちゃんとやってた。"],
+      "new-yes-done": ["三拍子そろった賞","忘れる。覚える。やってみる。\n全部、同じくらい私。"]
+    };
+    const [title,phrase] = ties[leaders.join("-")] || awards[kind][total===1?0:high===total?1:2];
+    const summary = total+"枚中"+(leaders.length>1 ?
+      "、忘れてた"+forgot+"枚、覚えてた"+remembered+"枚、もうやった"+did+"枚。" :
+      high+"枚"+({new:"、覚えてなかった。",yes:"、まだ覚えてた。",done:"、もうやってた。"}[kind]));
+    return {title,phrase,counts,total,summary,kind,link:landing+"#r="+counts.join("-")};
+  }
+  function compareWith(result) {
+    const pair = [friend.kind,result.kind].sort().join("-");
+    const duo = {
+      "new-new":"ふたりで見返せば、毎回サプライズ。",
+      "new-yes":"忘れる係と、覚えてる係。いいコンビ。",
+      "done-new":"ひとりが忘れる前に、もうひとりが実行。",
+      "yes-yes":"ふたりとも覚えてる。あとは日程だけ。",
+      "done-yes":"覚えてるうちに誘ってくれそうなふたり。",
+      "done-done":"「今度行こう」が本当に実現するふたり。"
+    };
+    const same = friend.title===result.title;
+    const lead = same ? "ふたりとも「"+result.title+"」！" : "友だちは「"+friend.title+"」。";
+    const tied = a => a.counts.filter(n=>n===Math.max(...a.counts)).length>1;
+    return lead + "\n" + (tied(friend) || tied(result) ? "次は一緒に撮った写真で勝負？" : duo[pair]);
+  }
+  function invitation() {
+    const match = /^#r=(0|[1-9]\d?)-(0|[1-9]\d?)-(0|[1-9]\d?)$/.exec(location.hash);
+    if (!match) return;
+    const result = diagnose(match.slice(1).map(Number));
+    if (result.total>=1 && result.total<=30) return result;
+  }
+  const friend = invitation();
+  const app = document.querySelector("#win .app");
+  if (friend) {
+    $("intro-copy").textContent = "届いたのは「"+friend.title+"」";
+    $("friend").textContent = friend.total+"枚で診断。あなたは何賞？";
+    $("friend").hidden = false;
+  }
+  if (friend || location.hash==="#play") {
+    for (const link of [app,document.querySelector("footer .store")]) {
+      const url = new URL(link.href);
+      url.searchParams.set("ct",(friend?"gacha26_friend":"gacha26_play")+(link===app?"_result":"_top"));
+      link.href = url.href;
+    }
+  }
+  const pitches = {
+    new: ["次は、忘れたころに会える。","気になる投稿を「とっとく」に保存。缶を振ると、前に保存した1枚が出てきます。"],
+    yes: ["「いつか行きたい」を、今週末に。","とっとくなら、SNSで見つけたお店をそのまま保存。行きたい日に予定を入れられます。"],
+    done: ["あの日の「やった」を残そう。","とっとくで、お店に「行った」、レシピに「作った」のハンコ。後からまとめて見返せます。"],
+    demo: ["次は、自分の保存で。","とっとくにお店やレシピを保存して、缶をひと振り。今日の1枚を引けます。"]
+  };
+  // 同じ写真でも本人の回答でリスの動作とコメントが変わる。
+  const quips = {
+    new:["証拠はある。記憶はない。","保存した私、趣味が合う。","忘れたおかげで二度ときめいた。"],
+    yes:["記憶力はある。決行日がない。","「今度行こう」の今度、いつ？","来年の私へ。よろしくね。"],
+    done:["「いつか」を回収してきました。","あの日の私、ナイス保存。","保存して終わらない私、えらい。"],
+    demo:["次は自分の写真で運試し。","今年のスクショ、何枚あるかな。"]
+  };
   let pictures = [], bag = [], previous = null, active, busy = false, generation = 0;
-  let award, cardURL, preparedCard, on = false, audio;
+  let award, cardURL, readyCard, revision = 0, timer, on = false, audio;
   const sound = $("audio");
 
   // 効果音だけを端末で作る。音をオンにしたときだけ再生。
@@ -85,7 +151,7 @@
     $("more").hidden = !count || count >= limit;
     $("again").querySelector("span").textContent = count===1 ? "写真を足して回す" : "ガチャを回す";
     $("lead").textContent = count ? count+"枚の写真が入っているよ。" : prompt;
-    toy.setAttribute("aria-label", count ? "選んだ写真でガチャを回す" : "スクショを選んで回す");
+    toy.setAttribute("aria-label", count ? "選んだ写真でガチャを回す" : "写真を選んで回す");
     const drawn = pictures.filter(p => p.src);
     shots.forEach((el,i) => el.setAttribute("href",count ? drawn[shots.length-1-i]?.src || "main.png" : covers[i]));
   }
@@ -244,27 +310,56 @@
     message(failed+"枚を開けませんでした。25MB以下の写真かスクショを選んでね。");
   }
   function cleanupCard() {
+    revision++;
+    clearTimeout(timer);
     if (cardURL) URL.revokeObjectURL(cardURL);
-    cardURL = null;
+    readyCard = cardURL = award = null;
     $("generated").removeAttribute("src");
+    $("generated").hidden = true;
+    $("sample-photo").removeAttribute("src");
     $("fallback").hidden = true;
-    $("notice").textContent = "";
+    $("custom").open = false;
+    $("comment").value = $("out").value = "";
+    resetSharing();
+    $("notice").textContent = $("compare").textContent = $("plain-result").textContent = "";
+    $("award-name").textContent = $("generated").alt = "";
+    document.body.classList.remove("showing-card");
   }
-  function showAward(answer) {
+  function showAward(result) {
     cleanupCard();
-    award = answer;
-    // 共有シートはタップ直後に開けるよう、先に生成を始める。
-    preparedCard = answer ? card().catch(()=>null) : null;
-    $("award").hidden = $("result-actions").hidden = !answer;
-    $("answers").hidden = !!answer;
-    $("result-title").textContent = answer ? answer[0] : "これ、覚えてた？";
-    $("phrase").textContent = answer ? answer[1] : "写真をタップして拡大";
+    award = result;
+    app.hidden = $("award").hidden = $("result-actions").hidden = !result;
+    $("prize").hidden = $("answers").hidden = !!result;
+    const heading = result ? "award-name" : "result-title";
+    win.setAttribute("aria-labelledby",heading);
+    if (result) {
+      // 画面を撮っても背景や前の写真が入らないようにする。
+      document.body.classList.add("showing-card");
+      $("sample").hidden = result.kind!=="demo";
+      if (result.kind==="demo") $("sample-photo").src = active.src;
+      $("privacy-note").textContent = result.counts ?
+        "写真は非公開。X・Threadsは画像を保存して添付。" : "見本で遊んだ結果として共有します。";
+      $("award-name").textContent = result.title;
+      $("plain-result").textContent = result.title+"\n"+result.phrase;
+      $("plain-result").hidden = false;
+      $("compare").hidden = !(result.counts && friend);
+      if (!$("compare").hidden) $("compare").textContent = compareWith(result);
+      [$("benefit").textContent,$("feature").textContent] = pitches[result.kind];
+      prepareCard();
+    } else {
+      $("result-title").textContent = "これ、覚えてた？";
+      $("phrase").textContent = "写真をタップして拡大";
+    }
     win.scrollTop = 0;
-    if (win.open) $("result-title").focus({preventScroll:true});
+    if (win.open) $(heading).focus({preventScroll:true});
   }
   $("answers").onclick = e => {
-    const options = awards[e.target.dataset.feeling];
-    if (options) { click(460); showAward(pick(options)); }
+    const answer = e.target.dataset.feeling;
+    if (!feelings.includes(answer) || !pictures.length || award) return;
+    active.feeling = answer;
+    const counts = feelings.map(f => pictures.filter(p=>p.feeling===f).length);
+    click(460);
+    showAward(diagnose(counts));
   };
   async function spin(files = [],add = false) {
     if (busy || $("guide").open || $("large").open || (win.open && !files.length)) return;
@@ -301,16 +396,18 @@
     refresh();
     setBusy(false);
     if (!chosen) return;
-    $("caption").textContent = pictures.length ? "あなたの1枚" : "おためしの1枚";
+    $("caption").textContent = active.feeling ? "答え直せるよ" : "あなたの1枚";
     $("prize").classList.toggle("personal",!!pictures.length);
     $("own").hidden = !!pictures.length;
-    $("next").textContent = pictures.length===1 ? "別の写真を選ぶ" : "もう一度引く";
-    showAward(active.result);
+    $("next").textContent = pictures.length===1 ? "別の写真を選ぶ" :
+      pictures.length && bag.length ? "次を引く（残り"+bag.length+"枚）" : "もう一度引く";
+    showAward(active.result && {title:active.result[0],phrase:active.result[1],kind:"demo",link:landing+"#play"});
     win.showModal();
     win.scrollTop = 0;
-    $("result-title").focus({preventScroll:true});
+    $(win.getAttribute("aria-labelledby")).focus({preventScroll:true});
   }
   win.onclose = () => {
+    if (win.open) return;
     cleanupCard();
     if (!busy) toy.focus({preventScroll:true});
   };
@@ -374,97 +471,252 @@
     setBusy(false);
   });
 
-  // 共有用の画像は公開素材と決まった文だけで描く。選択した写真の画素は渡さない。
-  function shareText() {
-    const address = location.hostname==="tottoku-app.jp" ? "\nhttps://tottoku-app.jp/gacha/" : "";
-    return "今年のスクショ、私は「"+award[0]+"」でした。\n"+award[1].replace("\n","")+"\n\n#あとでガチャ #とっとく"+address;
+  // 招待リンクには枚数だけを載せる。ひとことはカードと本人が送る文章に限る。
+  const destinations = {
+    post:"https://twitter.com/intent/tweet?text=",
+    threads:"https://www.threads.com/intent/post?text=",
+    line:"https://line.me/R/share?text="
+  };
+  function resetSharing() {
+    for (const id of Object.keys(destinations)) $(id).removeAttribute("href");
+    $("story-help").hidden = true;
+    $("copy-text").disabled = true;
   }
-  async function card() {
-    const [title, phrase] = award;
-    await Promise.all([document.fonts.ready,imageForCard.decode()]);
+  function shareText(channel="post") {
+    const {title,phrase,summary,link,kind} = award;
+    const line = readyCard.note || phrase.replace("\n","");
+    const prize = summary ? "今年の「あとで」は「"+title+"」" : "あとでガチャのおためしで「"+title+"」";
+    if (channel==="line") {
+      const invite = friend && summary ? (friend.title===title ? "同じ賞だったよ！" : "今度は一緒に撮った写真でやってみる？") :
+        "そっちは何賞？ 写真1枚でできるよ。";
+      return [friend && summary ? "あとでガチャ「"+title+"」" : prize,line,invite,link].join("\n");
+    }
+    if (channel==="threads") {
+      const question = {
+        new:"写真フォルダに、保存した記憶がないものってある？",
+        yes:"「いつか行こう」って保存した店、最後に行ったのはいつ？",
+        done:"今年、保存しておいて一番よかったものって何？",
+        demo:"みんな、撮ったスクショってあとから見返してる？"
+      };
+      return [line,prize,summary,"\n"+question[kind],"あとでガチャ｜とっとく",link].filter(Boolean).join("\n");
+    }
+    return [line,"",prize,summary,"あなたは何賞？ #あとでガチャ #とっとく",link].filter(x=>x!=null).join("\n");
+  }
+  // tools/gacha-qr.py で生成。画像からは回答を含まない共通の遊び場に戻る。
+  const qrRows = [533652863,274017089,390930013,391302493,390812765,273654849,534074751,2071296,440905965,301792257,217267675,280302124,109790326,475775786,470432351,163628942,186929123,246601630,75817933,87260476,134216547,521998080,190465407,51736897,234331741,328833885,344864093,189794881,171472255];
+  function drawQR(g,left,top,ink,paper) {
+    const size = 6;
+    g.fillStyle = paper;
+    g.fillRect(left,top,37*size,37*size);
+    g.fillStyle = ink;
+    qrRows.forEach((row,y) => {
+      for (let x=0; x<29; x++) if (row & (1<<x)) g.fillRect(left+(x+4)*size,top+(y+4)*size,size,size);
+    });
+  }
+  // 描画に使う画像は同梱の公式リスだけ。写真・ファイル名・メタデータは渡さない。
+  async function card(result,note,story=false) {
+    const {title,phrase,counts} = result;
+    let imageForCard = $(({new:"find-art",yes:"run-art"})[result.kind] || "stamp-art");
+    // file: からの別画像でCanvasの書き出しが制限される場合は内蔵のハンコにする。
+    if (imageForCard.src.startsWith("file:")) imageForCard = $("stamp-art");
+    try { await imageForCard.decode(); }
+    catch { imageForCard = $("stamp-art"); await imageForCard.decode(); }
+    await document.fonts.ready;
     const c = document.createElement("canvas");
-    c.width=1080; c.height=1350;
+    c.width=1080; c.height=story ? 1920 : 1350;
     const g=c.getContext("2d"), cream="#F6EFE1", green="#1F4A3C", red="#F0644C";
     g.fillStyle=green;
     g.fillRect(0,0,c.width,c.height);
-    g.lineWidth=3; g.strokeStyle=cream; g.strokeRect(41,41,998,1268);
+    const extra = story ? 1 : 0;
+    g.translate(0,extra*216);
+    g.lineWidth=4; g.strokeStyle=cream; g.strokeRect(32,32,1016,1286+extra*116);
     g.textAlign="center";
-    const text=(s,y,size,font,max=940)=>{
-      g.font=size+"px "+font+", sans-serif";
-      g.fillText(s,540,y,max);
+    const text=(s,x,y,size,font="Zen",max=940)=>{
+      g.font=(font==="Zen"?"700 ":"")+size+"px "+font+", sans-serif";
+      g.fillText(s,x,y,max);
     };
     g.fillStyle=cream;
-    text("＼  2026  スクショ表彰式  ／",158,42,"Zen");
-    text(title,324,108,"Dela");
-    const ratio = imageForCard.naturalHeight/imageForCard.naturalWidth;
-    g.drawImage(imageForCard,250,370,580,580*ratio);
+    text(counts?"＼  2026  あとでガチャ診断  ／":"＼  2026  あとでガチャ・おためし  ／",540,125,43);
+    text(title,540,270,126,"Dela",927);
+    g.translate(0,extra*36);
+    const width=400;
+    g.drawImage(imageForCard,300,310,width,width*imageForCard.naturalHeight/imageForCard.naturalWidth);
     g.save();
-    g.translate(838,714); g.rotate(-.22);
+    g.translate(791,530); g.rotate(-.21);
     g.strokeStyle=g.fillStyle=red;
-    for (const r of [85,72]) {
-      g.lineWidth=r===85?8:3;g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke();
+    for (const r of [81,68]) {
+      g.lineWidth=r===81?8:3;g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke();
     }
-    g.font="44px Dela";g.fillText("年末",0,-4);g.fillText("認定",0,43);
+    text("年末",0,-3,42,"Dela");
+    text("認定",0,43,42,"Dela");
     g.restore();
-    phrase.split("\n").forEach((line,i)=>text(line,1000+76*i,54,"Zen"));
-    text("あとでガチャ　｜　とっとく",1240,41,"Dela");
-    return new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(),"image/png"));
-  }
-  function fallback(blob) {
-    cleanupCard();
-    $("out").value = shareText();
-    $("post").href = "https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText());
-    $("fallback").hidden = false;
-    $("generated").hidden = $("save-hint").hidden = !blob;
-    if (blob) {
-      cardURL = URL.createObjectURL(blob);
-      $("generated").src = cardURL;
+    g.translate(0,extra*36);
+    let lines=phrase.split("\n");
+    if (note) {
+      // 絵文字や結合文字もできる限り途中で切らず、実際の幅で改行する。
+      g.font="700 58px Zen, sans-serif";
+      const chars=typeof Intl.Segmenter==="function" ?
+        Array.from(new Intl.Segmenter("ja").segment(note),part=>part.segment) : Array.from(note);
+      const half=Math.ceil(chars.length/2);
+      lines=g.measureText(note).width<=924 ? [note] : [chars.slice(0,half).join(""),chars.slice(half).join("")];
     }
+    lines.forEach((line,i)=>text(line,540,(lines.length===1?787:749)+74*i,58,"Zen",918));
+    g.translate(0,extra*24);
+    g.beginPath();
+    if (g.roundRect) g.roundRect(76,866,928,160,32);
+    else g.rect(76,866,928,160);
+    g.fill();
+    g.fillStyle=green;
+    if (counts) {
+      ["忘れてた","覚えてた","もうやった"].forEach((label,i)=>{
+        const x=232+308*i;
+        text(label,x,925,40);
+        text(String(counts[i]),x,998,68,"Dela");
+      });
+      g.fillRect(385,902,3,88);
+      g.fillRect(693,902,3,88);
+    } else {
+      text("次は、あなたの写真で。",540,971,55,"Dela");
+    }
+    g.translate(0,extra*20);
+    g.fillStyle=cream;
+    g.textAlign="left";
+    text("SNSの保存を整理するアプリ",82,1103,38,"Zen",645);
+    text("とっとく",82,1197,88,"Dela",630);
+    text("あなたもガチャを回してみる？",82,1270,41,"Zen",652);
+    drawQR(g,780,1060,green,cream);
+    try {
+      return await new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(),"image/png"));
+    } finally {
+      c.width=c.height=1;
+    }
+  }
+  function prepareCard(defer=false) {
+    clearTimeout(timer);
+    const current = ++revision;
+    const result = award;
+    const note = $("comment").value.trim().replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,"")
+      .replace(/[\ud800-\udfff]/gu,"");
+    readyCard = null;
+    $("share").disabled = $("story").disabled = $("download").disabled = true;
+    resetSharing();
+    $("fallback").hidden = true;
+    $("notice").textContent = "";
+    $("custom").querySelector("summary").textContent = note ? "ひとことを編集" : "ひとことを添える";
+    const finish = async () => {
+      const blob = await card(result,note).catch(()=>null);
+      if (current!==revision) return;
+      readyCard = {note,blob};
+      if (cardURL) URL.revokeObjectURL(cardURL);
+      cardURL = blob ? URL.createObjectURL(blob) : null;
+      const alt = [result.title,result.summary,note || result.phrase].filter(Boolean).join("　");
+      $("generated").alt = alt;
+      if (blob) $("generated").src = cardURL;
+      $("generated").hidden = !blob;
+      $("plain-result").hidden = !!blob;
+      $("plain-result").textContent = alt;
+      $("download").disabled = !blob;
+      $("share").disabled = false;
+      $("save-hint").hidden = !blob;
+      $("copy-text").disabled = false;
+      for (const [id,url] of Object.entries(destinations)) {
+        $(id).href = url + encodeURIComponent(shareText(id));
+      }
+      if (!blob) $("notice").textContent="画像を作れませんでした。文章だけでも共有できます。";
+      // 共有ボタンから同期的に共有シートを開けるよう、縦長の方も先に用意する。
+      if (!blob) return;
+      const vertical = await card(result,note,true).catch(()=>null);
+      if (current!==revision) return;
+      readyCard.vertical = vertical;
+      $("story").disabled = !vertical;
+      $("story-save").disabled = !vertical;
+      if (!vertical) $("notice").textContent="縦長画像を作れませんでした。「画像保存」で投稿用を使ってね。";
+    };
+    if (defer) timer=setTimeout(finish,140);
+    else finish();
+  }
+  $("comment").oninput = () => {
+    award.originalNote = $("comment").value;
+    prepareCard(true);
+  };
+  $("quip").onclick = () => {
+    const options = quips[award.kind], field = $("comment");
+    field.value = options[options.indexOf(field.value)+1] || award.originalNote || "";
+    prepareCard(true);
+  };
+  function fallback(text=shareText()) {
+    $("out").value = text;
+    $("fallback").hidden = false;
     win.scrollTop = 0;
-    $("back").focus({preventScroll:true});
+    $("copy").focus({preventScroll:true});
   }
   $("back").onclick = () => {
-    cleanupCard();
+    $("fallback").hidden = true;
     win.scrollTop = 0;
     $("share").focus({preventScroll:true});
   };
-  async function exportResult(download) {
-    const chosen = award;
-    $("download").disabled = $("share").disabled = true;
-    try {
-      const blob = await preparedCard;
-      if (!win.open || award !== chosen) return;
-      const filename = "atode-2026.png";
-      if (download && blob) {
-        const a = document.createElement("a");
-        a.href=URL.createObjectURL(blob);a.download=filename;
-        document.body.appendChild(a);a.click();a.remove();
-        setTimeout(()=>URL.revokeObjectURL(a.href),45000);
-        fallback(blob);
-        return;
-      }
-      if (!download && navigator.share) {
-        const payload = {text:shareText()};
-        if (blob && window.File && navigator.canShare) {
-          const files = [new File([blob],filename,{type:"image/png"})];
+  async function share(story=false) {
+    const chosen = readyCard;
+    if (!chosen || (story && !chosen.vertical)) return;
+    const button = $(story ? "story" : "share");
+    $("story-help").hidden = !story;
+    $("notice").textContent = "";
+    if (navigator.share) {
+      const payload = story ? {} : {text:shareText()};
+      try {
+        const image = story ? chosen.vertical : chosen.blob;
+        if (image && window.File && navigator.canShare) {
+          const files = [new File([image],story?"atode-2026-story.png":"atode-2026.png",{type:"image/png"})];
           if (navigator.canShare({files})) payload.files=files;
         }
-        try { await navigator.share(payload);return; }
-        catch (e) { if(e.name==="AbortError") return; }
+        if (story && !payload.files) return saveImage(true);
+        button.disabled = true;
+        await navigator.share(payload);
+        return;
+      } catch (e) {
+        if (e.name==="AbortError") return;
+      } finally {
+        if (chosen===readyCard) button.disabled = false;
       }
-      if (win.open && chosen===award) fallback(blob);
-      if (!blob) $("notice").textContent="画像を作れませんでした。文章だけでも共有できます。";
-    } finally { $("download").disabled = $("share").disabled = false; }
-  }
-  $("share").onclick=()=>exportResult(false);
-  $("download").onclick=()=>exportResult(true);
-  $("copy").onclick=async()=>{
-    try {
-      await navigator.clipboard.writeText(shareText());
-      $("notice").textContent="コピーしました。";
-    } catch {
-      $("out").focus(); $("out").select();
-      $("notice").textContent="選んだ文章をコピーしてね。";
     }
-  };
+    if (!win.open || chosen!==readyCard) return;
+    if (story) saveImage(true);
+    else fallback();
+  }
+  function saveImage(story) {
+    const chosen = readyCard;
+    const blob = story ? chosen?.vertical : chosen?.blob;
+    if (!blob || !win.open) return;
+    try {
+      const a = document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download=story?"atode-2026-story.png":"atode-2026.png";
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),45000);
+      $("notice").textContent = story ? "ストーリーズ用の画像です。保存したらInstagramで選んでね。" :
+        "保存した画像は、投稿画面で添付できます。";
+    } catch {
+      $("notice").textContent="カードを長押しして保存してね。";
+    }
+  }
+  $("share").onclick=()=>share();
+  $("download").onclick=()=>saveImage(false);
+  $("story").onclick=()=>share(true);
+  $("story-save").onclick=()=>saveImage(true);
+  async function copyResult(onlyLink) {
+    const current = award;
+    if (!current || (!onlyLink && !readyCard)) return;
+    const text = onlyLink ? current.link : shareText();
+    try {
+      await navigator.clipboard.writeText(text);
+      if (award===current) $("notice").textContent = onlyLink ? "リンクをコピーしました。" : "投稿文をコピーしました。";
+    } catch {
+      if (award!==current) return;
+      fallback(text);
+      $("out").focus(); $("out").select();
+      $("notice").textContent="選択中の部分をコピーしてね。";
+    }
+  }
+  for (const id of ["copy-link","link-only","story-link"]) $(id).onclick=()=>copyResult(true);
+  for (const id of ["copy","copy-text"]) $(id).onclick=()=>copyResult(false);
 })();
