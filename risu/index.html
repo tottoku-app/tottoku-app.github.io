@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>2026年の とっとく？すてる？</title>
 <!--WEB-->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://ckdlguqmscqhveuoeljf.supabase.co; base-uri 'none'; form-action 'none'">
@@ -20,10 +21,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <!--/WEB-->
 <meta name="theme-color" content="#1F4A3C">
-<link rel="stylesheet" href="risu.css">
+<link rel="stylesheet" href="risu.css?v=post1">
 <script defer src="draw.js"></script>
 <script defer src="ask.js"></script>
-<script defer src="risu.js"></script>
+<script defer src="risu.js?v=post1"></script>
 </head>
 <body data-at="start">
 <main>
@@ -47,14 +48,30 @@
     <button type="button" id="open" class="main" hidden>缶をあける</button>
     <button type="button" id="claim" class="main" hidden>1か月無料を受けとる</button>
     <button type="button" id="gift" class="main" hidden>iPhoneの人にあげる</button>
-    <button type="button" id="send" class="main" hidden>この画像をシェア</button>
+    <div id="post" hidden>
+      <div class="post-head">
+        <label for="post-text">投稿文<span id="editable">編集できます</span></label>
+        <button type="button" id="reset-post" hidden>元に戻す</button>
+        <button type="button" id="copy-post" aria-label="投稿文をコピー">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2"/></svg>コピー
+        </button>
+      </div>
+      <textarea id="post-text" rows="4" autocomplete="off" spellcheck="false" placeholder="ここに投稿文を書けます"></textarea>
+      <p id="post-note" role="status"></p>
+    </div>
+    <button type="button" id="send" class="main" hidden>画像と投稿文をシェア</button>
     <p id="perk" hidden>シェアすると、缶がもう1回あく。</p>
     <div id="nets" hidden>
-      <a id="save" download="tottoku-suteru.jpg">画像を保存</a>
-      <a id="x" target="_blank" rel="noopener">X</a>
-      <a id="threads" target="_blank" rel="noopener">Threads</a>
-      <a id="line-app" target="_blank" rel="noopener">LINE</a>
-      <a id="facebook" target="_blank" rel="noopener">Facebook</a>
+      <div id="intents">
+        <a id="x" target="_blank" rel="noopener noreferrer" aria-label="投稿文を入れてXを開く">Xで投稿</a>
+        <a id="threads" target="_blank" rel="noopener noreferrer" aria-label="投稿文を入れてThreadsを開く">Threads</a>
+        <a id="line-app" target="_blank" rel="noopener noreferrer" aria-label="投稿文を入れてLINEを開く">LINE</a>
+      </div>
+      <p id="attach"><span>この3つは投稿文のみ。</span><span>画像は保存して添付してね。</span></p>
+      <div class="other">
+        <a id="save" download="tottoku-suteru.jpg">画像を保存</a>
+        <a id="facebook" target="_blank" rel="noopener noreferrer">Facebookにリンクを送る</a>
+      </div>
     </div>
     <div id="tools" hidden>
       <button type="button" id="keep">でも、とっとく</button>

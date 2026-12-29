@@ -35,7 +35,7 @@ const wait = ms => new Promise(r => setTimeout(r, calm.matches ? Math.min(ms, 20
 const any = a => a[Math.floor(Math.random() * a.length)];
 const phone = () => $("phone")?.value || (/Android/i.test(navigator.userAgent) ? "Android" : /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent) ? "iPhone" : "PC");
 const fonts = Promise.all([document.fonts.load(`90px ${DELA}`, "すてる年"), document.fonts.load(`700 31px ${ZEN}`, "リスが決める")]).catch(() => {});
-const BUTTONS = ["open", "claim", "gift", "send", "perk", "nets", "tools", "again", "picks", "app"];
+const BUTTONS = ["open", "claim", "gift", "post", "send", "perk", "nets", "tools", "again", "picks", "app"];
 let turn = 0;     // 進むたびに増やす。古い動きは、ここが変わっていたら止まる
 let now = null;   // いまの1枚
 
@@ -154,6 +154,10 @@ function settle(a) { // AIの返事を、出してよい形に決める
 
 async function look(photo) {
   const t = ++turn, risu = $("risu");
+  if (now?.url) URL.revokeObjectURL(now.url);
+  $("done").removeAttribute("src");
+  $("post-text").value = "";
+  for (const id of ["x", "threads", "line-app", "facebook", "save"]) $(id).removeAttribute("href");
   now = { photo, risu, seals: [] };
   document.body.dataset.at = "look"; only(); say("リスが見ています"); scrollTo({ top: 0 });
   await fonts; if (t !== turn) return;
@@ -224,31 +228,46 @@ const ticket = code => { try { return code === undefined ? localStorage.don : co
 
 const small2 = () => { $("take").textContent = "撮る"; $("pick").textContent = "選ぶ"; };
 async function finish(text) {
-  await bake(); small2();
-  only("send", "tools", "again", "picks", "app", ...(now.bonus ? ["perk"] : []), ...(now.gold ? ["gift", ...(phone() === "Android" ? [] : ["claim"])] : []));
+  const it = now;
+  await bake();
+  if (it !== now) return;
+  small2();
+  only("post", "tools", "again", "picks", "app", ...(TRIAL ? [] : ["nets"]), ...(now.bonus ? ["perk"] : []), ...(now.gold ? ["gift", ...(phone() === "Android" ? [] : ["claim"])] : []));
   show("keep", now.verdict === "すてる");
   $("blur").textContent = now.blur ? "ぼかさない" : "ぼかす";
-  say(text || "長押しでも、画像を保存できます。");
+  $("tall").textContent = "縦長にする";
+  say(text || "");
+  $("post-text").value = it.draft ?? caption(it);
+  updatePost();
 }
 async function bake() { // 画面と同じ1枚と、縦長の1枚を、シェア用のJPEGにする
-  const it = now, old = it.url, tall = document.body.dataset.shape === "tall";
+  const it = now, tall = document.body.dataset.shape === "tall";
   const c = sheet(W, tall ? TALL : H);
+  // 連続でぼかしや形を変えた時、古い画像の送信と遅れて終わった描画を防ぐ
+  const revision = it.revision = (it.revision || 0) + 1;
+  it.file = null; $("send").disabled = true; $("save").removeAttribute("href");
   (tall ? drawTall : drawCard)(c.getContext("2d"), it);
   const blob = await new Promise(r => c.toBlob(r, "image/jpeg", .92));
-  if (it !== now) return;
-  it.file = new File([blob], "tottoku-suteru.jpg", { type: "image/jpeg" }); it.url = URL.createObjectURL(blob);
+  if (it !== now || revision !== it.revision) return;
+  if (it.url) URL.revokeObjectURL(it.url);
+  if (!blob) { show("done", false); show("save", false); say("画像を作れませんでした。"); return; }
+  it.url = URL.createObjectURL(blob);
   $("done").src = it.url;
   await $("done").decode().catch(() => {});
+  if (it !== now || revision !== it.revision) return;
+  it.file = new File([blob], "tottoku-suteru.jpg", { type: "image/jpeg" });
+  $("save").href = it.url; show("save");
+  if (!$("post").hidden) shareMode();
   $("done").alt = `リスの判定は「${it.verdict}」。${it.line.replace("／", "")}`;
   show("done");
-  if (old) URL.revokeObjectURL(old);
+  return true;
 }
 
 $("blur").onclick = () => { now.blur = !now.blur; $("blur").textContent = now.blur ? "ぼかさない" : "ぼかす"; bake(); };
 $("tall").onclick = async () => {
   const tall = document.body.dataset.shape !== "tall";
   document.body.dataset.shape = tall ? "tall" : ""; $("tall").textContent = tall ? "もとの形" : "縦長にする";
-  await bake();
+  if (!await bake()) return;
   say(tall ? "ストーリーズやTikTokに、\nちょうどいい縦長です。" : "X・Instagram・LINE・Threadsに、\nちょうどいい形です。");
 };
 $("keep").onclick = async () => { // 決めるのは人。「すてる」と言われても、とっとける
@@ -257,22 +276,93 @@ $("keep").onclick = async () => { // 決めるのは人。「すてる」と言�
   await swap("とっとく", any(WORDS["でも"])); if (t !== turn) return;
   finish("はい。とっとくに変えました。");
 };
+// 画像の中のひとことと判定から、端末で下書きを作る。贈り物のURLや写真のファイル名は使わない。
+function caption(it) {
+  const verdict = it.verdict === "家宝" ? "AIのリスに「家宝」認定された。"
+    : it.verdict === "ほりゅう" ? "AIのリスも、これは「ほりゅう」。"
+    : "AIのリスは「" + it.verdict + "」派。";
+  return ["「" + it.line.replaceAll("／", "") + "」", verdict, "#とっとくすてる", HOME].filter(Boolean).join("\n");
+}
+
+const draft = $("post-text");
+function sizePost() {
+  if ($("post").hidden) return;
+  draft.style.height = "auto";
+  draft.style.height = draft.scrollHeight + "px";
+}
+window.addEventListener("resize", sizePost);
+
+function shareMode() {
+  const hasText = !!draft.value.trim();
+  let files = false;
+  try { files = !!now.file && !!navigator.canShare?.({ files: [now.file] }); } catch {}
+  now.sendFile = files;
+  show("send", TRIAL || (typeof navigator.share === "function" && (files || hasText)));
+  $("send").disabled = !now.file || !!now.sharing;
+  $("send").textContent = !hasText ? "画像だけシェア" : files || TRIAL ? "画像と投稿文をシェア" : "投稿文をシェア";
+}
+
+function updatePost() {
+  const text = draft.value, edited = text !== caption(now), hasText = !!text.trim();
+  // オマケや判定変更時は手書きの文を優先。初期文のままなら新しい結果に合わせる。
+  now.draft = edited ? text : null;
+  show("reset-post", edited); show("editable", !edited);
+  $("post-note").textContent = "";
+  $("copy-post").disabled = !hasText;
+  sizePost(); shareMode();
+  if (TRIAL) return;
+  show("intents", hasText); show("attach", hasText);
+  const targets = { x: "https://x.com/intent/post", threads: "https://www.threads.com/intent/post", "line-app": "https://line.me/R/share" };
+  const query = "?text=" + encodeURIComponent(text);
+  for (const [id, target] of Object.entries(targets)) {
+    if (hasText) $(id).href = target + query;
+    else $(id).removeAttribute("href");
+  }
+  $("facebook").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(HOME);
+}
+draft.oninput = updatePost;
+$("reset-post").onclick = () => { draft.value = caption(now); updatePost(); };
+$("copy-post").onclick = async () => {
+  const it = now, text = draft.value;
+  if (!text.trim()) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (it === now && draft.value === text) $("post-note").textContent = "コピーしました。投稿欄に貼り付けてね。";
+  } catch {
+    if (it !== now || draft.value !== text) return;
+    draft.focus(); draft.select(); draft.setSelectionRange(0, text.length);
+    $("post-note").textContent = "選択した投稿文を長押ししてコピーしてね。";
+  }
+};
+for (const id of ["x", "threads", "line-app", "facebook"]) {
+  $(id).onclick = () => { if ($(id).hasAttribute("href")) setTimeout(shared, 600, now); };
+}
 $("send").onclick = async () => {
-  const it = now, words = `リスに見せたら「${it.verdict}」。\n${it.line.replace("／", "")}\n#とっとくすてる`, text = words + (HOME && "\n" + HOME);
-  try { if (navigator.canShare?.({ files: [it.file] })) { await navigator.share({ files: [it.file], text }); return shared(it); } }
-  catch (e) { if (e.name === "AbortError") return; }
-  if (it !== now) return;
-  if (TRIAL) { say("画像を長押しして保存すると、\nどのSNSにも貼れます。"); await wait(1600); return shared(it); } // お試しページでは共有の画面が開かないので、シェアしたことにして進める
-  // 共有の画面が無いパソコンや、アプリの中のブラウザー：画像を保存して、投稿の画面を開く
-  const to = { save: it.url, x: `https://x.com/intent/post?${new URLSearchParams({ text: words, url: HOME })}`, threads: `https://www.threads.com/intent/post?${new URLSearchParams({ text })}`,
-    "line-app": `https://line.me/R/share?${new URLSearchParams({ text })}`, facebook: `https://www.facebook.com/sharer/sharer.php?${new URLSearchParams({ u: HOME })}` };
-  for (const id in to) { $(id).href = to[id]; if (id !== "save") $(id).onclick = () => setTimeout(shared, 600, it); }
-  show("nets"); show("save", phone() === "PC");
-  say(phone() === "PC" ? "画像を保存して、\n投稿の画面に貼ってください。" : "画像を長押しして保存して、\n投稿の画面に貼ってください。");
+  const it = now, text = draft.value;
+  if (!it.file || it.sharing) return;
+  it.sharing = true; $("send").disabled = true; $("post-note").textContent = "";
+  try {
+    if (TRIAL && !it.sendFile) {
+      say("見本なので、シェアしたことにします。"); await wait(1600);
+    } else {
+      const data = text.trim() ? { text } : {};
+      if (it.sendFile) data.files = [it.file];
+      await navigator.share(data);
+    }
+    shared(it);
+  } catch (e) {
+    if (it === now && e?.name !== "AbortError") {
+      $("post-note").textContent = text.trim() ? "共有できませんでした。投稿文をコピーして画像を添付してね。" : "画像を長押しして保存してね。";
+    }
+  } finally {
+    it.sharing = false;
+    if (it === now && !$("post").hidden) shareMode();
+  }
 };
 function shared(it) { // シェアのお礼。缶がもう1回動いて、かならず何か出る
+  if (it !== now || $("post").hidden) return;
   count("share");
-  if (it !== now || !it.bonus) return;
+  if (!it.bonus) return;
   const extra = it.bonus; it.bonus = null;
   apart(it); shake(turn, extra, "シェア、ありがとう。\n缶が、また動いてる。");
 }
