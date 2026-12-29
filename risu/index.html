@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026年の とっとく？すてる？</title>
+<!--WEB-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://ckdlguqmscqhveuoeljf.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="description" content="写真かスクショを1枚見せると、AIのリスが「とっとく」か「すてる」かを決めて、ひとこと言います。無料・登録なし。">
+<link rel="canonical" href="https://tottoku-app.jp/risu/">
+<link rel="icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="とっとく">
+<meta property="og:title" content="2026年の とっとく？すてる？">
+<meta property="og:description" content="写真かスクショを1枚見せると、リスが決めます。">
+<meta property="og:url" content="https://tottoku-app.jp/risu/">
+<meta property="og:image" content="https://tottoku-app.jp/risu/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!--/WEB-->
+<meta name="theme-color" content="#1F4A3C">
+<link rel="stylesheet" href="risu.css">
+<script defer src="draw.js"></script>
+<script defer src="ask.js"></script>
+<script defer src="risu.js"></script>
+</head>
+<body data-at="start">
+<main>
+  <h1><small>2026年の</small>とっとく？すてる？</h1>
+
+  <div id="stage">
+    <canvas id="under" width="1080" height="1350"></canvas>
+    <img id="risu" src="risu.png" alt="">
+    <canvas id="line" width="1080" height="1350"></canvas>
+    <canvas id="verdict" width="1080" height="1350"></canvas>
+    <img id="done" alt="" hidden>
+    <canvas id="rays" width="1080" height="1350" hidden></canvas>
+    <b id="gata" aria-hidden="true" hidden>ガタッ</b>
+    <b id="sample">例</b>
+  </div>
+
+  <p id="say" role="status">写真かスクショを1枚見せると、
+リスが決めます。</p>
+
+  <div id="acts">
+    <button type="button" id="open" class="main" hidden>缶をあける</button>
+    <button type="button" id="claim" class="main" hidden>1か月無料を受けとる</button>
+    <button type="button" id="gift" class="main" hidden>iPhoneの人にあげる</button>
+    <button type="button" id="send" class="main" hidden>この画像をシェア</button>
+    <p id="perk" hidden>シェアすると、缶がもう1回あく。</p>
+    <div id="nets" hidden>
+      <a id="save" download="tottoku-suteru.jpg">画像を保存</a>
+      <a id="x" target="_blank" rel="noopener">X</a>
+      <a id="threads" target="_blank" rel="noopener">Threads</a>
+      <a id="line-app" target="_blank" rel="noopener">LINE</a>
+      <a id="facebook" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div id="tools" hidden>
+      <button type="button" id="keep">でも、とっとく</button>
+      <button type="button" id="tall">縦長にする</button>
+      <button type="button" id="blur">ぼかす</button>
+    </div>
+    <p id="again" hidden>もう1枚、見せる</p>
+    <div id="picks">
+      <button type="button" id="take">写真を撮る</button>
+      <button type="button" id="pick">スクショ・写真を選ぶ</button>
+    </div>
+  </div>
+  <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="lib" accept="image/*" hidden>
+
+  <a id="app" href="https://apps.apple.com/jp/app/id6839922621?pt=128590581&amp;ct=risu26&amp;mt=8" target="_blank" rel="noopener" hidden>
+    <img src="icon.png" alt="" width="60" height="60">
+    <span><b>次は、スマホの中。</b><i id="appnote">「とっとく」なら、
+忘れてたスクショを
+1枚ずつ引けます。</i></span>
+  </a>
+  <p id="note"><span id="hint">たまに、リスの缶が動きます。
+あけると、オマケが出ます。
+
+</span>AIのリスが、画像だけを見て
+自動で決めるお遊びです。
+人や物を傷つける意図はありません。
+決めるのは、いつもあなたです。
+
+<!--KEEP-->画像は、判定のためにAIへ送ります。
+とっとくには残しません。<!--/KEEP--></p>
+  <!--WEB-->
+  <details>
+    <summary>画像と記録の扱い</summary>
+    <ul>
+      <li>見せた画像は、あなたの端末の中で小さくして、撮影場所などの記録を取りのぞいてから、AI（Anthropic社のClaude）へ送ります。</li>
+      <li>画像も、AIの返事も、とっとくのサーバーには残しません。</li>
+      <li>Anthropic社では、30日以内に自動で消されます。規約違反の確認や、法律で必要なときを除きます。AIの学習には使われません。</li>
+      <li>いたずらを防ぐため、接続元から作った符号と、その日の回数だけを記録して、次の日に消します。符号は、元に戻せません。</li>
+      <li>開いた回数や遊んだ回数は、日ごとの合計だけを数えます。</li>
+      <li>運営：とっとく 運営者<br>support@tottoku-app.jp</li>
+    </ul>
+  </details>
+  <!--/WEB-->
+  <!--TRIAL-->
+</main>
+</body>
+</html>
