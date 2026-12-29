@@ -1,5 +1,5 @@
-@font-face{font-family:Dela;src:url(dela.woff2?v=4) format("woff2");font-display:swap}
-@font-face{font-family:Zen;src:url(zen.woff2?v=4) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Dela;src:url(dela.woff2?v=5) format("woff2");font-display:swap}
+@font-face{font-family:Zen;src:url(zen.woff2?v=5) format("woff2");font-weight:700;font-display:swap}
 :root{
   --bg:#1F4A3C;--ink:#F6EFE1;--sub:#B7C7BD;--line:#3E6B5B;--card:#285646;--red:#F0644C;
   font:700 15px/1.6 Zen,"Hiragino Maru Gothic ProN",sans-serif;
