@@ -593,7 +593,8 @@ $("x").onclick = () => {
   it.toX = true; count("x_tap");
   shareMode();
 };
-if (phone() !== "PC") $("x").removeAttribute("target"); // 同じ画面のまま移ると、Xのアプリがひらいて、この画面も残る
+// LINEなどのアプリの中のブラウザーでは、同じ画面のまま移る方が、Xのアプリがひらく。Xのアプリの中だけは、別の画面でひらく（診断メーカーなど、Xの中でよく使われる所と同じ形）
+if (phone() !== "PC" && !/Twitter/.test(navigator.userAgent)) $("x").removeAttribute("target");
 $("send").onclick = async () => {
   if (now.failed) { if (await bake()) say(""); return; }
   await sendImage(draft.value);
