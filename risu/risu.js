@@ -292,7 +292,7 @@ async function look(photo) {
     risu.className = ""; layer("line"); await speak(e?.rest ? "また、／あした" : e?.stop ? "別のを、／見せて" : "もう1回、／見せて");
     document.body.dataset.at = "done"; say(e?.say || "リスが答えられませんでした。");
     only("picks", "again", ...(e?.stop || e?.rest ? [] : ["open"])); $("again").textContent = "別の画像を見せる"; small2();
-    $("open").textContent = "同じ画像で、もう1回"; $("open").onclick = () => look(photo); return;
+    $("open").textContent = "同じ画像で、もう1回"; $("open").onclick = () => { count("replay"); look(photo); }; return;
   }
   await wait(900 - (performance.now() - from)); // 早すぎると、見てもらった気がしない
   going = false; if (t !== turn) return;
@@ -301,6 +301,7 @@ async function look(photo) {
   await slam(now.verdict); await wait(260); if (t !== turn) return;
   await speak(now.line); await wait(350); if (t !== turn) return;
   document.body.dataset.at = "done"; $("again").textContent = "もう1枚、見せる";
+  count("seen");
   if (now.extra) { await wait(500); if (t === turn) shake(t, now.extra, "缶が、なんか動いてる。"); return; }
   finish(now.blur ? "中身が見えないように、\nぼかしました。" : now.group === "人" ? "人が写っている画像は、\n本人に聞いてからシェアしてね。" : "");
 }
@@ -426,7 +427,7 @@ function caption(it) {
   const verdict = it.verdict === "家宝" ? "AIのリスに「家宝」認定された。"
     : it.verdict === "ほりゅう" ? "AIのリスも、これは「ほりゅう」。"
     : "AIのリスは「" + it.verdict + "」派。";
-  return ["「" + it.line.replaceAll("／", "") + "」", verdict, "#とっとく", HOME].filter(Boolean).join("\n");
+  return ["「" + it.line.replaceAll("／", "") + "」", verdict, "#とっとく", HOME + "?from=share"].filter(Boolean).join("\n");
 }
 
 const draft = $("post-text");
@@ -503,6 +504,7 @@ $("copy-post").onclick = async () => {
   if (!text.trim()) return;
   try {
     await navigator.clipboard.writeText(text);
+    count("copy_text");
     if (it === now && draft.value === text) $("post-note").textContent = "コピーしました。投稿欄に貼り付けてね。";
   } catch {
     if (it !== now || draft.value !== text) return;
@@ -515,6 +517,7 @@ $("copy-post").onclick = async () => {
 $("save").onclick = e => {
   if (!now.file || now.sharing || now.copying) { e.preventDefault(); return; }
   now.prepared = true;
+  count("save_image");
   $("share-note").textContent = "投稿先で、保存した画像を選んでね。";
   shareMode();
 };
@@ -530,6 +533,7 @@ $("copy-image").onclick = async () => {
     const png = new Promise((resolve, reject) =>
       c.toBlob(b => b?.size ? resolve(b) : reject(new Error("PNG")), "image/png"));
     await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
+    count("copy_image");
     if (it !== now || file !== it.file) return;
     it.prepared = true;
     $("share-note").textContent = "画像をコピーしました。投稿先に貼り付けてね。";
@@ -556,10 +560,12 @@ async function sendImage(text) {
     if (TRIAL && !data) {
       say("見本なので、シェアしたことにします。"); await wait(1600);
     } else {
+      count("share_tap");
       await navigator.share(data);
     }
     if (it === now && file === it.file) shared(it);
   } catch (e) {
+    count(e?.name === "AbortError" ? "share_cancel" : "share_fail");
     if (it === now && e?.name !== "AbortError") {
       $("share-note").textContent = "共有できませんでした。画像を保存して、投稿先で添付してね。";
       if (data?.text) $("share-help").open = true;
@@ -605,14 +611,15 @@ async function got(code, mine) { // もらった人の画面と、前に当た�
   only(...(android ? [] : ["claim"]), ...(android || mine ? ["gift"] : []), "again", "picks"); $("again").textContent = "リスに、なにか見せる"; small2();
 }
 
-$("take").onclick = () => $("cam").click();
-$("pick").onclick = () => $("lib").click();
+$("take").onclick = () => { $("cam").click(); count("take"); };
+$("pick").onclick = () => { $("lib").click(); count("pick"); };
 $("cam").onchange = $("lib").onchange = async e => {
   const file = e.target.files[0];
   e.target.value = "";
   if (!file) return;
+  count("selected");
   try { await look(await open(file)); }
-  catch { say("この画像は開けませんでした。\n別の画像で試してください。"); }
+  catch { count("read_fail"); say("この画像は開けませんでした。\n別の画像で試してください。"); }
 };
 if (phone() === "Android") {
   $("app").removeAttribute("href"); $("appnote").textContent = "Android版は準備中です。";
