@@ -115,7 +115,7 @@ function move(el, frames, ms, easing = "ease-out") {
   return calm.matches ? Promise.resolve() : el.animate(frames, { duration: ms, easing }).finished.catch(() => {});
 }
 const say = text => { $("say").textContent = text; };
-const show = (id, on = true) => { $(id).hidden = !on; };
+const show = (id, on = true) => { $(id).hidden = !on; if (id === "claim") $("until")?.toggleAttribute("hidden", !on); }; // 「更新日」の説明は、受けとるボタンといっしょに
 const only = (...ids) => BUTTONS.forEach(id => show(id, ids.includes(id)));
 function layer(id, parts, it) {
   const c = ctx(id);

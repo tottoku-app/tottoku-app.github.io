@@ -31,7 +31,7 @@ body[data-shape=tall] #stage > :not(#done) { display: none; }
 body:not([data-at=start]) :is(#sample, h1, #hint) { display: none; }
 
 /* 改行は、文の切れ目に手で入れてある（white-space: pre-line）。せまい画面では字を少し小さくして、途中で折れないようにする */
-#say, #note, #appnote { white-space: pre-line; text-align: center; }
+#say, #note, #appnote, #until { white-space: pre-line; text-align: center; }
 #say { min-height: 3.1em; display: grid; align-content: center; font-size: clamp(16px, 4.7vw, 18px); }
 #say:empty { display: none; }
 #acts { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -40,6 +40,7 @@ button { font: 700 19px/1.2 var(--body); width: 100%; min-height: 56px; padding:
 button.main, body[data-at=start] #take { background: var(--cream); border-color: var(--cream); color: var(--ink); }
 #claim + #gift:not([hidden]) { background: none; border-color: var(--line); color: var(--cream); }
 #claim[hidden] + #gift { background: var(--cream); border-color: var(--cream); color: var(--ink); }
+#until { font-size: 15px; color: var(--soft); }
 #perk { width: 100%; font-size: 15px; text-align: center; }
 #reopen { border-color: var(--cream); font-size: 17px; }
 #gift:not([hidden]) ~ #send { background: none; border-color: var(--line); color: var(--cream); }
