@@ -1,6 +1,6 @@
 /* 1画面に、カード1枚と押す所だけ。待つのも、判定も、オマケも、ぜんぶカードの中で起きる */
 @font-face { font-family: "Dela Gothic One"; src: url(dela.woff2?v=lines1) format("woff2"); font-display: swap; }
-@font-face { font-family: "Zen Maru Gothic"; src: url(zen.woff2?v=lines1) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Zen Maru Gothic"; src: url(zen.woff2?v=x2) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   --green: #1F4A3C; --card: #285646; --cream: #F6EFE1; --soft: #B7C7BD; --line: #3E6B5B; --ink: #1B1B1A;
   --head: "Dela Gothic One", "Hiragino Sans", sans-serif;
@@ -31,7 +31,7 @@ body[data-shape=tall] #stage > :not(#done) { display: none; }
 body:not([data-at=start]) :is(#sample, h1, #hint) { display: none; }
 
 /* 改行は、文の切れ目に手で入れてある（white-space: pre-line）。せまい画面では字を少し小さくして、途中で折れないようにする */
-#say, #note, #appnote, #until { white-space: pre-line; text-align: center; }
+#say, #note, #appnote, #until, #x-note, #attach { white-space: pre-line; text-align: center; }
 #say { min-height: 3.1em; display: grid; align-content: center; font-size: clamp(16px, 4.7vw, 18px); }
 #say:empty { display: none; }
 #acts { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -41,9 +41,12 @@ button.main, body[data-at=start] #take { background: var(--cream); border-color:
 #claim + #gift:not([hidden]) { background: none; border-color: var(--line); color: var(--cream); }
 #claim[hidden] + #gift { background: var(--cream); border-color: var(--cream); color: var(--ink); }
 #until { font-size: 15px; color: var(--soft); }
+#x { display: flex; align-items: center; justify-content: center; gap: 3px; width: 100%; min-height: 60px; padding: 10px 18px; border-radius: 30px; background: var(--cream); color: var(--ink); font-size: 21px; line-height: 1.2; text-decoration: none; }
+#x:active { opacity: .82; }
+#x-note { font-size: 15px; color: var(--soft); }
+#x-note:empty { display: none; }
 #perk { width: 100%; font-size: 15px; text-align: center; }
 #reopen { border-color: var(--cream); font-size: 17px; }
-#gift:not([hidden]) ~ #send { background: none; border-color: var(--line); color: var(--cream); }
 #post { width: 100%; margin-top: 4px; background: var(--card); border-radius: 18px; padding: 0 16px 12px; }
 .post-head, .post-head label, .post-head button { display: flex; align-items: center; gap: 8px; }
 .post-head label { margin-right: auto; cursor: text; }
@@ -61,7 +64,7 @@ button.main, body[data-at=start] #take { background: var(--cream); border-color:
 #nets .other { display: flex; align-items: center; justify-content: space-evenly; gap: 8px; }
 #save, #copy-image { display: flex; align-items: center; justify-content: center; width: auto; min-height: 44px; padding: 8px; border: 0; font-size: 15px; color: var(--cream); text-decoration: underline; text-underline-offset: 4px; }
 #nets.manual .other { margin-top: 8px; }
-#nets.manual #save { flex: 1; min-height: 52px; border-radius: 24px; font-size: 17px; text-decoration: none; color: var(--ink); background: var(--cream); }
+#nets.manual #save { flex: 1; min-height: 52px; border: 2px solid var(--line); border-radius: 26px; font-size: 17px; text-decoration: none; }
 #share-help summary { min-height: 44px; }
 #share-help p { text-align: left; color: var(--cream); }
 #image-only { margin-top: 8px; min-height: 48px; font-size: 17px; }

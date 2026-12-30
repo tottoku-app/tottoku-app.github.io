@@ -17,11 +17,15 @@ async function ask(blob) {
   if (!r.ok) throw a;
   return a;
 }
+// 「Xに投稿」を押した時だけ、横長の1枚を番号の所に置く。返事は、次の1枚のための番号
+async function put(card, jpeg) {
+  const r = await fetch(API + "?card=" + card + "&from=" + RISU_SOURCE, { method: "POST", headers: { "Content-Type": "text/plain" }, body: jpeg, keepalive: true, credentials: "omit", referrerPolicy: "no-referrer" });
+  return r.ok ? (await r.json()).card : "";
+}
 function count(what) {
   if (!RISU_ACTIONS.has(what)) return;
-  const dest = API + "?n=" + what + "&from=" + RISU_SOURCE;
-  try { if (navigator.sendBeacon?.(dest)) return; } catch {}
+  // sendBeacon は使わない。このページは参照元を送らない設定なので、iPhoneの sendBeacon は出どころが null になり、サーバーに断られて数えられない。
   try {
-    fetch(dest, { method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer" }).catch(() => {});
+    fetch(API + "?n=" + what + "&from=" + RISU_SOURCE, { method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer" }).catch(() => {});
   } catch {} // 集計できなくても、遊びと共有は止めない。
 }

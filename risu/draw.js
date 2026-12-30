@@ -199,6 +199,22 @@ function drawTall(c, it) {
   c.font = `700 42px ${ZEN}`; c.fillText(PLACE, W / 2, y + h + 126);
 }
 
+// Xの投稿に出る横長の1枚（1200×630）。右は、その人が作った1枚の写真・札・シールをそのままの位置で。左に、ひとこととリス。
+// 左下は、Xが題名を重ねるので空けておく
+const WIDE = 1200, LOW = 630;
+function drawWide(c, it) {
+  const card = sheet(W, H), w = 666, k = w / W, left = WIDE - w, pad = 44;
+  drawCard(card.getContext("2d"), { ...it, seals: (it.seals ?? []).map(s => ({ ...s, y: Math.min(s.y, 820) })) }, "photo floor verdict seal");
+  c.fillStyle = INK.green; c.fillRect(0, 0, WIDE, LOW);
+  c.imageSmoothingQuality = "high"; c.drawImage(card, 0, 0, W, LOW / k, left, 0, w, LOW);
+  c.drawImage(it.risu, left - 206, LOW - 196, 200, 200 * RISU_AT.h / RISU_AT.w);
+  c.fillStyle = INK.cream; c.textAlign = "left"; c.textBaseline = "middle";
+  c.font = `${it.gold ? 38 : 42}px ${DELA}`; c.fillText(it.gold ? "金のどんぐり、当たり！" : "AIのリスに見せたら", pad, 84);
+  const { px, rows } = layLine(c, it.line, left - pad - 26);
+  c.font = `${px}px ${DELA}`;
+  rows.forEach((r, i) => c.fillText(r, pad, 262 + (i - (rows.length - 1) / 2) * px * 1.24));
+}
+
 // 金のどんぐりをもらった人に見せる1枚。写真の代わりに置く
 function acornPhoto() {
   const s = sheet(W, FLOOR), c = s.getContext("2d");
