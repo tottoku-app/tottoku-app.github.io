@@ -451,7 +451,8 @@ function xLink(it, text) {
 async function wideImage(it) { // 62KBまでにして、Xの画面に移ったあとも送り終わるようにする
   const full = sheet(WIDE, LOW);
   drawWide(full.getContext("2d"), it);
-  for (const [size, quality] of [[1, .86], [1, .76], [1, .66], [.9, .64], [.8, .62], [.7, .55]]) {
+  // iPhoneは、同じ画質の数でもずっと重い。細かい写真（料理など）でも、必ずどこかで収まるように、小さい方まで用意する
+  for (const [size, quality] of [[1, .86], [1, .76], [1, .66], [1, .56], [1, .46], [.9, .46], [.9, .36], [.8, .36], [.7, .32], [.6, .28], [.5, .24], [.4, .2]]) {
     const c = size === 1 ? full : sheet(WIDE * size, LOW * size);
     if (size !== 1) { const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(full, 0, 0, c.width, c.height); }
     const b = await new Promise(r => c.toBlob(r, "image/jpeg", quality));
