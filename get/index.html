@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1F4A3C">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o+BEVbp+NcAwmIIRwMrMwxpBBN9XaLLkyphgQRxdmSo='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3e2lXcg21FhLC4wDmyQr+wtrM9Wl1cKIAFr6d+VCRZM='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>Tottoku · Turn saved posts into a Japan trip</title>
@@ -12,7 +12,10 @@
 <meta property="og:site_name" content="Tottoku">
 <meta property="og:title" content="Turn saved posts into a Japan trip">
 <meta property="og:description" content="Save places from Instagram, TikTok and X, then map them day by day. Free to download on iPhone.">
-<meta property="og:image" content="https://tottoku-app.jp/ogp.png">
+<meta property="og:image" content="https://tottoku-app.jp/get/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tottoku · Turn saved posts into a Japan trip. A morning walk, ramen and matcha on one day’s itinerary.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6839922621">
 <link rel="icon" href="../icon.png">
@@ -28,9 +31,15 @@ header{flex-wrap:wrap;gap:10px;margin-bottom:34px}
 .brand{font-size:19px;font-weight:800;letter-spacing:-.03em}
 header img{width:45px;height:auto}
 select{color:inherit;max-width:49%;font:inherit;font-size:16px;min-height:44px;min-width:0;padding-inline:10px;background:#285646;border:1px solid #80A594;border-radius:14px;cursor:pointer;text-overflow:ellipsis}
-h1{font-size:clamp(30px,8.4vw,42px);line-height:1.17;margin:0;text-wrap:balance;letter-spacing:-.025em}
+h1{font-size:clamp(30px,8.4vw,42px);line-height:1.34;margin:0;text-wrap:balance;letter-spacing:-.025em}
 :lang(ko) :is(h1,.lead,li,.get,.open){word-break:keep-all;text-wrap:pretty}
-:lang(th) h1,:lang(hi) h1,:lang(ar) h1{letter-spacing:normal;line-height:1.35}
+:is(:lang(th),:lang(hi),:lang(ar),:lang(ur),:lang(bn),:lang(kn),:lang(ml),:lang(mr),:lang(te),:lang(ta),:lang(pa),:lang(gu),:lang(or)) h1{letter-spacing:normal;line-height:1.4}
+:lang(ja) :is(h1,.lead,li,.get,.open){line-break:strict;text-wrap:pretty}
+html[dir=rtl] h1{letter-spacing:normal}
+html:lang(ur) :is(.get,li,.lead,.open,footer){line-height:1.85}
+html:lang(ur) h1{line-height:1.62}
+html:lang(ja) h1{max-inline-size:8.6em;letter-spacing:normal;line-break:strict;word-break:keep-all;text-wrap:balance}
+html:lang(ja) .lead{white-space:pre-line}
 .lead{font-size:17px;margin:14px 0 22px;color:#DFEAE4;text-wrap:pretty}
 a{color:inherit;text-underline-offset:.2em}
 .actions{display:grid;gap:6px;margin-bottom:22px}
@@ -44,7 +53,16 @@ ol{list-style:none;margin:0;padding:2px 18px;background:#295445;border-radius:18
 li{counter-increment:s;display:flex;align-items:center;gap:14px;padding:14px 0;font-weight:650;min-height:60px;text-wrap:pretty}
 li+li{border-top:1px solid #476D5F}
 li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:#F6EFE1;color:#1F4A3C;display:grid;place-items:center;font-weight:800}
-footer{display:flex;gap:2px 20px;flex-wrap:wrap;font-size:13px;color:#D1DFD7;margin-top:14px}
+#try{margin-top:16px;display:flex;align-items:center;gap:16px;min-height:96px;padding-block:8px;text-decoration:none}
+#try>span{flex:1;min-width:0}#try b{display:block;font-size:17px}#example{font-size:15px;color:#dfebe3;text-wrap:pretty}
+#try::after{content:"";width:10px;height:10px;flex:none;border:solid;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-inline-end:5px}
+[dir=rtl] #try::after{transform:rotate(135deg)}
+.trip{width:98px;flex:none;position:relative;display:grid;place-items:center;direction:ltr;height:84px}
+.trip img{position:absolute;box-sizing:border-box;border-radius:10px;object-fit:cover;border:2px solid #f6efe1;width:54px;height:72px}
+.trip img:first-child{left:3px;transform:rotate(-11deg)}
+.trip img:nth-child(2){right:3px;transform:rotate(11deg)}
+.trip img:last-child{top:8px}
+footer{display:flex;gap:2px 20px;flex-wrap:wrap;font-size:15px;color:#D1DFD7;margin-top:12px}
 footer a{min-height:44px;display:flex;align-items:center}
 :focus-visible{outline:3px solid #F7B48C;outline-offset:3px}
 @media(max-width:350px){header{margin-bottom:24px}.brand{font-size:17px;gap:5px}.brand img{width:38px}select{max-width:46%}.get{padding-inline:13px}}
@@ -67,6 +85,10 @@ footer a{min-height:44px;display:flex;align-items:center}
 <li id="s2">Pick the places you like</li>
 <li id="s3">Plan each day on a map</li>
 </ol>
+<a id="try" href="../japan9/">
+ <div class="trip" aria-hidden="true"><img src="ramen.jpg" alt="" width="54" height="72"><img src="matcha.jpg" alt="" width="54" height="72"><img src="town.jpg" alt="" width="54" height="72"></div>
+ <span><b dir="ltr">My Japan 9</b><span id="example">9 places you want to go, in one picture</span></span>
+</a>
 <footer><a id="terms" href="../terms.html?lang=en" hreflang="en">Terms (EN)</a><a id="privacy" href="../privacy.html?lang=en" hreflang="en">Privacy (EN)</a></footer>
 </main>
 <script>
@@ -94,7 +116,87 @@ const COPY = {
   "pt-BR": {title:"Transforme posts salvos em uma viagem ao Japão.",lead:"Salve lugares do Instagram, TikTok e X e organize no mapa dia a dia. Grátis no iPhone.",steps:["Salve um post ou print","Escolha os lugares de que gosta","Planeje cada dia no mapa"],cta:"Baixar Tottoku grátis",openApp:"Já tenho o Tottoku"},
   "pt-PT": {title:"Transforme publicações guardadas numa viagem ao Japão.",lead:"Guarde locais do Instagram, TikTok e X e organize no mapa dia a dia. Grátis no iPhone.",steps:["Guarde uma publicação ou captura","Escolha os locais de que gosta","Planeie cada dia no mapa"],cta:"Obter o Tottoku grátis",openApp:"Já tenho o Tottoku"},
   "ru": {title:"Превратите сохранённые посты в поездку в Японию.",lead:"Сохраняйте места из Instagram, TikTok и X и раскладывайте их по карте по дням. Бесплатно на iPhone.",steps:["Сохраните пост или скриншот","Выберите любимые места","Планируйте каждый день на карте"],cta:"Скачать Tottoku бесплатно",openApp:"У меня уже есть Tottoku"},
-  "tr": {title:"Kaydettiğin gönderileri Japonya gezisine dönüştür.",lead:"Instagram, TikTok ve X'ten yerleri kaydet, gün gün haritaya yerleştir. iPhone'da ücretsiz.",steps:["Gönderi veya ekran görüntüsü kaydet","Sevdiğin yerleri seç","Her günü haritada planla"],cta:"Tottoku'yu ücretsiz indir",openApp:"Tottoku zaten var"}
+  "tr": {title:"Kaydettiğin gönderileri Japonya gezisine dönüştür.",lead:"Instagram, TikTok ve X'ten yerleri kaydet, gün gün haritaya yerleştir. iPhone'da ücretsiz.",steps:["Gönderi veya ekran görüntüsü kaydet","Sevdiğin yerleri seç","Her günü haritada planla"],cta:"Tottoku'yu ücretsiz indir",openApp:"Tottoku zaten var"},
+  "bn": {title:"সেভ করা পোস্ট দিয়ে জাপান ভ্রমণের পরিকল্পনা করুন।",lead:"Instagram, TikTok ও X থেকে জায়গা সেভ করে ম্যাপে দিন অনুযায়ী সাজান।",steps:["পোস্ট বা স্ক্রিনশট সেভ করুন","কোথায় যেতে চান বেছে নিন","ম্যাপে প্রতিদিনের পরিকল্পনা করুন"],cta:"বিনামূল্যে Tottoku ডাউনলোড করুন",openApp:"আমার কাছে Tottoku আছে"},
+  "ca": {title:"Planifica el viatge al Japó amb les publicacions que has desat.",lead:"Desa llocs d’Instagram, TikTok i X. Organitza’ls al mapa dia a dia.",steps:["Desa una publicació o captura de pantalla","Tria els llocs que vols visitar","Planifica cada dia al mapa"],cta:"Descarrega Tottoku de franc",openApp:"Ja tinc Tottoku"},
+  "cs": {title:"Naplánujte si cestu do Japonska podle uložených příspěvků.",lead:"Uložte si místa z Instagramu, TikToku a X a rozvrhněte si je na mapě po dnech.",steps:["Uložte příspěvek nebo snímek obrazovky","Vyberte místa, kam se chcete podívat","Naplánujte každý den na mapě"],cta:"Stáhnout Tottoku zdarma",openApp:"Už mám Tottoku"},
+  "da": {title:"Planlæg turen til Japan med gemte opslag.",lead:"Gem steder fra Instagram, TikTok og X. Se dem på kortet dag for dag.",steps:["Gem et opslag eller et skærmbillede","Vælg de steder, du vil besøge","Planlæg hver dag på kortet"],cta:"Hent Tottoku gratis",openApp:"Jeg har allerede Tottoku"},
+  "el": {title:"Σχεδίασε το ταξίδι σου στην Ιαπωνία με τις αποθηκευμένες αναρτήσεις σου.",lead:"Αποθήκευσε μέρη από το Instagram, το TikTok και το X και οργάνωσέ τα στον χάρτη ανά ημέρα.",steps:["Αποθήκευσε μια ανάρτηση ή ένα στιγμιότυπο οθόνης","Διάλεξε τα μέρη που θέλεις να δεις","Σχεδίασε κάθε μέρα στον χάρτη"],cta:"Κατέβασε το Tottoku δωρεάν",openApp:"Έχω ήδη το Tottoku"},
+  "fi": {title:"Suunnittele Japanin-matka tallentamiesi julkaisujen pohjalta.",lead:"Tallenna paikkoja Instagramista, TikTokista ja X:stä. Katso niitä kartalla päivä kerrallaan.",steps:["Tallenna julkaisu tai kuvakaappaus","Valitse paikat, joissa haluat käydä","Suunnittele päivät kartalla"],cta:"Lataa Tottoku ilmaiseksi",openApp:"Minulla on jo Tottoku"},
+  "gu": {title:"સાચવેલી પોસ્ટ પરથી જાપાનના પ્રવાસની યોજના બનાવો.",lead:"Instagram, TikTok અને X પરથી સ્થળો સાચવો અને નકશા પર દિવસ પ્રમાણે ગોઠવો.",steps:["પોસ્ટ કે સ્ક્રીનશૉટ સાચવો","જ્યાં જવું હોય તે સ્થળો પસંદ કરો","નકશા પર દરેક દિવસની યોજના બનાવો"],cta:"Tottoku મફત ડાઉનલોડ કરો",openApp:"મારી પાસે Tottoku છે"},
+  "he": {title:"מהפוסטים ששמרת לטיול ביפן",lead:"אפשר לשמור מקומות מאינסטגרם, מטיקטוק ומ־X ולסדר אותם על המפה לפי ימים.",steps:["שומרים פוסט או צילום מסך","בוחרים מקומות לביקור","מתכננים כל יום על המפה"],cta:"הורדת Tottoku בחינם",openApp:"כבר יש לי Tottoku"},
+  "hr": {title:"Isplanirajte put u Japan uz spremljene objave.",lead:"Spremite mjesta s Instagrama, TikToka i mreže X pa ih rasporedite po danima na karti.",steps:["Spremite objavu ili snimku zaslona","Odaberite mjesta koja želite posjetiti","Isplanirajte svaki dan na karti"],cta:"Preuzmi Tottoku besplatno",openApp:"Već imam Tottoku"},
+  "hu": {title:"Tervezd meg a japán utadat a mentett bejegyzéseid alapján.",lead:"Ments el helyeket az Instagramról, a TikTokról és az X-ről. Oszd be őket napokra a térképen.",steps:["Ments el egy bejegyzést vagy képernyőképet","Válaszd ki, hova mennél","Tervezd meg a napjaidat a térképen"],cta:"A Tottoku ingyenes letöltése",openApp:"Már van Tottokum"},
+  "ja": {title:"保存した投稿から、旅の予定を。",lead:"SNSで見つけた店や、旅先の景色。\n地図に並べて、回る順番を決めよう。",steps:["投稿やスクショを保存","行きたい場所を選ぶ","地図を見ながら、日ごとに予定を組む"],cta:"とっとくを無料でダウンロード",openApp:"アプリで開く"},
+  "kn": {title:"ಉಳಿಸಿದ ಪೋಸ್ಟ್‌ಗಳಿಂದ ಜಪಾನ್ ಪ್ರವಾಸವನ್ನು ಯೋಜಿಸಿ.",lead:"Instagram, TikTok ಮತ್ತು X ನಿಂದ ಸ್ಥಳಗಳನ್ನು ಉಳಿಸಿ, ನಕ್ಷೆಯಲ್ಲಿ ದಿನದ ಪ್ರಕಾರ ಜೋಡಿಸಿ.",steps:["ಪೋಸ್ಟ್ ಅಥವಾ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಉಳಿಸಿ","ಭೇಟಿ ನೀಡಲು ಬಯಸುವ ಸ್ಥಳಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ","ನಕ್ಷೆಯಲ್ಲಿ ಪ್ರತಿ ದಿನದ ಯೋಜನೆ ಮಾಡಿ"],cta:"Tottoku ಉಚಿತವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",openApp:"ನನ್ನ ಬಳಿ ಈಗಾಗಲೇ Tottoku ಇದೆ"},
+  "ml": {title:"സേവ് ചെയ്ത പോസ്റ്റുകൾ ഉപയോഗിച്ച് ജപ്പാൻ യാത്ര ആസൂത്രണം ചെയ്യൂ.",lead:"Instagram, TikTok, X എന്നിവയിൽ നിന്ന് സ്ഥലങ്ങൾ സേവ് ചെയ്ത് മാപ്പിൽ ദിവസം തിരിച്ച് ക്രമീകരിക്കൂ.",steps:["പോസ്റ്റോ സ്ക്രീൻഷോട്ടോ സേവ് ചെയ്യൂ","പോകേണ്ട സ്ഥലങ്ങൾ തിരഞ്ഞെടുക്കൂ","മാപ്പിൽ ഓരോ ദിവസവും ആസൂത്രണം ചെയ്യൂ"],cta:"Tottoku സൗജന്യമായി ഡൗൺലോഡ് ചെയ്യൂ",openApp:"എന്റെ ഫോണിൽ Tottoku ഉണ്ട്"},
+  "mr": {title:"जतन केलेल्या पोस्टवरून जपानच्या सहलीचं नियोजन करा.",lead:"Instagram, TikTok आणि X वरील ठिकाणं जतन करा आणि नकाशावर दिवसानुसार मांडा.",steps:["पोस्ट किंवा स्क्रीनशॉट जतन करा","कुठे जायचं ते निवडा","नकाशावर प्रत्येक दिवसाचं नियोजन करा"],cta:"Tottoku मोफत डाउनलोड करा",openApp:"माझ्याकडे आधीच Tottoku आहे"},
+  "nl-NL": {title:"Maak van je bewaarde posts een reis door Japan.",lead:"Bewaar plekken van Instagram, TikTok en X. Zet ze per dag op de kaart.",steps:["Bewaar een post of screenshot","Kies waar je heen wilt","Plan elke dag op de kaart"],cta:"Download Tottoku gratis",openApp:"Ik heb Tottoku al"},
+  "no": {title:"Planlegg Japan-turen med lagrede innlegg.",lead:"Lagre steder fra Instagram, TikTok og X. Se dem på kartet dag for dag.",steps:["Lagre et innlegg eller skjermbilde","Velg stedene du vil besøke","Planlegg hver dag på kartet"],cta:"Last ned Tottoku gratis",openApp:"Jeg har allerede Tottoku"},
+  "or": {title:"ସଞ୍ଚିତ ପୋଷ୍ଟରୁ ଜାପାନ ଯାତ୍ରାର ଯୋଜନା କରନ୍ତୁ।",lead:"Instagram, TikTok ଓ X ରୁ ସ୍ଥାନଗୁଡ଼ିକ ସଞ୍ଚୟ କରି ମାନଚିତ୍ରରେ ଦିନ ଅନୁସାରେ ସଜାନ୍ତୁ।",steps:["ପୋଷ୍ଟ କିମ୍ବା ସ୍କ୍ରିନସଟ୍ ସଞ୍ଚୟ କରନ୍ତୁ","କେଉଁଠିକୁ ଯିବେ ବାଛନ୍ତୁ","ମାନଚିତ୍ରରେ ପ୍ରତି ଦିନର ଯୋଜନା କରନ୍ତୁ"],cta:"ମାଗଣାରେ Tottoku ଡାଉନଲୋଡ୍ କରନ୍ତୁ",openApp:"ମୋ ପାଖରେ Tottoku ଅଛି"},
+  "pa": {title:"ਸੰਭਾਲੀਆਂ ਪੋਸਟਾਂ ਤੋਂ ਜਪਾਨ ਦੀ ਯਾਤਰਾ ਦੀ ਯੋਜਨਾ ਬਣਾਓ।",lead:"Instagram, TikTok ਅਤੇ X ਤੋਂ ਥਾਂਵਾਂ ਸੰਭਾਲੋ ਤੇ ਨਕਸ਼ੇ ਉੱਤੇ ਦਿਨ ਮੁਤਾਬਕ ਲਗਾਓ।",steps:["ਪੋਸਟ ਜਾਂ ਸਕ੍ਰੀਨਸ਼ਾਟ ਸੰਭਾਲੋ","ਜਿੱਥੇ ਜਾਣਾ ਹੈ ਉਹ ਥਾਂਵਾਂ ਚੁਣੋ","ਨਕਸ਼ੇ ਉੱਤੇ ਹਰ ਦਿਨ ਦੀ ਯੋਜਨਾ ਬਣਾਓ"],cta:"Tottoku ਮੁਫ਼ਤ ਡਾਊਨਲੋਡ ਕਰੋ",openApp:"ਮੇਰੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ Tottoku ਹੈ"},
+  "pl": {title:"Zaplanuj podróż do Japonii z zapisanych postów.",lead:"Zapisuj miejsca z Instagrama, TikToka i X. Zobacz je na mapie dzień po dniu.",steps:["Zapisz post lub zrzut ekranu","Wybierz miejsca do odwiedzenia","Zaplanuj każdy dzień na mapie"],cta:"Pobierz Tottoku za darmo",openApp:"Mam już Tottoku"},
+  "ro": {title:"Planifică o călătorie în Japonia pornind de la postările salvate.",lead:"Salvează locuri de pe Instagram, TikTok și X, apoi organizează-le pe zile pe hartă.",steps:["Salvează o postare sau o captură de ecran","Alege locurile de vizitat","Planifică fiecare zi pe hartă"],cta:"Descarcă Tottoku gratuit",openApp:"Am deja Tottoku"},
+  "sk": {title:"Naplánujte si cestu do Japonska podľa uložených príspevkov.",lead:"Uložte si miesta z Instagramu, TikToku a X a pozrite si ich na mape deň po dni.",steps:["Uložte príspevok alebo snímku obrazovky","Vyberte miesta, ktoré chcete navštíviť","Naplánujte si každý deň na mape"],cta:"Stiahnuť Tottoku zadarmo",openApp:"Už mám Tottoku"},
+  "sl": {title:"Načrtujte pot po Japonski s shranjenimi objavami.",lead:"Shranite kraje z Instagrama, TikToka in omrežja X ter jih razporedite po dnevih na zemljevidu.",steps:["Shranite objavo ali posnetek zaslona","Izberite kraje, ki jih želite obiskati","Na zemljevidu načrtujte vsak dan"],cta:"Brezplačno prenesi Tottoku",openApp:"Že imam Tottoku"},
+  "sv": {title:"Planera Japanresan med dina sparade inlägg.",lead:"Spara platser från Instagram, TikTok och X. Se dem på kartan, dag för dag.",steps:["Spara ett inlägg eller en skärmbild","Välj platser du vill besöka","Planera varje dag på kartan"],cta:"Hämta Tottoku gratis",openApp:"Jag har redan Tottoku"},
+  "ta": {title:"சேமித்த பதிவுகளைக் கொண்டு ஜப்பான் பயணத்தைத் திட்டமிடுங்கள்.",lead:"Instagram, TikTok, X இல் பார்த்த இடங்களைச் சேமித்து வரைபடத்தில் நாள் வாரியாக வரிசைப்படுத்துங்கள்.",steps:["பதிவு அல்லது திரைப்பிடிப்பைச் சேமியுங்கள்","செல்ல விரும்பும் இடங்களைத் தேர்ந்தெடுங்கள்","வரைபடத்தில் ஒவ்வொரு நாளையும் திட்டமிடுங்கள்"],cta:"Tottoku இலவசப் பதிவிறக்கம்",openApp:"ஏற்கெனவே Tottoku உள்ளது"},
+  "te": {title:"సేవ్ చేసిన పోస్ట్‌లతో జపాన్ ప్రయాణాన్ని ప్లాన్ చేయండి.",lead:"Instagram, TikTok, Xలో చూసిన ప్రదేశాలను సేవ్ చేసి మ్యాప్‌లో రోజు వారీగా అమర్చండి.",steps:["పోస్ట్ లేదా స్క్రీన్‌షాట్‌ను సేవ్ చేయండి","వెళ్లాలనుకున్న ప్రదేశాలను ఎంచుకోండి","మ్యాప్‌లో ప్రతి రోజూ ఎక్కడికి వెళ్లాలో ప్లాన్ చేయండి"],cta:"Tottoku ఉచితంగా డౌన్‌లోడ్ చేసుకోండి",openApp:"నా దగ్గర ఇప్పటికే Tottoku ఉంది"},
+  "uk": {title:"Сплануйте подорож до Японії за збереженими дописами.",lead:"Зберігайте місця з Instagram, TikTok і X та розподіляйте їх на карті за днями.",steps:["Збережіть допис або знімок екрана","Виберіть місця, які хочете відвідати","Сплануйте кожен день на карті"],cta:"Завантажити Tottoku безкоштовно",openApp:"У мене вже є Tottoku"},
+  "ur": {title:"محفوظ کی ہوئی پوسٹس سے جاپان کے سفر کی منصوبہ بندی کریں۔",lead:"Instagram، TikTok اور X سے جگہیں محفوظ کریں اور نقشے پر ہر دن کا الگ منصوبہ بنائیں۔",steps:["پوسٹ یا اسکرین شاٹ محفوظ کریں","وہ جگہیں چنیں جہاں جانا ہے","نقشے پر ہر دن کا منصوبہ بنائیں"],cta:"Tottoku مفت ڈاؤن لوڈ کریں",openApp:"میرے پاس پہلے سے Tottoku ہے"}
+};
+const example={
+  "ar-SA": "9 أماكن تريد زيارتها في صورة واحدة",
+  "bn": "যেতে চান এমন 9টি জায়গা, এক ছবিতে",
+  "ca": "9 llocs on vols anar, en una imatge",
+  "zh-Hans": "把想去的9个地方，放进一张图",
+  "zh-Hant": "把想去的 9 個地方，放進一張圖",
+  "hr": "9 mjesta na koja želiš ići, na jednoj slici",
+  "cs": "9 míst, kam chceš jet, na jednom obrázku",
+  "da": "9 steder, du vil hen, i ét billede",
+  "nl-NL": "9 plekken waar je heen wilt, in één afbeelding",
+  "en-US": "9 places you want to go, in one picture",
+  "fi": "9 paikkaa, joihin haluat mennä, yhdessä kuvassa",
+  "fr-FR": "9 lieux où vous voulez aller, en une image",
+  "de-DE": "9 Orte, die Sie besuchen möchten, in einem Bild",
+  "el": "9 μέρη που θέλεις να πας, σε μία εικόνα",
+  "gu": "તમારે જવું હોય એવાં 9 સ્થળો, એક છબીમાં",
+  "he": "9 מקומות שתרצו לבקר בהם, בתמונה אחת",
+  "hi": "9 जगहें जहाँ आप जाना चाहते हैं, एक इमेज में",
+  "hu": "9 hely, ahová el akarsz jutni, egy képen",
+  "id": "9 tempat yang ingin kamu datangi, dalam satu gambar",
+  "it": "9 posti dove vuoi andare, in un’immagine",
+  "ja": "行きたい9軒を、1枚の画像に。",
+  "kn": "ನೀವು ಹೋಗಬಯಸುವ 9 ಸ್ಥಳಗಳು, ಒಂದೇ ಚಿತ್ರದಲ್ಲಿ",
+  "ko": "가고 싶은 9곳을 이미지 한 장에",
+  "ms": "9 tempat yang ingin anda lawati dalam satu imej",
+  "ml": "പോകാൻ ആഗ്രഹിക്കുന്ന 9 സ്ഥലങ്ങൾ, ഒരു ചിത്രത്തിൽ",
+  "mr": "तुम्हाला जिथे जायचे आहे अशी 9 ठिकाणे, एकाच इमेजमध्ये",
+  "no": "9 steder du vil dra til, i ett bilde",
+  "or": "ଯିବାକୁ ଚାହୁଁଥିବା 9ଟି ଜାଗା, ଗୋଟିଏ ଇମେଜ୍‌ରେ",
+  "pl": "9 miejsc, do których chcesz pojechać, na jednym obrazie",
+  "pt-BR": "9 lugares aonde você quer ir, em uma imagem",
+  "pt-PT": "9 lugares aonde você quer ir, em uma imagem",
+  "pa": "9 ਥਾਵਾਂ ਜਿੱਥੇ ਤੁਸੀਂ ਜਾਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਇੱਕ ਤਸਵੀਰ ਵਿੱਚ",
+  "ro": "9 locuri unde vrei să mergi, într-o imagine",
+  "ru": "9 мест, куда вы хотите поехать, на одном изображении",
+  "sk": "9 miest, kam chceš ísť, na jednom obrázku",
+  "sl": "9 krajev, kamor želite iti, na eni sliki",
+  "es-ES": "9 sitios a los que quieres ir, en una imagen",
+  "sv": "9 ställen du vill till, i en bild",
+  "ta": "நீங்கள் செல்ல விரும்பும் 9 இடங்கள், ஒரே படத்தில்",
+  "te": "మీరు వెళ్లాలనుకునే 9 చోట్లు, ఒకే చిత్రంలో",
+  "th": "9 ที่ที่อยากไป ในรูปเดียว",
+  "tr": "Gitmek istediğiniz 9 yer, tek görselde",
+  "uk": "9 місць, куди ви хочете поїхати, на одному зображенні",
+  "ur": "9 جگہیں جہاں آپ جانا چاہتے ہیں، ایک تصویر میں",
+  "vi": "9 nơi bạn muốn đến, trong một bức ảnh",
+  "en-AU": "9 places you want to go, in one picture",
+  "en-CA": "9 places you want to go, in one picture",
+  "en-GB": "9 places you want to go, in one picture",
+  "fr-CA": "9 lieux où vous voulez aller, en une image",
+  "es-MX": "9 sitios a los que quieres ir, en una imagen",
+  "fil": "9 na lugar na gusto mong puntahan, sa isang larawan"
 };
 const SOURCES = ["trip","postcard","vote","app"];
 const params = new URLSearchParams(location.search);
@@ -108,7 +210,34 @@ const labels={
   "fr-FR":["Français (FR)","Conditions","Confidentialité","Langue"],"fr-CA":["Français (CA)"],
   "de-DE":["Deutsch","Nutzungsbedingungen","Datenschutz","Sprache"],it:["Italiano","Termini","Privacy","Lingua"],
   "pt-BR":["Português (BR)","Termos","Privacidade","Idioma"],"pt-PT":["Português (PT)"],
-  ru:["Русский","Условия","Конфиденциальность","Язык"],tr:["Türkçe","Koşullar","Gizlilik","Dil"]
+  ru:["Русский","Условия","Конфиденциальность","Язык"],tr:["Türkçe","Koşullar","Gizlilik","Dil"],
+  "bn":["বাংলা","শর্তাবলি","গোপনীয়তা","ভাষা"],
+  "ca":["Català","Condicions","Privadesa","Idioma"],
+  "cs":["Čeština","Podmínky","Soukromí","Jazyk"],
+  "da":["Dansk","Vilkår","Privatliv","Sprog"],
+  "el":["Ελληνικά","Όροι","Απόρρητο","Γλώσσα"],
+  "fi":["Suomi","Käyttöehdot","Tietosuoja","Kieli"],
+  "gu":["ગુજરાતી","શરતો","ગોપનીયતા","ભાષા"],
+  "he":["עברית","תנאי שימוש","פרטיות","שפה"],
+  "hr":["Hrvatski","Uvjeti","Privatnost","Jezik"],
+  "hu":["Magyar","Feltételek","Adatvédelem","Nyelv"],
+  "ja":["日本語","利用規約","プライバシー","言語"],
+  "kn":["ಕನ್ನಡ","ನಿಯಮಗಳು","ಗೌಪ್ಯತೆ","ಭಾಷೆ"],
+  "ml":["മലയാളം","നിബന്ധനകൾ","സ്വകാര്യത","ഭാഷ"],
+  "mr":["मराठी","अटी","गोपनीयता","भाषा"],
+  "nl-NL":["Nederlands","Voorwaarden","Privacy","Taal"],
+  "no":["Norsk","Vilkår","Personvern","Språk"],
+  "or":["ଓଡ଼ିଆ","ସର୍ତ୍ତାବଳୀ","ଗୋପନୀୟତା","ଭାଷା"],
+  "pa":["ਪੰਜਾਬੀ","ਸ਼ਰਤਾਂ","ਪਰਦੇਦਾਰੀ","ਭਾਸ਼ਾ"],
+  "pl":["Polski","Regulamin","Prywatność","Język"],
+  "ro":["Română","Condiții","Confidențialitate","Limbă"],
+  "sk":["Slovenčina","Podmienky","Súkromie","Jazyk"],
+  "sl":["Slovenščina","Pogoji","Zasebnost","Jezik"],
+  "sv":["Svenska","Villkor","Integritet","Språk"],
+  "ta":["தமிழ்","விதிமுறைகள்","தனியுரிமை","மொழி"],
+  "te":["తెలుగు","నిబంధనలు","గోప్యత","భాష"],
+  "uk":["Українська","Умови","Конфіденційність","Мова"],
+  "ur":["اردو","شرائط","رازداری","زبان"]
 };
 const keys=Object.keys(COPY);
 function pick(raw){
@@ -120,19 +249,28 @@ function pick(raw){
   if(base==="zh")return /-hant(?:-|$)/.test(tag)||(!tag.includes("-hans")&&/-(tw|hk|mo)(-|$)/.test(tag))?"zh-Hant":"zh-Hans";
   if(base==="es")return tag==="es"||tag.startsWith("es-es")?"es-ES":"es-MX";
   if(base==="tl")return "fil";
+  if(base==="yue")return "zh-Hant";
+  if(base==="nb"||base==="nn")return "no";
+  if(base==="iw")return "he";
   if(base==="pt")return tag.endsWith("-pt")?"pt-PT":"pt-BR";
   return keys.find(key=>key.split("-")[0]===base)||null;
 }
 function render(lang){
   const c=COPY[lang], local=labels[lang].length>1?labels[lang]:labels[pick(lang.split("-")[0])];
   document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="ar-SA"?"rtl":"ltr";
+  document.documentElement.dir=["ar-SA","he","ur"].includes(lang)?"rtl":"ltr";
   for(const key of ["title","lead"])document.getElementById(key).textContent=c[key];
   c.steps.forEach((s,i)=>{document.getElementById("s"+(i+1)).textContent=s;});
   document.getElementById("get").textContent=c.cta;
   document.getElementById("open").textContent=c.openApp;
-  document.getElementById("terms").textContent=local[1]+" (EN)";
-  document.getElementById("privacy").textContent=local[2]+" (EN)";
+  document.getElementById("try").href=lang==="ja"?"../9/?k=go":"../japan9/?lang="+encodeURIComponent(lang);
+  document.getElementById("example").textContent=example[lang];
+  for(const [i,page] of ["terms","privacy"].entries()){
+    const a=document.getElementById(page),ja=lang==="ja";
+    a.textContent=local[i+1]+(ja?"":" (EN)");
+    a.hreflang=ja?"ja":"en";
+    a.href="../"+page+".html"+(ja?"":"?lang=en");
+  }
   document.title="Tottoku · "+c.title;
   menu.value=lang;menu.setAttribute("aria-label",local[3]);
 }
@@ -140,15 +278,17 @@ const src=params.get("c");
 const ct=SOURCES.includes(src)?src:"app";
 document.getElementById("get").href="https://apps.apple.com/app/id6839922621?pt=128590581&ct="+ct+"&mt=8";
 const menu=document.getElementById("language");
+const preferred=[...(navigator.languages||[]),navigator.language].map(pick).find(Boolean);
 {
-  for(const key of keys){
+  const ordered=preferred?[preferred,...keys.filter(key=>key!==preferred)]:keys;
+  for(const key of ordered){
     const opt=document.createElement("option"); opt.lang=key; opt.value=key; opt.dir="auto"; opt.textContent=labels[key][0];
     menu.appendChild(opt);
   }
   menu.hidden=false;
   menu.addEventListener("change",()=>render(pick(menu.value)||"en-US"));
 }
-render(pick(params.get("l"))||pick(navigator.language)||"en-US");
+render(pick(params.get("l"))||preferred||"en-US");
 </script>
 </body>
 </html>

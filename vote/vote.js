@@ -1,15 +1,27 @@
 'use strict';
+function publicName(name){
+  if(typeof name!=='string'||!name.trim()||name.length>100)return false;
+  const text=name.normalize('NFKC');
+  return !/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069\ud800-\udfff<>@]/u.test(text) &&
+    !/(?:[a-z][a-z0-9+.-]*:\/\/|www\.|mailto:|tel:|[a-z0-9-]+\.(?:jp|com|net|org|app|co|io)\b)/i.test(text) &&
+    !/(?:\d[ ().+-]*){8}|\d{1,3}\.\d+\s*[,、]\s*-?\d{1,3}\.\d+|\d{4}[-/年]\d{1,2}[-/月]\d{1,2}|\d{1,2}:\d{2}/.test(text);
+}
 function decodePoll(hash){
-  if(!hash.startsWith('#')||hash.length>1900)return null;
+  if(typeof hash!=='string'||!hash.startsWith('#')||hash.length>1900)return null;
   try{
-    const data=JSON.parse(decodeURIComponent(hash.slice(1)));
+    const namesOnly=hash.startsWith('#n1=');
+    const data=JSON.parse(decodeURIComponent(hash.slice(namesOnly?4:1)));
     if(!Array.isArray(data)||data.length!==2)return null;
     const [poll,items]=data;
     if(typeof poll!=='string'||!/^[0-9a-f]{16}$/.test(poll)||!Array.isArray(items)||items.length<2||items.length>6)return null;
+    if(namesOnly){
+      if(!items.every(publicName)||new Set(items.map(n=>n.trim().normalize('NFKC').toLowerCase())).size!==items.length)return null;
+      return {poll,items:items.map(n=>[n.trim()])};
+    }
     for(const row of items){
       if(!Array.isArray(row)||row.length!==3)return null;
       const [name,lat,lng]=row;
-      if(typeof name!=='string'||!name.trim()||name.length>100||/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(name)||
+      if(!publicName(name)||
         !Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180||(!lat&&!lng))return null;
     }
     return {poll,items};
@@ -57,7 +69,7 @@ const words={
  vi:["Đi đâu ở Nhật?", "Chọn nhiều nơi rồi gửi toàn bộ câu trả lời vào cuộc trò chuyện ban đầu. Không tự động gửi.", "Bản đồ", "Chia sẻ câu trả lời", "Hãy xin liên kết mới"],
  th:["ไปไหนดีในญี่ปุ่น", "เลือกได้หลายแห่ง แล้วส่งคำตอบทั้งหมดกลับในแชตเดิม ระบบไม่ส่งอัตโนมัติ", "แผนที่", "แชร์คำตอบ", "ขอลิงก์ใหม่"],
  en:['Where should we go in Japan?','Pick your favorites. Send the full reply back in the same chat. Nothing is sent automatically.','Map','Share reply code','Ask for a new link'],
- ja:['日本でどこに行きたい？','複数選べます。返信全文を元のチャットに返信してください。自動送信はしません。','地図','返信コードを共有','リンクを送り直してもらってください'],
+ ja:['日本でどこに行きたい？','行きたい場所をいくつでも選んで、元のトークに返信してね。選ぶだけでは送信されません。','地図','返信コードを共有','リンクを送り直してもらってください'],
  ko:['일본에서 어디에 갈까요?','여러 곳을 선택하고 원래 채팅에 응답 전체를 보내세요. 자동 전송되지 않습니다.','지도','응답 코드 공유','새 링크를 요청하세요'],
  'zh-Hant':['想去日本哪裡？','可複選。請在原本的聊天中傳回完整回覆，不會自動傳送。','地圖','分享回覆碼','請索取新連結'],
  'zh-Hans':['想去日本哪里？','可多选。请在原聊天中发送完整回复，不会自动发送。','地图','分享回复码','请索取新链接'],
@@ -185,35 +197,46 @@ function render(){
   if(!data)return;
   get('hint').textContent=w[1];
   const id=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');
-  const selected=new Set(),reply=get('reply'),output=document.querySelector('output');
-  document.querySelector('footer').hidden=false;
+  const selected=new Set(),reply=get('reply'),output=document.querySelector('output'),footer=document.querySelector('footer');
+  footer.hidden=false;
   const a=actions[key]||actions.en,copy=get('copy'),status=get('status');
   reply.hidden=typeof navigator.share!=='function';
-  copy.textContent=a[1];
+  // コードは手動コピーが必要なときだけ表示。共有画面でのキャンセルやタップを回答扱いにしない。
+  let sharing=false;
+  function refresh(){
+    output.hidden=true;
+    footer.setAttribute('data-fallback','false');
+    status.textContent='';
+    reply.disabled=copy.disabled=sharing||!selected.size;
+    const count=selected.size?' · '+selected.size:'';
+    reply.textContent=a[0]+count;
+    copy.textContent=a[1]+(reply.hidden?count:'');
+    output.textContent=replyMessage(data,id,selected);
+  }
+  refresh();
   data.items.forEach(([name,lat,lng],i)=>{
     const row=document.createElement('section'),btn=document.createElement('button'),map=document.createElement('a');
     const update=()=>{
       const on=selected.has(i+1);
       btn.setAttribute('aria-pressed',String(on));
-      btn.textContent=(on?'✓ ':'')+(i+1)+'. '+name;
-      status.textContent='';
-      reply.disabled=copy.disabled=!selected.size;
-      reply.textContent=a[0]+' · '+selected.size;
-      output.textContent=replyMessage(data,id,selected);
+      btn.textContent=(i+1)+'. '+name;
     };
-    btn.onclick=()=>{if(selected.has(i+1))selected.delete(i+1);else selected.add(i+1);update();};
+    btn.onclick=()=>{if(sharing)return;if(selected.has(i+1))selected.delete(i+1);else selected.add(i+1);update();refresh();};
     update();
     map.textContent=w[2];map.target='_blank';map.rel='noopener noreferrer';
-    map.href='https://www.google.com/maps/search/?api=1&query='+lat+'%2C'+lng;
+    // 新しいリンクでは、押した店名だけで検索。既存のリンクは受け取った当時の地点を開く。
+    map.href='https://www.google.com/maps/search/?api=1&query='+(lat==null?encodeURIComponent(name):lat+'%2C'+lng);
+    map.setAttribute('aria-label',w[2]+' · '+name);
     row.append(btn,map);get('list').append(row);
   });
   function fallback(text){
     if(text!==output.textContent)return;
-    status.textContent=a[3];output.focus();
+    footer.setAttribute('data-fallback','true');
+    output.hidden=false;status.textContent=a[3];output.focus();
   }
   copy.onclick=async()=>{
     const text=output.textContent;
-    if(!text)return;
+    if(!text||sharing)return;
     try{
       await navigator.clipboard.writeText(text);
       if(text===output.textContent)status.textContent=a[2];
@@ -221,9 +244,11 @@ function render(){
   };
   reply.onclick=async()=>{
     const text=output.textContent;
-    if(!text)return;
+    if(!text||sharing)return;
+    sharing=true;refresh();
     try{await navigator.share({text});}
-    catch(e){if(e.name!=='AbortError')fallback(text);}
+    catch(e){if(e?.name!=='AbortError')fallback(text);}
+    finally{sharing=false;reply.disabled=copy.disabled=!selected.size;}
   };
 }
 if(typeof module!=='undefined')module.exports={decodePoll,replyCode,replyMessage,voteLocale,words,actions,about};
