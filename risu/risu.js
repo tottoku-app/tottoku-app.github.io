@@ -107,7 +107,7 @@ const wait = ms => new Promise(r => setTimeout(r, calm.matches ? Math.min(ms, 20
 const any = a => a[Math.floor(Math.random() * a.length)];
 const phone = () => $("phone")?.value || (/Android/i.test(navigator.userAgent) ? "Android" : /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent) ? "iPhone" : "PC");
 const fonts = Promise.all([document.fonts.load(`90px ${DELA}`, "すてる年"), document.fonts.load(`700 31px ${ZEN}`, "リスが決める")]).catch(() => {});
-const BUTTONS = ["open", "claim", "gift", "post", "send", "perk", "nets", "tools", "again", "picks", "app"];
+const BUTTONS = ["open", "claim", "gift", "used", "post", "send", "perk", "nets", "tools", "again", "picks", "app"];
 let turn = 0;     // 進むたびに増やす。古い動きは、ここが変わっていたら止まる
 let now = null;   // いまの1枚
 
@@ -327,7 +327,7 @@ async function opened(t, extra) {
   now.seals.push(s);
   await stick(s); if (t !== turn) return;
   if (!gold) return finish(`オマケは「${s.name}」のシール。\n指で、好きな所に動かせます。`);
-  now.gold = true; if (now.code) ticket(now.code); shine(t, s);
+  now.gold = true; if (now.code) tickets([...tickets(), now.code]); shine(t, s);
   finish(phone() === "Android" ? "金のどんぐり！ 1か月無料です。\nAndroid版は、いま準備中です。\niPhoneの人に、あげられます。" : "金のどんぐり！\nとっとく＋が、1か月無料です。");
 }
 async function shine(t, { x, y }) { // 金の線は、金のどんぐりの時だけ
@@ -346,7 +346,11 @@ async function shine(t, { x, y }) { // 金の線は、金のどんぐりの時�
   show("rays", false);
 }
 
-const ticket = code => { try { return code === undefined ? localStorage.don : code ? localStorage.don = code : localStorage.removeItem("don"); } catch { return null; } };
+// 当たった券は、使うか、あげるまで端末に残す。「!」が付いた券は、App Storeを一度ひらいた物
+function tickets(list) {
+  try { if (list) localStorage.don = list.join(" "); return (localStorage.don || "").split(" ").filter(Boolean); } catch { return []; }
+}
+const drop = code => tickets(tickets().filter(t => t.replace("!", "") !== code));
 
 const small2 = () => { $("take").textContent = "撮る"; $("pick").textContent = "選ぶ"; };
 async function finish(text) {
@@ -592,23 +596,26 @@ $("reopen").onclick = () => {
 // 金のどんぐり：自分で受けとるか、iPhoneの人にあげる
 $("claim").onclick = () => {
   if (!now.code) return say("見本なので、ここまでです。\n本番では、App Storeで受けとれます。");
-  count("claim"); ticket(null); location.assign(APP + now.code);
+  count("claim"); tickets(tickets().map(t => t === now.code ? t + "!" : t));
+  location.assign(APP + now.code);
+  say("App Storeで受けとれない時は、\niPhoneの人に、あげられます。"); show("gift");
 };
 $("gift").onclick = async () => {
   if (!now.code) return got(""); // お試しページでは、もらった人の画面を見せる
   const text = `金のどんぐりが当たったので、あげます。\niPhoneアプリ「とっとく」の＋が、1か月無料になります。\n${HOME}?d=${now.code}`;
   try { await navigator.share({ text }); }
   catch (e) { if (e.name === "AbortError") return; await navigator.clipboard.writeText(text); say("文とリンクをコピーしました。\nLINEなどに貼ってください。"); }
-  count("gift"); ticket(null);
+  count("gift"); drop(now.code);
 };
-async function got(code, mine) { // もらった人の画面と、前に当たった券を持っている人の画面
+$("used").onclick = () => { drop(now.code); location.reload(); };
+async function got(code, mine) { // もらった人の画面と、前に当たった券を持っている人の画面（mine は、その券）
   const t = ++turn, android = phone() === "Android";
   await fonts; if (t !== turn) return;
   now = { photo: acornPhoto(), risu: $("risu"), seals: [], code, verdict: "とっとく", line: mine ? "まだ缶に、／入ってます" : "友だちから、／届きました" };
   document.body.dataset.at = "done"; clear(now); only();
   await slam("とっとく"); await speak(now.line); if (t !== turn) return;
   say(android ? "iPhoneアプリ「とっとく」の＋が、\n1か月無料です。\nAndroid版は、いま準備中です。" : "iPhoneアプリ「とっとく」の＋が、\n1か月無料です。");
-  only(...(android ? [] : ["claim"]), ...(android || mine ? ["gift"] : []), "again", "picks"); $("again").textContent = "リスに、なにか見せる"; small2();
+  only(...(android ? [] : ["claim"]), ...(android || mine ? ["gift"] : []), ...(mine?.endsWith("!") ? ["used"] : []), "again", "picks"); $("again").textContent = "リスに、なにか見せる"; small2();
 }
 
 $("take").onclick = () => { $("cam").click(); count("take"); };
@@ -627,5 +634,5 @@ if (phone() === "Android") {
   $("app").onclick = () => count("app");
 }
 count("open");
-const gifted = new URLSearchParams(location.search).get("d"), held = ticket(), code = gifted || held || "";
-/^[A-Za-z0-9]{6,64}$/.test(code) ? got(code, code === held) : demo();
+const gifted = new URLSearchParams(location.search).get("d"), held = tickets()[0], code = gifted || held?.replace("!", "") || "";
+/^[A-Za-z0-9]{6,64}$/.test(code) ? got(code, gifted ? "" : held) : demo();
