@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>2026年の とっとく？すてる？</title>
+<title>とっとく？すてる？</title>
 <!--WEB-->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src https://ckdlguqmscqhveuoeljf.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="description" content="写真かスクショを1枚見せると、AIのリスが「とっとく」か「すてる」かを決めて、ひとこと言います。無料・登録なし。">
@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="とっとく">
-<meta property="og:title" content="2026年の とっとく？すてる？">
+<meta property="og:title" content="とっとく？すてる？">
 <meta property="og:description" content="写真かスクショを1枚見せると、リスが決めます。">
 <meta property="og:url" content="https://tottoku-app.jp/risu/">
 <meta property="og:image" content="https://tottoku-app.jp/risu/og.jpg">
@@ -21,14 +21,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <!--/WEB-->
 <meta name="theme-color" content="#1F4A3C">
-<link rel="stylesheet" href="risu.css?v=x2">
-<script defer src="draw.js?v=x2"></script>
-<script defer src="ask.js?v=x2"></script>
-<script defer src="risu.js?v=x4"></script>
+<link rel="stylesheet" href="risu-y27.css">
+<script defer src="draw-y27.js"></script>
+<script defer src="ask-y27.js"></script>
+<script defer src="risu-y27.js"></script>
 </head>
 <body data-at="start">
 <main>
-  <h1><small>2026年の</small>とっとく？すてる？</h1>
+  <h1><small id="year">2027年も</small>とっとく？すてる？</h1>
 
   <div id="stage">
     <canvas id="under" width="1080" height="1350"></canvas>
@@ -46,11 +46,24 @@
 
   <div id="acts">
     <button type="button" id="open" class="main" hidden>缶をあける</button>
-    <p id="until" hidden>Appleの画面に「更新日」と出ますが、
-1か月で終わります。</p>
-    <button type="button" id="claim" class="main" hidden>1か月無料を受けとる</button>
+    <a id="claim" rel="noreferrer" hidden>1か月無料を受けとる<small>1か月で終わり。お金はかかりません</small></a>
     <button type="button" id="gift" class="main" hidden>iPhoneの人にあげる</button>
     <button type="button" id="used" hidden>もう受けとった</button>
+    <div id="hand" hidden>
+      <p>受けとりコード</p>
+      <b id="code"></b>
+      <button type="button" id="copy-code">コードをコピー</button>
+      <p>App Storeでの入れ方</p>
+      <ol>
+        <li>右上の丸いマーク</li>
+        <li>「コードを使う」</li>
+        <li>「手動でコードを入力」</li>
+      </ol>
+    </div>
+    <p id="prize" hidden>スクショもSNSの投稿も、
+店名や食材で探せるアプリです。</p>
+    <p id="until" hidden>Appleの画面に「更新日」と出ますが、
+1か月で終わります。</p>
     <a id="x" target="_blank" rel="noopener noreferrer" aria-label="Xに投稿" hidden>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>に投稿
     </a>
@@ -59,6 +72,11 @@
       <p id="bonus-hint">シェアすると、缶がもう1回あく。</p>
       <button type="button" id="reopen" hidden>缶をもう1回あける</button>
     </div>
+    <a id="mini" href="https://apps.apple.com/jp/app/id6839922621?pt=128590581&amp;ct=risu26&amp;mt=8" target="_blank" rel="noopener noreferrer" hidden>
+      <img src="icon.png" alt="" width="46" height="46">
+      <span><b>とっとくなら、このアプリ</b>月100件まで無料で保存</span>
+      <i>見る</i>
+    </a>
     <div id="post" hidden>
       <div class="post-head">
         <label for="post-text">投稿文<span id="editable">編集できます</span></label>
@@ -104,7 +122,8 @@
   <a id="app" href="https://apps.apple.com/jp/app/id6839922621?pt=128590581&amp;ct=risu26&amp;mt=8" target="_blank" rel="noopener noreferrer">
     <img src="icon.png" alt="" width="60" height="60">
     <span><b>とっとく</b><i id="appnote">iPhoneアプリ</i>
-      <span class="app-short">スクショもSNSの投稿も、<br>店名や食材で探せます。</span>
+      <span class="app-short" id="pitch">スクショもSNSの投稿も、
+店名や食材で探せます。</span>
     </span>
     <span class="app-story">SNSの投稿もスクショも、ひとまとめ。店名や食材で探したり、忘れていた1枚をガチャで引いたりできます。</span>
     <span class="app-plus">とっとく＋（有料）なら、行きたいお店は地図に、レシピの材料は買い物リストに。</span>

@@ -1,0 +1,131 @@
+/* 1画面に、カード1枚と押す所だけ。待つのも、判定も、オマケも、ぜんぶカードの中で起きる */
+@font-face { font-family: "Dela Gothic One"; src: url(dela.woff2?v=y27) format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Maru Gothic"; src: url(zen.woff2?v=y27) format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --green: #1F4A3C; --card: #285646; --cream: #F6EFE1; --soft: #B7C7BD; --line: #3E6B5B; --ink: #1B1B1A;
+  --head: "Dela Gothic One", "Hiragino Sans", sans-serif;
+  --body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--green); -webkit-text-size-adjust: 100%; }
+body { background: var(--green); color: var(--cream); font: 700 17px/1.55 var(--body); }
+main { max-width: 480px; margin: 0 auto; padding: 14px 20px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+h1 { font: 400 clamp(33px, 10vw, 44px)/1.15 var(--head); text-align: center; white-space: nowrap; }
+h1 small { display: block; font-size: .56em; line-height: 1.4; }
+
+#stage { --wide: min(100%, max(228px, (100svh - 356px) * .8)); position: relative; width: var(--wide); aspect-ratio: 4 / 5; container-type: inline-size; border-radius: 5.2cqw; }
+#stage { border-radius: 20px; outline: 5px solid var(--cream); overflow: hidden; background: var(--green); transition: width .25s; }
+body:not([data-at=start]) #stage { --wide: min(100%, max(220px, (100svh - 280px) * .8)); }
+#stage > canvas, #done { position: absolute; inset: 0; width: 100%; height: 100%; }
+#stage > canvas { pointer-events: none; }
+#done { -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
+#risu { position: absolute; left: 68.52%; top: 72%; width: 28.89%; height: auto; transform-origin: 45% 92%; pointer-events: none; }
+#stage > .seal { inset: auto; width: 42.593%; height: auto; margin: -21.296% 0 0 -21.296%; pointer-events: auto; touch-action: none; cursor: grab; }
+.seal:active { cursor: grabbing; }
+body[data-shape=tall] #stage { --wide: min(100%, max(260px, (100svh - 250px) * .5625)); aspect-ratio: 9 / 16; }
+body[data-shape=tall] #stage > :not(#done) { display: none; }
+#gata { position: absolute; left: 64%; top: 62.5%; font: 400 10cqw/1 var(--head); color: var(--cream); -webkit-text-stroke: 1.6cqw var(--green); paint-order: stroke fill; transform: rotate(-10deg); pointer-events: none; }
+#sample { position: absolute; left: 10px; top: 10px; background: var(--cream); color: var(--green); font-size: 15px; line-height: 1; padding: 7px 11px; border-radius: 15px; }
+body:not([data-at=start]) :is(#sample, h1, #hint) { display: none; }
+
+/* 改行は、文の切れ目に手で入れてある（white-space: pre-line）。せまい画面では字を少し小さくして、途中で折れないようにする */
+#say, #note, #appnote, #prize, #until, #x-note, #attach { white-space: pre-line; text-align: center; }
+.app-short { white-space: pre-line; }
+#say { min-height: 3.1em; display: grid; align-content: center; font-size: clamp(16px, 4.7vw, 18px); }
+#say:empty { display: none; }
+#acts { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#picks { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+button, #claim { font: 700 19px/1.2 var(--body); width: 100%; min-height: 56px; padding: 10px 18px; border-radius: 28px; border: 2px solid var(--line); background: none; color: var(--cream); cursor: pointer; }
+button.main, #claim, body[data-at=start] #take { background: var(--cream); border-color: var(--cream); color: var(--ink); }
+#claim { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 68px; border-radius: 34px; text-decoration: none; }
+#claim small { font-size: 13px; color: var(--green); }
+#claim + #gift:not([hidden]) { background: none; border-color: var(--line); color: var(--cream); }
+#claim[hidden] + #gift { background: var(--cream); border-color: var(--cream); color: var(--ink); }
+#prize { font-size: 15px; }
+#until { font-size: 15px; color: var(--soft); }
+#hand { width: 100%; margin: 4px 0; padding: 14px 16px; border-radius: 18px; background: var(--card); font-size: 15px; text-align: center; }
+#hand p { color: var(--soft); }
+#hand ol { width: fit-content; margin: 2px auto 0; padding-left: 1.3em; text-align: left; }
+#code { display: block; margin: 2px 0 10px; font-size: 21px; letter-spacing: .04em; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+#copy-code { margin-bottom: 14px; border-color: var(--soft); font-size: 17px; min-height: 52px; }
+#x { display: flex; align-items: center; justify-content: center; gap: 3px; width: 100%; min-height: 60px; padding: 10px 18px; border-radius: 30px; background: var(--cream); color: var(--ink); font-size: 21px; line-height: 1.2; text-decoration: none; }
+#x:active { opacity: .82; }
+#x-note { font-size: 15px; color: var(--soft); }
+#x-note:empty { display: none; }
+#perk { width: 100%; font-size: 15px; text-align: center; }
+#reopen { border-color: var(--cream); font-size: 17px; }
+#mini { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 12px 9px 10px; border-radius: 18px; background: var(--card); color: var(--cream); text-decoration: none; font-size: 13px; line-height: 1.4; }
+#mini:active { opacity: .82; }
+#mini img { border-radius: 11px; }
+#mini span { flex: 1; min-width: 0; }
+#mini b { display: block; font-size: clamp(14px, 4vw, 16px); }
+#mini i { padding: 7px 14px; border-radius: 16px; background: var(--cream); color: var(--green); font-style: normal; font-size: 15px; line-height: 1.2; }
+#post { width: 100%; margin-top: 4px; background: var(--card); border-radius: 18px; padding: 0 16px 12px; }
+.post-head, .post-head label, .post-head button { display: flex; align-items: center; gap: 8px; }
+.post-head label { margin-right: auto; cursor: text; }
+.post-head button { width: auto; min-height: 44px; padding: 0 4px; font-size: 15px; border: 0; }
+#editable, #post-note { font-size: 13px; color: var(--soft); }
+#post-note:not(:empty) { color: var(--cream); padding-top: 8px; }
+#post-text { display: block; width: 100%; min-height: 3em; max-height: 12em; resize: none; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--cream); font: 700 17px/1.45 var(--body); overflow-wrap: anywhere; }
+#post-text:focus-visible { outline: 2px solid var(--soft); outline-offset: 4px; }
+#post-text::placeholder { color: var(--soft); }
+#send { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 12px; font-size: 17px; }
+#share-thumb { object-fit: contain; flex: none; }
+#nets { width: 100%; text-align: center; font-size: 15px; }
+#attach, #share-help p, #share-note { text-wrap: pretty; word-break: auto-phrase; }
+#attach { color: var(--soft); }
+#nets .other { display: flex; align-items: center; justify-content: space-evenly; gap: 8px; }
+#save, #copy-image { display: flex; align-items: center; justify-content: center; width: auto; min-height: 44px; padding: 8px; border: 0; font-size: 15px; color: var(--cream); text-decoration: underline; text-underline-offset: 4px; }
+#nets.manual .other { margin-top: 8px; }
+#nets.manual #save { flex: 1; min-height: 52px; border: 2px solid var(--line); border-radius: 26px; font-size: 17px; text-decoration: none; }
+#share-help summary { min-height: 44px; }
+#share-help p { text-align: left; color: var(--cream); }
+#image-only { margin-top: 8px; min-height: 48px; font-size: 17px; }
+#share-note:not(:empty) { margin: 8px 0; }
+#send:disabled, #copy-post:disabled, #nets button:disabled, #reopen:disabled, #save:not([href]) { opacity: .55; cursor: default; }
+details { width: 100%; font-size: 15px; color: var(--soft); }
+summary { cursor: pointer; padding: 8px; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
+details ul { padding: 8px 4px 0 1.3em; display: grid; gap: 8px; word-break: auto-phrase; }
+#tools { width: 100%; display: flex; gap: clamp(5px, 2vw, 8px); }
+#tools button { font-size: clamp(14px, 4.1vw, 16px); min-height: 48px; padding: 6px 3px; border-radius: 24px; white-space: nowrap; }
+#tools #keep { flex: 1.35; }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+#again { font-size: 16px; color: var(--soft); margin-top: 4px; }
+body[data-at=done] #picks { flex-direction: row; }
+body[data-at=done] #picks button { font-size: 16px; padding: 8px; line-height: 1.3; }
+body[data-at=look] #acts { visibility: hidden; height: 178px; }
+#app { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px 12px; width: 100%; margin-top: 8px; padding: 16px; border-radius: 18px; background: var(--card); color: var(--cream); text-decoration: none; font-size: 15px; line-height: 1.45; }
+#app img { border-radius: 14px; }
+#app b { display: block; margin-bottom: 4px; font: 400 22px/1.4 var(--head); }
+#app i { font-style: normal; display: block; text-align: left; color: var(--soft); }
+.app-story, .app-plus, .app-free { grid-column: 1 / -1; line-height: 1.6; word-break: auto-phrase; }
+.app-plus { margin-top: -8px; color: var(--soft); }
+.app-free { text-align: center; margin-bottom: -8px; }
+#app:not([href]) .app-free { margin-bottom: 0; }
+body[data-at=start] #app { order: 1; }
+/* 結果では、もう1枚を選ぶ人に保存の使い方を一つだけ伝える。 */
+.app-short, body[data-at=done] #app :is(.app-story, .app-plus), body[data-at=done] #app[href] #appnote { display: none; }
+body[data-at=done] #app { row-gap: 12px; }
+body[data-at=done] .app-short { display: block; }
+body[data-at=done] .app-free { margin-bottom: 0; }
+.app-cta { display: none; }
+#app[href] .app-cta { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; padding: 12px 16px; min-height: 52px; border-radius: 24px; background: var(--cream); color: var(--green); font-size: 17px; }
+#app[href]:active .app-cta { opacity: .82; }
+@media (max-width: 359px) {
+  #mini i { display: none; }
+  #app { padding: 12px; }
+  #app img { width: 48px; height: 48px; }
+  #app b { font-size: 17px; }
+}
+#note { color: var(--soft); font-size: 15px; margin-top: 6px; }
+
+#risu.look { animation: look 1.1s ease-in-out infinite; }
+#risu.shake { animation: shake .5s linear infinite; }
+#gata.shake { animation: gata .5s steps(2) infinite; }
+@keyframes look { 0%, 100% { transform: none; } 30% { transform: translateX(-14%) rotate(-7deg); } 65% { transform: translate(-7%, -4%) rotate(5deg); } }
+@keyframes shake { 0%, 60%, 100% { transform: none; } 10%, 30%, 50% { transform: translate(3%, -3%) rotate(5deg); } 20%, 40% { transform: translate(-3%, 1%) rotate(-5deg); } }
+@keyframes gata { from { transform: rotate(-10deg); } to { transform: rotate(-6deg) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { #risu, #gata { animation: none !important; } #stage { transition: none; } }
+@media (min-width: 700px) { main { padding-top: 24px; } }
