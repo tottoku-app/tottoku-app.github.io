@@ -10,7 +10,7 @@ footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{ma
 </style></head><body><main id="japanese"><a href="?lang=en" lang="en">English</a><a class="brand" href="./"><img src="icon.png" alt=""><b>とっとく</b></a>
 
 <h1>プライバシーポリシー</h1>
-<p class="muted">2026年11月27日 制定・2026年12月22日 改定</p>
+<p class="muted">2026年11月27日 制定・2026年12月31日 改定</p>
 <p>とっとく（以下「本アプリ」）の運営者は、利用者の情報を次のとおり取り扱います。</p>
 
 <h3>1. 集める情報</h3>
@@ -23,7 +23,7 @@ footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{ma
 <li>とっとく＋を購入した場合：購入の状態（有効・期限切れなど）。お支払いの情報はAppleが扱い、運営者は受け取りません</li>
 <li>LINE公式アカウントを使った場合：LINEの利用者ID、送られたメッセージと画像</li>
 </ul>
-<p>氏名・メールアドレス・電話番号・位置情報の記録は集めません。地図で現在地を表示するとき、「近くに来たら知らせる」を使うときは、端末の中だけで使います。お店の看板・外観を撮って保存するとき・音声メモを保存するときは、その場所の近くの店と照合するために、また保存したお店までの歩き・電車の時間を出すときは、その時間を調べるために、現在地をサーバーと Google Maps Platform に送りますが、記録はしません。予定をカレンダーに入れるときは、端末のカレンダーに直接書き込み、カレンダーの中身は読みません。投稿の画像のうち1枚は、元の画像の住所が数日で使えなくなるため、一覧の表示用に写して保管します（保存用のスクショは一覧用に複製しません）。</p>
+<p>氏名・メールアドレス・電話番号・位置情報の記録は集めません。地図で現在地を表示するとき、「近くに来たら知らせる」を使うときは、端末の中だけで使います。お店の看板・外観を撮って保存するとき・音声メモを保存するときは、その場所の近くの店と照合するために、また保存したお店までの歩き・電車の時間を出すときは、その時間を調べるために、現在地をサーバーと Google Maps Platform に送りますが、記録はしません。AIに近くのお店から選んでもらうときは、距離を計算するために現在地をサーバーに送りますが、これも記録はしません。予定をカレンダーに入れるときは、端末のカレンダーに直接書き込み、カレンダーの中身は読みません。投稿の画像のうち1枚は、元の画像の住所が数日で使えなくなるため、一覧の表示用に写して保管します（保存用のスクショは一覧用に複製しません）。</p>
 <p><b>見つける（みんなの数）</b>：「見つける」では、近くのお店のうち<b>3人以上</b>の利用者がとっといたお店だけを、人数として表示します。だれがとっといたかは表示しません。また、あなたと同じお店をとっといた利用者たち（3人以上）がほかにとっといているお店を「好みが近い人に人気」として表示します。ここでも個人は分かりません。この数に入れたくない場合は、設定の「みんなの数に入れる」をオフにしてください。「見つける」で現在地を使うときは、近くを探すためにサーバーと Google Maps Platform に送りますが、記録はしません。</p>
 <p><b>スクショの自動チェック</b>：今は止めています。使えるときに、設定でオンにした場合だけ、アプリを開いたときに前回以降に撮ったスクショを端末の中で探し、1枚ずつ縮小してサーバーに送り、AIが読みます。お店・レシピ・商品・予定が写っていないものは、保存せずにその場で消します。オフにするといつでも止まります。</p>
 <p><b>値下がりのお知らせ・苦手なもの</b>：値段を見張るように選んだ商品は、その商品ページのリンクと値段を保管し、1日1回まで値段を確かめます。設定に入れた「苦手なもの・アレルギー」は、レシピの注意・献立・材料の置き換えにだけ使います。</p>
@@ -48,7 +48,7 @@ footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{ma
 <h3>4. 外部のサービスに送るもの</h3>
 <ul>
 <li><b>Supabase</b>（Supabase, Inc.）：保存したデータを置くサーバー（東京リージョン）とログインに使います。</li>
-<li><b>Anthropic</b>（Anthropic, PBC）：投稿の説明文と画像を送り、AIで分類します。利用者が自分で作ったフォルダがある場合は、フォルダの名前と説明もあわせて送り、当てはまるフォルダへの振り分けに使います。「さがす」「AIで整理」などAIの機能を使うときは、保存のタイトル・要約・タグを送ります。送った内容はこれらの処理だけに使われます。設定で「AIで中身を読み取る」をオフにすると、AIには送らず、リンクだけをとっておきます。</li>
+<li><b>Anthropic</b>（Anthropic, PBC）：投稿の説明文と画像を送り、AIで分類します。利用者が自分で作ったフォルダがある場合は、フォルダの名前と説明もあわせて送り、当てはまるフォルダへの振り分けに使います。「さがす」「AIで整理」「今週の献立」などAIの機能を使うときは、利用者が書いた質問や頼みごとと、答えに使う保存（タイトル・要約・分類・タグ・メモ・お店・材料・商品・本文の一部）を送ります。機能によっては、リストの名前や、買い物リストの品物も送ります。献立と材料の置き換えでは、設定に入れた「苦手なもの・アレルギー」も送ります。近くのお店から選ぶときは、今いる所からお店までの距離を送ります（今いる場所そのものは送りません）。送った内容はこれらの処理だけに使われます。設定で「AIで中身を読み取る」をオフにすると、AIには送らず、リンクだけをとっておきます。</li>
 <li><b>Google Gemini API</b>（Google LLC）：説明文だけでは中身が分からない動画のとき、動画を送って中の言葉・文字を読み取ります。音声メモを保存するとき、録音を送って文字にします。</li>
 <li><b>Google Maps Platform</b>（Google LLC）：お店の名前と地域を送り、地図上の場所と照合します。移動時間を出すときは、現在地とお店の位置を送ります。</li>
 <li><b>Notion</b>（Notion Labs, Inc.）：利用者が「Notionに書き出す」でつないだ場合だけ、保存のタイトル・分類・場所・メモ・予定・やったかどうかを、利用者が選んだNotionのページに書き出します。Notionの合い鍵はサーバーだけが保管し、つながりを切ると消します。</li>
@@ -81,7 +81,7 @@ footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{ma
 <h3>9. お問い合わせ先</h3>
 <p>とっとく 運営者　support@tottoku-app.jp</p>
 <footer><a href="./">サポート</a><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a><p class="muted">とっとく 運営者　support@tottoku-app.jp</p></footer></main><main lang="en" id="english" hidden><a class="brand" href="./"><img src="icon.png" alt=""><b>Tottoku</b></a><a href="privacy.html" lang="ja">日本語原文</a><h1>Privacy Policy</h1><p class="muted">English translation of the Japanese text</p>
-<p>Effective November 27, 2026 · Revised December 22, 2026</p>
+<p>Effective November 27, 2026 · Revised December 31, 2026</p>
 <p>This policy describes how the operator of Tottoku handles your information.</p>
 <h2>1. Information we collect</h2>
 <ul><li>Links, captions and images such as screenshots you share or send to save.</li>
@@ -91,7 +91,7 @@ footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{ma
 <li>An anonymous user ID, an Apple-issued user ID if you sign in with Apple, a device key for sharing (only a transformed value is stored on the server), a browser user ID if you connect the web version, and a device notification ID with the language you use, so notifications arrive in that language.</li>
 <li>Your Tottoku+ purchase status, such as active or expired. Apple handles payment information and the operator does not receive it.</li>
 <li>Your LINE user ID, messages and images if you use the official LINE account.</li></ul>
-<p>We do not collect names, email addresses, phone numbers or location histories. Showing your location on a map and nearby reminders use your location on your device. To match nearby places when you save a storefront photo or a voice note, or calculate walking or train times to a saved place, we send your location to our server and Google Maps Platform without recording it. We write events directly to your calendar without reading its contents. Because original image URLs can expire within days, we keep a copy of one post image for list display. We do not duplicate submitted screenshots for that purpose.</p>
+<p>We do not collect names, email addresses, phone numbers or location histories. Showing your location on a map and nearby reminders use your location on your device. To match nearby places when you save a storefront photo or a voice note, or calculate walking or train times to a saved place, we send your location to our server and Google Maps Platform without recording it. When you ask AI to choose from nearby places, we send your location to our server to calculate distances, also without recording it. We write events directly to your calendar without reading its contents. Because original image URLs can expire within days, we keep a copy of one post image for list display. We do not duplicate submitted screenshots for that purpose.</p>
 <p><strong>Discover.</strong> We show counts for nearby places saved by at least three users without identifying them. We also show other places saved by people with similar tastes when at least three people saved the same place as you. Turn off participation in community counts in Settings to opt out. Discover sends your location to our server and Google Maps Platform for nearby searches without recording it.</p>
 <p><strong>Automatic screenshot checks.</strong> This feature is currently paused. When available and enabled in Settings, opening the app looks on your device for screenshots taken since the last check, resizes each one and sends it to the server for AI processing. We immediately discard those without a place, recipe, product or event. Turn the setting off at any time.</p>
 <p><strong>Price alerts and dietary preferences.</strong> We store watched product links and prices and check prices up to once a day. We use dislikes and allergies only for recipe warnings, meal planning and ingredient substitutions.</p>
@@ -106,7 +106,7 @@ footer{margin-top:48px;border-top:1px solid #E4E2DC;padding-top:16px}footer a{ma
 <p>When you share a family shopping list, anyone with its link can view, check and add items without the app or a login. Stopping sharing invalidates the old link.</p>
 <h2>4. Services that receive information</h2>
 <ul><li><strong>Supabase, Inc.</strong> hosts saved data in Tokyo and handles login.</li>
-<li><strong>Anthropic, PBC</strong> receives captions and images for AI classification and, if applicable, folder names and descriptions to match your folders. AI search and organization may send titles, summaries and tags. Data is used only for those tasks. Turn off AI reading in Settings to save links without sending content to AI.</li>
+<li><strong>Anthropic, PBC</strong> receives captions and images for AI classification and, if applicable, folder names and descriptions to match your folders. When you use AI features such as search, organization or meal planning, we send your question or request and the saves used to answer it: titles, summaries, categories, tags, notes, places, ingredients, products and part of the post text. Some features also send list names or shopping list items. Meal planning and ingredient substitutions send the dislikes and allergies you entered in Settings. When choosing from nearby places, we send the distance to each place, not your location. Data is used only for those tasks. Turn off AI reading in Settings to save links without sending content to AI.</li>
 <li><strong>Google Gemini API (Google LLC)</strong> receives videos when captions are insufficient to extract speech and visible text, and voice recordings for transcription.</li>
 <li><strong>Google Maps Platform (Google LLC)</strong> receives place names and areas for matching, the place ID and language when you open a place in another language, and your location and destination for travel times.</li>
 <li><strong>Notion Labs, Inc.</strong> receives titles, categories, places, notes, plans and completion status on your chosen page only if you connect the export feature. The server alone keeps the connection key and deletes it on disconnection.</li>
