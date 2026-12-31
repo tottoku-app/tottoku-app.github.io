@@ -21,10 +21,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <!--/WEB-->
 <meta name="theme-color" content="#1F4A3C">
-<link rel="stylesheet" href="risu-y27.css">
+<link rel="stylesheet" href="risu-y27b.css">
 <script defer src="draw-y27.js"></script>
 <script defer src="ask-y27.js"></script>
-<script defer src="risu-y27.js"></script>
+<script defer src="risu-y27b.js"></script>
 </head>
 <body data-at="start">
 <main>
@@ -49,6 +49,14 @@
     <a id="claim" rel="noreferrer" hidden>1か月無料を受けとる<small>1か月で終わり。お金はかかりません</small></a>
     <button type="button" id="gift" class="main" hidden>iPhoneの人にあげる</button>
     <button type="button" id="used" hidden>もう受けとった</button>
+    <div id="out" hidden>
+      <p id="bar" aria-hidden="true">tottoku-app.jp<b>⋮</b></p>
+      <ol>
+        <li id="dots">下のまん中の「⋮」を押す</li>
+        <li>「Safariで開く」を押す</li>
+        <li>もう一度「受けとる」</li>
+      </ol>
+    </div>
     <div id="hand" hidden>
       <p>受けとりコード</p>
       <b id="code"></b>
@@ -129,6 +137,8 @@
     <span class="app-plus">とっとく＋（有料）なら、行きたいお店は地図に、レシピの材料は買い物リストに。</span>
     <span class="app-free">月100件まで無料で保存できます。</span>
     <span class="app-cta">App Storeで見る</span>
+    <span id="find" hidden>ひらかない時は、App Storeで
+「とっとく」と検索してください。</span>
   </a>
   <p id="note"><span id="hint">たまに、リスの缶が動きます。
 金のどんぐりが出たら、
