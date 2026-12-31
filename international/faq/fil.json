@@ -1,0 +1,41 @@
+{
+  "summary": "Tulong at mga madalas itanong",
+  "items": [
+    [
+      "Paano mag-save ng post?",
+      "Piliin ang Tottoku sa menu ng pagbabahagi ng iPhone. Kung wala ito, mag-swipe hanggang sa More at i-on ito. Pagkatapos magbahagi mula sa Instagram o TikTok, buksan ang Tottoku para mabasa nito ang caption sa telepono mo. Kung hindi gumana, magdagdag na lang ng screenshot ng post."
+    ],
+    [
+      "Paano magplano ng biyahe?",
+      "Buksan ang Magplano ng biyahe, piliin ang mga petsa at magdagdag ng mga naka-save na lugar sa bawat araw. Libre ang pag-aayos mo mismo ng pagkakasunod-sunod. Sa Tottoku+, puwedeng magmungkahi ang app ng pagkakasunod-sunod na magpapaikli sa ruta bawat araw."
+    ],
+    [
+      "Mali o wala sa mapa ang isang lugar",
+      "Buksan ang naka-save na item at pumili ng ibang tugma sa mapa, o huwag pumili ng anuman para pangalan lang ang matira. Puwede mo ring baguhin dito ang kategorya."
+    ],
+    [
+      "Ano ang libre at ano ang kasama sa Tottoku+?",
+      "Libre ang pag-save ng hanggang 100 item bawat buwan, paghahanap, mga plano sa bawat araw na ikaw ang nag-aayos, mga card sa wikang Hapon, checklist para sa pagbabalik ng buwis at tulong sa emergency. Puwede mo ring itugma sa mapa ang 5 lugar mula sa mga post mo. Sa Tottoku+, may dagdag na pagtutugma sa mapa, pagbabasa ng video, hanggang 1,000 pag-save bawat buwan at iba pa. Ipapakita ng app ang presyo bago ka mag-subscribe."
+    ],
+    [
+      "Paano kakanselahin ang libreng pagsubok o subscription?",
+      "Sa iPhone, buksan ang Settings, i-tap ang pangalan mo, pagkatapos ay Subscriptions at Tottoku. Magkansela nang hindi bababa sa 24 na oras bago matapos ang pagsubok o kasalukuyang panahon para hindi ka masingil sa susunod. Hindi makakansela ang subscription kapag binura mo ang app."
+    ],
+    [
+      "Paano humiling ng refund?",
+      "Apple ang humahawak sa mga bayad at refund para sa mga binili sa App Store. Ipadala ang kahilingan mo sa {refund}."
+    ],
+    [
+      "Sino ang makakakita ng mga na-save ko?",
+      "Ikaw lang, maliban kung pipiliin mong magbahagi ng listahan. Walang ipo-post sa social media at hindi aabisuhan ang orihinal na may-akda kapag nag-save ka."
+    ],
+    [
+      "Paano buburahin ang data ko?",
+      "Burahin nang paisa-isa ang mga na-save o piliin ang Burahin ang account sa ibaba ng Settings. Kung sa LINE mo lang ginagamit ang Tottoku, sumulat sa amin. Nakasaad sa patakaran sa privacy kung gaano katagal itinatago ang mga komento na walang pangalan."
+    ],
+    [
+      "May bersyon ba para sa Android o computer?",
+      "App para sa iPhone ang Tottoku. Sa ibang device, puwede mong subukan ang {preview:preview sa browser (may mga bahaging nasa wikang Hapon)} na limitado ang mga function kahit walang rehistrasyon."
+    ]
+  ]
+}

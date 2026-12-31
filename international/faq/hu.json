@@ -1,0 +1,41 @@
+{
+  "summary": "Súgó és gyakori kérdések",
+  "items": [
+    [
+      "Hogyan menthetek bejegyzést?",
+      "Az iPhone megosztási menüjében válaszd a Tottokut. Ha nem látod, lapozz a Továbbiak lehetőséghez, és kapcsold be. Ha az Instagramról vagy a TikTokról osztasz meg valamit, utána nyisd meg a Tottokut, hogy beolvashassa a képaláírást a telefonodon. Ha nem sikerül, adj hozzá egy képernyőfotót a bejegyzésről."
+    ],
+    [
+      "Hogyan tervezhetek utazást?",
+      "Nyisd meg az Utazás tervezése menüpontot, válaszd ki a dátumokat, és adj mentett helyeket az egyes napokhoz. A sorrendet ingyen beállíthatod. A Tottoku+ segítségével az app minden napra rövidebb útvonalat eredményező sorrendet javasolhat."
+    ],
+    [
+      "Egy hely hibásan jelenik meg vagy hiányzik a térképről",
+      "Nyisd meg a mentett elemet, és válassz másik térképes találatot. Ha csak a nevet tartanád meg, ne válassz találatot. Itt a kategóriát is módosíthatod."
+    ],
+    [
+      "Mi ingyenes, és mit kínál a Tottoku+?",
+      "Ingyenesen havonta legfeljebb 100 elemet menthetsz, kereshetsz, sorba rendezheted a napi programokat, és használhatod a japán nyelvű kártyákat, az adó-visszatérítési ellenőrzőlistát és a vészhelyzeti segítséget. A bejegyzésekből 5 helyet is társíthatsz a térképhez. A Tottoku+ többek között több térképes társítást, videóolvasást és havi legfeljebb 1 000 mentést kínál. Az app előfizetés előtt mutatja az árat."
+    ],
+    [
+      "Hogyan mondhatom le az ingyenes próbaidőszakot vagy az előfizetést?",
+      "Az iPhone-on nyisd meg a Beállításokat, koppints a nevedre, majd az Előfizetések és a Tottoku elemre. Legalább 24 órával a próbaidőszak vagy az aktuális időszak vége előtt mondd le, hogy a következőért ne kelljen fizetned. Az app törlése nem mondja le az előfizetést."
+    ],
+    [
+      "Hogyan kérhetek visszatérítést?",
+      "Az App Store-ban végzett vásárlások kifizetését és visszatérítését az Apple kezeli. Kérelmedet a {refund} oldalon küldheted el."
+    ],
+    [
+      "Ki láthatja a mentéseimet?",
+      "Csak te, kivéve, ha megosztasz egy listát. Mentéskor nem kerül ki semmi a közösségi oldalakra, és az eredeti szerző sem kap értesítést."
+    ],
+    [
+      "Hogyan törölhetem az adataimat?",
+      "Töröld egyenként a mentéseket, vagy válaszd a Beállítások alján a Fiók törlése lehetőséget. Ha csak a LINE-on keresztül használod a Tottokut, írj nekünk. Az anonim visszajelzések megőrzési idejét az adatvédelmi tájékoztató tartalmazza."
+    ],
+    [
+      "Van változat Androidra vagy számítógépre?",
+      "A Tottoku iPhone-ra készült. Más eszközökön regisztráció nélkül kipróbálhatod a korlátozott funkciójú {preview:böngészős előnézetet (részben japánul)}."
+    ]
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "summary": "Ajutor și întrebări frecvente",
+  "items": [
+    [
+      "Cum salvez o postare?",
+      "Alege Tottoku din meniul de partajare de pe iPhone. Dacă lipsește, glisează până la Mai multe și activează aplicația. După ce partajezi de pe Instagram sau TikTok, deschide Tottoku ca să poată citi descrierea pe telefon. Dacă nu merge, adaugă o captură de ecran a postării."
+    ],
+    [
+      "Cum planific o călătorie?",
+      "Deschide „Planifică o călătorie”, alege datele și adaugă locuri salvate pentru fiecare zi. Poți stabili gratuit ordinea. Cu Tottoku+, aplicația poate sugera o ordine care scurtează traseul fiecărei zile."
+    ],
+    [
+      "Un loc e greșit sau lipsește de pe hartă",
+      "Deschide elementul salvat și alege alt rezultat pe hartă sau nu alege niciunul pentru a păstra doar numele. Tot aici poți schimba categoria."
+    ],
+    [
+      "Ce e gratuit și ce oferă Tottoku+?",
+      "Gratuit poți salva până la 100 de elemente pe lună, căuta, ordona opririle zilnice și folosi fișele în japoneză, lista de verificare pentru rambursarea taxelor și ajutorul de urgență. Poți asocia și 5 locuri din postări cu harta. Tottoku+ oferă mai multe asocieri, citirea videoclipurilor, până la 1.000 de salvări pe lună și altele. Aplicația arată prețul înainte de abonare."
+    ],
+    [
+      "Cum anulez perioada de probă gratuită sau abonamentul?",
+      "Pe iPhone, deschide Configurări, atinge numele tău, apoi Abonamente și Tottoku. Anulează cu cel puțin 24 de ore înainte de sfârșitul perioadei de probă sau al celei curente pentru a nu plăti perioada următoare. Ștergerea aplicației nu anulează abonamentul."
+    ],
+    [
+      "Cum cer o rambursare?",
+      "Apple gestionează plățile și rambursările pentru achizițiile din App Store. Trimite cererea la {refund}."
+    ],
+    [
+      "Cine vede ce salvez?",
+      "Doar tu, dacă nu alegi să partajezi o listă. Salvarea nu publică nimic pe rețelele sociale și nu anunță autorul inițial."
+    ],
+    [
+      "Cum îmi șterg datele?",
+      "Șterge pe rând elementele salvate sau alege „Șterge contul” în partea de jos a secțiunii Setări. Dacă folosești Tottoku doar prin LINE, scrie-ne. Politica de confidențialitate precizează cât timp păstrăm opiniile anonime."
+    ],
+    [
+      "Există o versiune pentru Android sau computer?",
+      "Tottoku este o aplicație pentru iPhone. Pe alte dispozitive poți încerca fără înregistrare {preview:previzualizarea în browser (parțial în japoneză)}, cu funcții limitate."
+    ]
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "summary": "Hilfe und häufig gestellte Fragen",
+  "items": [
+    [
+      "Wie speichere ich einen Beitrag?",
+      "Wählen Sie im Teilen-Menü des iPhone Tottoku aus. Fehlt der Eintrag, wischen Sie bis „Mehr“ und aktivieren Sie ihn dort. Öffnen Sie nach dem Teilen von Instagram- oder TikTok-Beiträgen Tottoku, damit die App den Begleittext auf Ihrem iPhone lesen kann. Klappt das nicht, fügen Sie stattdessen einen Screenshot des Beitrags hinzu."
+    ],
+    [
+      "Wie plane ich eine Reise?",
+      "Öffnen Sie „Reise planen“, wählen Sie die Reisedaten und fügen Sie jedem Tag gespeicherte Orte hinzu. Die Reihenfolge selbst festzulegen ist kostenlos. Mit Tottoku+ kann Ihnen die App für jeden Tag eine Reihenfolge mit kürzeren Wegen vorschlagen."
+    ],
+    [
+      "Ein Ort fehlt auf der Karte oder ist falsch zugeordnet",
+      "Öffnen Sie den gespeicherten Eintrag und wählen Sie einen anderen Kartentreffer oder keinen, um nur den Namen zu behalten. Dort können Sie auch die Kategorie ändern."
+    ],
+    [
+      "Was ist kostenlos und was bietet Tottoku+?",
+      "Kostenlos sind bis zu 100 Speicherungen im Monat, die Suche, Tagespläne mit selbst gewählter Reihenfolge, die japanischen Sprachkarten, die Checkliste zur Steuererstattung und die Notfallhilfe. Außerdem können Sie 5 Orte aus Ihren Beiträgen auf der Karte zuordnen. Tottoku+ bietet unter anderem mehr Kartenzuordnungen, das Auslesen von Videos und bis zu 1.000 Speicherungen im Monat. Die App zeigt den Preis vor Abschluss des Abos an."
+    ],
+    [
+      "Wie kündige ich das kostenlose Probeabo oder mein Abo?",
+      "Öffnen Sie auf dem iPhone „Einstellungen“ und tippen Sie auf Ihren Namen, dann auf „Abonnements“ und auf Tottoku. Kündigen Sie mindestens 24 Stunden vor Ablauf des Probeabos oder des aktuellen Zeitraums, damit Ihnen der nächste Zeitraum nicht berechnet wird. Wenn Sie die App löschen, läuft das Abo weiter."
+    ],
+    [
+      "Wie beantrage ich eine Rückerstattung?",
+      "Apple wickelt Zahlungen und Rückerstattungen für Käufe im App Store ab. Stellen Sie Ihren Antrag unter {refund}."
+    ],
+    [
+      "Wer sieht meine gespeicherten Inhalte?",
+      "Nur Sie, es sei denn, Sie teilen eine Liste. Beim Speichern wird nichts in sozialen Netzwerken veröffentlicht und der Verfasser des Beitrags wird nicht benachrichtigt."
+    ],
+    [
+      "Wie lösche ich meine Daten?",
+      "Löschen Sie gespeicherte Einträge einzeln oder wählen Sie ganz unten in den Einstellungen „Konto löschen“. Wenn Sie Tottoku nur über LINE nutzen, schreiben Sie uns. Wie lange anonymes Feedback gespeichert wird, steht in der Datenschutzerklärung."
+    ],
+    [
+      "Gibt es eine Version für Android oder Computer?",
+      "Tottoku ist eine iPhone-App. Auf anderen Geräten können Sie ohne Registrierung die {preview:Browser-Vorschau (teilweise auf Japanisch)} mit eingeschränktem Funktionsumfang ausprobieren."
+    ]
+  ]
+}

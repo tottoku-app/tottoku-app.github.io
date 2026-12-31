@@ -1,0 +1,41 @@
+{
+  "summary": "Hjælp og ofte stillede spørgsmål",
+  "items": [
+    [
+      "Hvordan gemmer jeg et opslag?",
+      "Vælg Tottoku i delingsmenuen på din iPhone. Hvis appen mangler, så skub til Flere, og slå den til. Åbn Tottoku efter deling fra Instagram eller TikTok, så appen kan læse billedteksten på telefonen. Hvis det ikke virker, kan du i stedet tilføje et skærmbillede af opslaget."
+    ],
+    [
+      "Hvordan planlægger jeg en rejse?",
+      "Åbn Planlæg en rejse, vælg datoer, og føj gemte steder til hver dag. Du kan selv vælge rækkefølgen gratis. Med Tottoku+ kan appen foreslå en rækkefølge, der forkorter dagens rute."
+    ],
+    [
+      "Et sted er forkert eller mangler på kortet",
+      "Åbn det gemte element, og vælg et andet resultat på kortet, eller vælg intet for kun at beholde navnet. Her kan du også ændre kategorien."
+    ],
+    [
+      "Hvad er gratis, og hvad får jeg med Tottoku+?",
+      "Du kan gratis gemme op til 100 elementer om måneden, søge, selv ordne dagens stop og bruge de japanske sprogkort, tjeklisten til skatterefusion og nødhjælpen. Du kan også knytte 5 steder fra dine opslag til kortet. Tottoku+ giver bl.a. flere kortmatch, læsning af videoer og op til 1.000 gemte elementer om måneden. Appen viser prisen, inden du tegner abonnement."
+    ],
+    [
+      "Hvordan opsiger jeg den gratis prøveperiode eller abonnementet?",
+      "Åbn Indstillinger på din iPhone, tryk på dit navn, derefter på Abonnementer og på Tottoku. Opsig mindst 24 timer før prøveperioden eller den aktuelle periode slutter, så du ikke betaler for den næste. Abonnementet stopper ikke, når du sletter appen."
+    ],
+    [
+      "Hvordan får jeg pengene tilbage?",
+      "Apple håndterer betalinger og refusioner for køb i App Store. Send din anmodning på {refund}."
+    ],
+    [
+      "Hvem kan se det, jeg gemmer?",
+      "Kun dig, medmindre du vælger at dele en liste. Når du gemmer noget, bliver der hverken delt noget på sociale medier eller sendt en besked til den oprindelige forfatter."
+    ],
+    [
+      "Hvordan sletter jeg mine data?",
+      "Slet gemte elementer enkeltvis, eller vælg Slet konto nederst i Indstillinger. Skriv til os, hvis du kun bruger Tottoku via LINE. I anonymitetspolitikken står der, hvor længe anonym feedback gemmes."
+    ],
+    [
+      "Findes der en version til Android eller computer?",
+      "Tottoku er en iPhone-app. På andre enheder kan du uden tilmelding prøve en {preview:forhåndsvisning i browseren (delvist på japansk)} med begrænsede funktioner."
+    ]
+  ]
+}

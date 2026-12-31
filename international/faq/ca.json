@@ -1,0 +1,41 @@
+{
+  "summary": "Ajuda i preguntes freqüents",
+  "items": [
+    [
+      "Com deso una publicació?",
+      "Tria Tottoku al full de compartir de l’iPhone. Si no hi surt, llisca fins a Més i activa’l. Després de compartir des d’Instagram o TikTok, obre Tottoku perquè pugui llegir el peu de foto al telèfon. Si no funciona, afegeix una captura de pantalla de la publicació."
+    ],
+    [
+      "Com planifico un viatge?",
+      "Obre «Planifica un viatge», tria les dates i afegeix llocs desats a cada dia. Ordenar-los tu mateix és gratuït. Amb Tottoku+, l’app pot suggerir un ordre que escurci el recorregut de cada dia."
+    ],
+    [
+      "Un lloc és incorrecte o no surt al mapa",
+      "Obre l’element desat i tria un altre resultat del mapa o cap si només vols conservar el nom. També hi pots canviar la categoria."
+    ],
+    [
+      "Què és gratuït i què ofereix Tottoku+?",
+      "Pots desar fins a 100 elements al mes, fer cerques, ordenar les visites de cada dia i utilitzar les targetes en japonès, la llista de comprovació per a la devolució d’impostos i l’ajuda d’emergència de franc. També pots vincular 5 llocs de les publicacions al mapa. Tottoku+ ofereix més vinculacions, lectura de vídeos, fins a 1.000 elements desats al mes i més funcions. L’app mostra el preu abans de subscriure-t’hi."
+    ],
+    [
+      "Com cancel·lo la prova gratuïta o la subscripció?",
+      "A l’iPhone obre Configuració, toca el teu nom, després Subscripcions i Tottoku. Cancel·la almenys 24 hores abans que acabi la prova o el període actual perquè no et cobrin el següent. Eliminar l’app no cancel·la la subscripció."
+    ],
+    [
+      "Com demano un reemborsament?",
+      "Apple gestiona els pagaments i els reemborsaments de les compres a l’App Store. Envia la sol·licitud a {refund}."
+    ],
+    [
+      "Qui pot veure el que deso?",
+      "Només tu, tret que decideixis compartir una llista. En desar no es publica res a les xarxes socials ni s’avisa l’autor original."
+    ],
+    [
+      "Com esborro les meves dades?",
+      "Esborra els elements desats un per un o tria «Esborrar el compte» al final de Configuració. Si només fas servir Tottoku a través de LINE, escriu-nos. La política de privacitat indica quant de temps es conserven els comentaris anònims."
+    ],
+    [
+      "Hi ha versió per a Android o ordinador?",
+      "Tottoku és una app per a iPhone. En altres dispositius pots provar sense registrar-te la {preview:previsualització al navegador (en part en japonès)}, amb funcions limitades."
+    ]
+  ]
+}

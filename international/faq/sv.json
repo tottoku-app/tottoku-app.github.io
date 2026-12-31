@@ -1,0 +1,41 @@
+{
+  "summary": "Hjälp och vanliga frågor",
+  "items": [
+    [
+      "Hur sparar jag ett inlägg?",
+      "Välj Tottoku i delningsmenyn på iPhone. Om appen saknas sveper du till Mer och aktiverar den. Öppna Tottoku efter delning från Instagram eller TikTok så att appen kan läsa bildtexten på telefonen. Om det inte fungerar kan du lägga till en skärmavbild av inlägget i stället."
+    ],
+    [
+      "Hur planerar jag en resa?",
+      "Öppna Planera en resa, välj datum och lägg till sparade platser för varje dag. Du kan bestämma ordningen själv utan kostnad. Med Tottoku+ kan appen föreslå en ordning som ger en kortare rutt varje dag."
+    ],
+    [
+      "En plats är fel eller saknas på kartan",
+      "Öppna det sparade objektet och välj en annan träff på kartan, eller välj ingen träff för att bara behålla namnet. Här kan du även ändra kategori."
+    ],
+    [
+      "Vad är gratis och vad ingår i Tottoku+?",
+      "Du kan gratis spara upp till 100 objekt i månaden, söka, själv ordna stoppen i dina dagsplaner och använda de japanska språkkorten, checklistan för skatteåterbetalning och nödhjälpen. Du kan även koppla 5 platser från dina inlägg till kartan. Med Tottoku+ får du bland annat fler kartkopplingar, videoavläsning och upp till 1 000 sparade objekt i månaden. Appen visar priset innan du börjar prenumerera."
+    ],
+    [
+      "Hur avslutar jag min kostnadsfria provperiod eller prenumeration?",
+      "Öppna Inställningar på iPhone och tryck på ditt namn, sedan på Prenumerationer och Tottoku. Avsluta minst 24 timmar innan provperioden eller den aktuella perioden går ut så debiteras du inte för nästa period. Att radera appen avslutar inte prenumerationen."
+    ],
+    [
+      "Hur får jag en återbetalning?",
+      "Apple hanterar betalningar och återbetalningar för köp i App Store. Skicka din begäran på {refund}."
+    ],
+    [
+      "Vem kan se det jag sparar?",
+      "Bara du, om du inte väljer att dela en lista. När du sparar något publiceras inget på sociala medier och den ursprungliga skribenten får ingen notis."
+    ],
+    [
+      "Hur raderar jag mina uppgifter?",
+      "Radera sparade objekt ett i taget eller välj Ta bort konto längst ned i Inställningar. Skriv till oss om du bara använder Tottoku via LINE. I integritetspolicyn står det hur länge anonym feedback sparas."
+    ],
+    [
+      "Finns det en version för Android eller dator?",
+      "Tottoku är en iPhone-app. På andra enheter kan du utan registrering prova en {preview:förhandsvisning i webbläsaren (delvis på japanska)} med begränsade funktioner."
+    ]
+  ]
+}

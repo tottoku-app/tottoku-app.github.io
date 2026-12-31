@@ -1,0 +1,41 @@
+{
+  "summary": "Hjelp og ofte stilte spørsmål",
+  "items": [
+    [
+      "Hvordan lagrer jeg et innlegg?",
+      "Velg Tottoku i delingsmenyen på iPhone. Hvis appen mangler, sveiper du til Mer og slår den på. Åpne Tottoku etter deling fra Instagram eller TikTok slik at appen kan lese bildeteksten på telefonen. Hvis det ikke virker, kan du legge til et skjermbilde av innlegget i stedet."
+    ],
+    [
+      "Hvordan planlegger jeg en tur?",
+      "Åpne Planlegg en tur, velg datoer og legg til lagrede steder for hver dag. Det er gratis å bestemme rekkefølgen selv. Med Tottoku+ kan appen foreslå en rekkefølge som gir kortere rute hver dag."
+    ],
+    [
+      "Et sted er feil eller mangler på kartet",
+      "Åpne det lagrede elementet og velg et annet karttreff, eller velg ingen treff for å beholde bare navnet. Her kan du også endre kategori."
+    ],
+    [
+      "Hva er gratis, og hva gir Tottoku+?",
+      "Du kan gratis lagre opptil 100 elementer i måneden, søke, ordne stoppene for hver dag selv og bruke de japanske språkkortene, sjekklisten for skatterefusjon og nødhjelpen. Du kan også koble 5 steder fra innleggene dine til kartet. Tottoku+ gir blant annet flere karttreff, lesing av videoer og opptil 1 000 lagringer i måneden. Appen viser prisen før du abonnerer."
+    ],
+    [
+      "Hvordan avslutter jeg den gratis prøveperioden eller abonnementet?",
+      "Åpne Innstillinger på iPhone, trykk på navnet ditt, deretter Abonnementer og så Tottoku. Avslutt minst 24 timer før prøveperioden eller inneværende periode utløper, så slipper du å betale for neste periode. Abonnementet avsluttes ikke når du sletter appen."
+    ],
+    [
+      "Hvordan får jeg refusjon?",
+      "Apple håndterer betalinger og refusjoner for kjøp i App Store. Send forespørselen på {refund}."
+    ],
+    [
+      "Hvem kan se det jeg lagrer?",
+      "Bare du, med mindre du velger å dele en liste. Når du lagrer noe, publiseres ingenting i sosiale medier, og den opprinnelige forfatteren får ikke varsel."
+    ],
+    [
+      "Hvordan sletter jeg dataene mine?",
+      "Slett lagrede elementer ett og ett, eller velg Slett konto nederst i Innstillinger. Skriv til oss hvis du bare bruker Tottoku via LINE. Personvernerklæringen sier hvor lenge anonyme tilbakemeldinger lagres."
+    ],
+    [
+      "Finnes det en versjon for Android eller datamaskiner?",
+      "Tottoku er en iPhone-app. På andre enheter kan du prøve en {preview:forhåndsvisning i nettleseren (delvis på japansk)} med begrensede funksjoner uten å registrere deg."
+    ]
+  ]
+}

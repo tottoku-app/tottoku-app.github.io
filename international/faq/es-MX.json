@@ -1,0 +1,41 @@
+{
+  "summary": "Ayuda y preguntas frecuentes",
+  "items": [
+    [
+      "¿Cómo guardo una publicación?",
+      "Elige Tottoku en el menú para compartir del iPhone. Si no aparece, desliza hasta «Más» y actívalo. Si compartes desde Instagram o TikTok, abre Tottoku después de compartir para que pueda leer la descripción en tu teléfono. Si no funciona, agrega una captura de pantalla de la publicación."
+    ],
+    [
+      "¿Cómo planifico un viaje?",
+      "Abre «Planificar un viaje», elige las fechas y agrega lugares guardados a cada día. Ordenarlos por tu cuenta es gratis. Con Tottoku+, la app puede sugerirte un orden de visita que acorte el recorrido de cada día."
+    ],
+    [
+      "Un lugar aparece mal en el mapa o no aparece",
+      "Abre el elemento guardado y elige otra coincidencia en el mapa o ninguna para conservar solo el nombre. También puedes cambiar la categoría ahí."
+    ],
+    [
+      "¿Qué es gratis y qué incluye Tottoku+?",
+      "Gratis puedes guardar hasta 100 elementos al mes, buscar, organizar tus propios planes diarios y usar las tarjetas en japonés, la lista de comprobación para la devolución de impuestos y la ayuda de emergencia. También puedes vincular 5 lugares de tus publicaciones con el mapa. Tottoku+ ofrece más vinculaciones, lectura de videos, hasta 1,000 elementos guardados al mes y mucho más. La app muestra el precio antes de que te suscribas."
+    ],
+    [
+      "¿Cómo cancelo la prueba gratuita o la suscripción?",
+      "En el iPhone, abre Configuración, toca tu nombre, luego Suscripciones y después Tottoku. Cancela al menos 24 horas antes de que termine la prueba o el periodo actual para que no te cobren el siguiente. Eliminar la app no cancela la suscripción."
+    ],
+    [
+      "¿Cómo solicito un reembolso?",
+      "Apple gestiona los pagos y reembolsos de las compras en App Store. Envía tu solicitud en {refund}."
+    ],
+    [
+      "¿Quién puede ver lo que guardo?",
+      "Solo tú, a menos que decidas compartir una lista. Al guardar algo, no se publica nada en redes sociales ni se avisa al autor original."
+    ],
+    [
+      "¿Cómo borro mis datos?",
+      "Elimina los elementos guardados uno a uno o elige «Eliminar cuenta» al final de Ajustes. Si solo usas Tottoku a través de LINE, escríbenos. La política de privacidad indica cuánto tiempo se conservan los comentarios anónimos."
+    ],
+    [
+      "¿Hay una versión para Android u computadora?",
+      "Tottoku es una app para iPhone. En otros dispositivos puedes probar sin registrarte la {preview:vista previa en el navegador (en parte en japonés)}, con funciones limitadas."
+    ]
+  ]
+}

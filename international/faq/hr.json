@@ -1,0 +1,41 @@
+{
+  "summary": "Pomoć i česta pitanja",
+  "items": [
+    [
+      "Kako spremiti objavu?",
+      "U izborniku dijeljenja na iPhoneu odaberi Tottoku. Ako ga nema, listaj do Više i uključi ga. Nakon dijeljenja s Instagrama ili TikToka otvori Tottoku kako bi mogao pročitati opis na telefonu. Ako to ne uspije, dodaj snimku zaslona objave."
+    ],
+    [
+      "Kako isplanirati putovanje?",
+      "Otvori Isplaniraj putovanje, odaberi datume i svakom danu dodaj spremljena mjesta. Samostalno određivanje redoslijeda je besplatno. Uz Tottoku+ aplikacija može za svaki dan predložiti redoslijed koji skraćuje put."
+    ],
+    [
+      "Mjesto je pogrešno ili ga nema na karti",
+      "Otvori spremljenu stavku i odaberi drugi rezultat na karti ili nemoj odabrati nijedan ako želiš zadržati samo naziv. Tu možeš promijeniti i kategoriju."
+    ],
+    [
+      "Što je besplatno, a što nudi Tottoku+?",
+      "Besplatno možeš spremiti do 100 stavki mjesečno, pretraživati, određivati redoslijed obilaska po danima i koristiti kartice na japanskom, kontrolni popis za povrat poreza i pomoć u hitnim slučajevima. S kartom možeš povezati i 5 mjesta iz objava. Tottoku+ nudi više povezivanja, čitanje videozapisa, do 1.000 spremanja mjesečno i drugo. Aplikacija prikazuje cijenu prije pretplate."
+    ],
+    [
+      "Kako otkazati besplatno probno razdoblje ili pretplatu?",
+      "Na iPhoneu otvori Postavke, dodirni svoje ime, zatim Pretplate pa Tottoku. Otkaži najmanje 24 sata prije kraja probnog ili trenutačnog razdoblja kako ti se ne bi naplatilo sljedeće. Brisanjem aplikacije ne otkazuješ pretplatu."
+    ],
+    [
+      "Kako zatražiti povrat novca?",
+      "Apple obrađuje plaćanja i povrate za kupnje u trgovini App Store. Pošalji zahtjev na {refund}."
+    ],
+    [
+      "Tko vidi moje spremljene stavke?",
+      "Samo ti, osim ako odlučiš podijeliti popis. Spremanjem se ništa ne objavljuje na društvenim mrežama niti se obavještava izvorni autor."
+    ],
+    [
+      "Kako izbrisati svoje podatke?",
+      "Briši spremljene stavke jednu po jednu ili pri dnu Postavki odaberi Obriši račun. Ako koristiš Tottoku samo putem aplikacije LINE, piši nam. U pravilima privatnosti piše koliko dugo čuvamo anonimne povratne informacije."
+    ],
+    [
+      "Postoji li verzija za Android ili računalo?",
+      "Tottoku je aplikacija za iPhone. Na drugim uređajima bez registracije možeš isprobati {preview:pretpregled u pregledniku (dijelom na japanskom)} s ograničenim funkcijama."
+    ]
+  ]
+}

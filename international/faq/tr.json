@@ -1,0 +1,41 @@
+{
+  "summary": "Yardım ve sık sorulan sorular",
+  "items": [
+    [
+      "Bir gönderiyi nasıl kaydederim?",
+      "iPhone’un paylaşım menüsünde Tottoku’yu seçin. Görünmüyorsa Daha Fazla’ya kadar kaydırıp etkinleştirin. Instagram veya TikTok’tan paylaştıktan sonra açıklamayı telefonunuzda okuyabilmesi için Tottoku’yu açın. Olmazsa gönderinin ekran görüntüsünü ekleyin."
+    ],
+    [
+      "Nasıl gezi planlarım?",
+      "Gezi planla’yı açın, tarihleri seçin ve her güne kaydettiğiniz yerleri ekleyin. Sırayı kendiniz ücretsiz belirleyebilirsiniz. Tottoku+ ile uygulama her gün için yolu kısaltan bir sıralama önerebilir."
+    ],
+    [
+      "Haritada bir yer yanlış veya eksik",
+      "Kaydettiğiniz öğeyi açıp haritada başka bir sonuç seçin veya yalnızca adı tutmak için hiçbirini seçmeyin. Kategoriyi de buradan değiştirebilirsiniz."
+    ],
+    [
+      "Neler ücretsiz, Tottoku+ neler sunuyor?",
+      "Ayda en fazla 100 öğe kaydetme, arama, sırasını kendiniz belirlediğiniz günlük planlar, Japonca kartlar, vergi iadesi kontrol listesi ve acil yardım ücretsizdir. Gönderilerinizdeki 5 yeri de haritayla eşleştirebilirsiniz. Tottoku+ daha fazla harita eşleştirmesi, video okuma, ayda en fazla 1.000 kayıt ve daha fazlasını sunar. Uygulama abone olmadan önce fiyatı gösterir."
+    ],
+    [
+      "Ücretsiz denemeyi veya aboneliği nasıl iptal ederim?",
+      "iPhone’da Ayarlar’ı açın, adınıza, ardından Abonelikler’e ve Tottoku’ya dokunun. Sonraki dönem için ücret alınmaması için deneme veya mevcut dönem bitmeden en az 24 saat önce iptal edin. Uygulamayı silmek aboneliği iptal etmez."
+    ],
+    [
+      "Nasıl para iadesi alırım?",
+      "App Store satın alımlarının ödeme ve iade işlemlerini Apple yürütür. Talebinizi {refund} üzerinden gönderin."
+    ],
+    [
+      "Kaydettiklerimi kim görebilir?",
+      "Bir listeyi paylaşmayı seçmediğiniz sürece yalnızca siz. Kayıt sırasında sosyal ağlarda hiçbir şey yayımlanmaz ve gönderinin sahibine bildirim gitmez."
+    ],
+    [
+      "Verilerimi nasıl silerim?",
+      "Kayıtları tek tek silin veya Ayarlar’ın en altındaki Hesabı sil’i seçin. Tottoku’yu yalnızca LINE üzerinden kullanıyorsanız bize yazın. Anonim geri bildirimlerin saklama süresi gizlilik politikasında belirtilir."
+    ],
+    [
+      "Android veya bilgisayar sürümü var mı?",
+      "Tottoku bir iPhone uygulamasıdır. Diğer cihazlarda sınırlı özelliklere sahip {preview:tarayıcı önizlemesini (kısmen Japonca)} kayıt olmadan deneyebilirsiniz."
+    ]
+  ]
+}

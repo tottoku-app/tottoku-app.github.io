@@ -1,0 +1,41 @@
+{
+  "summary": "Pomoc a časté otázky",
+  "items": [
+    [
+      "Ako uložím príspevok?",
+      "V ponuke zdieľania na iPhone vyber Tottoku. Ak tam nie je, potiahni na Viac a zapni ho. Po zdieľaní z Instagramu alebo TikToku otvor Tottoku, aby mohlo prečítať popis v telefóne. Ak to nefunguje, pridaj namiesto toho snímku obrazovky s príspevkom."
+    ],
+    [
+      "Ako naplánujem cestu?",
+      "Otvor Naplánovať cestu, vyber dátumy a ku každému dňu pridaj uložené miesta. Vlastné zoradenie je bezplatné. S Tottoku+ môže apka na každý deň navrhnúť poradie, ktoré skráti trasu."
+    ],
+    [
+      "Miesto je na mape nesprávne alebo chýba",
+      "Otvor uloženú položku a vyber iný výsledok na mape alebo žiadny, ak chceš ponechať iba názov. Môžeš tu zmeniť aj kategóriu."
+    ],
+    [
+      "Čo je bezplatné a čo ponúka Tottoku+?",
+      "Bezplatne môžeš uložiť až 100 položiek mesačne, vyhľadávať, zoraďovať zastávky v denných plánoch a používať kartičky v japončine, kontrolný zoznam na vrátenie dane a pomoc v núdzi. S mapou môžeš prepojiť aj 5 miest z príspevkov. Tottoku+ ponúka viac prepojení, čítanie videí, až 1 000 uložení mesačne a ďalšie funkcie. Cenu uvidíš v apke pred objednaním predplatného."
+    ],
+    [
+      "Ako zruším bezplatné skúšobné obdobie alebo predplatné?",
+      "Na iPhone otvor Nastavenia, ťukni na svoje meno, potom na Predplatné a Tottoku. Zruš predplatné aspoň 24 hodín pred koncom skúšobného alebo aktuálneho obdobia, aby ti neúčtovali ďalšie obdobie. Vymazaním apky sa predplatné nezruší."
+    ],
+    [
+      "Ako požiadam o vrátenie peňazí?",
+      "Platby a vrátenie peňazí za nákupy v App Store vybavuje Apple. Žiadosť odošli na {refund}."
+    ],
+    [
+      "Kto vidí moje uložené položky?",
+      "Iba ty, pokiaľ sa nerozhodneš zdieľať zoznam. Uložením sa nič nezverejní na sociálnych sieťach a pôvodný autor nedostane upozornenie."
+    ],
+    [
+      "Ako vymažem svoje údaje?",
+      "Uložené položky vymaž jednotlivo alebo dole v Nastaveniach vyber Zmazať účet. Ak používaš Tottoku len cez LINE, napíš nám. Dobu uchovávania anonymnej spätnej väzby nájdeš v zásadách ochrany súkromia."
+    ],
+    [
+      "Existuje verzia pre Android alebo počítač?",
+      "Tottoku je apka pre iPhone. Na iných zariadeniach môžeš bez registrácie vyskúšať {preview:ukážku v prehliadači (čiastočne v japončine)} s obmedzenými funkciami."
+    ]
+  ]
+}

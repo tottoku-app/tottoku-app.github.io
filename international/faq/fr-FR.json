@@ -1,0 +1,41 @@
+{
+  "summary": "Aide et questions fréquentes",
+  "items": [
+    [
+      "Comment enregistrer une publication ?",
+      "Choisissez Tottoku dans la feuille de partage de l’iPhone. Si l’app n’apparaît pas, balayez jusqu’à « Plus » et activez-la. Pour Instagram et TikTok, ouvrez Tottoku après le partage pour que l’app lise la légende sur votre téléphone. Si cela ne fonctionne pas, ajoutez plutôt une capture d’écran de la publication."
+    ],
+    [
+      "Comment planifier un voyage ?",
+      "Ouvrez « Planifier un voyage », choisissez vos dates et ajoutez des lieux enregistrés à chaque journée. Vous pouvez les classer vous-même gratuitement. Avec Tottoku+, l’app peut proposer un ordre de visite qui réduit les trajets de chaque journée."
+    ],
+    [
+      "Un lieu est incorrect ou absent de la carte",
+      "Ouvrez l’élément enregistré et choisissez un autre résultat sur la carte, ou n’en sélectionnez aucun pour garder uniquement le nom. Vous pouvez aussi modifier la catégorie à cet endroit."
+    ],
+    [
+      "Qu’est-ce qui est gratuit et que propose Tottoku+ ?",
+      "Gratuitement, vous pouvez enregistrer jusqu’à 100 éléments par mois, effectuer des recherches, organiser vous-même vos journées et utiliser les fiches en japonais, la liste de vérification pour la détaxe et l’aide d’urgence. Vous pouvez aussi associer 5 lieux de vos publications à la carte. Tottoku+ offre notamment plus d’associations sur la carte, la lecture du contenu des vidéos et jusqu’à 1 000 enregistrements par mois. L’app affiche le prix avant l’abonnement."
+    ],
+    [
+      "Comment résilier l’essai gratuit ou l’abonnement ?",
+      "Sur votre iPhone, ouvrez Réglages, touchez votre nom, puis Abonnements et Tottoku. Résiliez au moins 24 heures avant la fin de l’essai ou de la période en cours pour que la période suivante ne soit pas facturée. Supprimer l’app ne résilie pas l’abonnement."
+    ],
+    [
+      "Comment obtenir un remboursement ?",
+      "Apple gère les paiements et les remboursements des achats sur l’App Store. Envoyez votre demande sur {refund}."
+    ],
+    [
+      "Qui peut voir mes enregistrements ?",
+      "Vous seul, sauf si vous décidez de partager une liste. Enregistrer un élément ne publie rien sur les réseaux sociaux et n’avertit pas l’auteur de la publication."
+    ],
+    [
+      "Comment effacer mes données ?",
+      "Supprimez les éléments enregistrés un par un ou choisissez « Supprimer le compte » en bas de Réglages. Si vous utilisez Tottoku uniquement via LINE, écrivez-nous. La politique de confidentialité précise la durée de conservation des avis anonymes."
+    ],
+    [
+      "Existe-t-il une version pour Android ou ordinateur ?",
+      "Tottoku est une app pour iPhone. Sur les autres appareils, vous pouvez essayer sans inscription l’{preview:aperçu dans le navigateur (en partie en japonais)}, aux fonctionnalités limitées."
+    ]
+  ]
+}

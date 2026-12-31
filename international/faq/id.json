@@ -1,0 +1,41 @@
+{
+  "summary": "Bantuan dan pertanyaan umum",
+  "items": [
+    [
+      "Bagaimana cara menyimpan postingan?",
+      "Pilih Tottoku di lembar berbagi iPhone. Jika tidak ada, geser ke Lainnya dan aktifkan. Setelah berbagi dari Instagram atau TikTok, buka Tottoku agar aplikasi bisa membaca keterangan postingan di ponselmu. Jika tidak berhasil, tambahkan tangkapan layar postingan sebagai gantinya."
+    ],
+    [
+      "Bagaimana cara merencanakan perjalanan?",
+      "Buka Buat rencana perjalanan, pilih tanggal, lalu tambahkan tempat tersimpan untuk tiap hari. Kamu bisa mengatur urutannya sendiri secara gratis. Dengan Tottoku+, aplikasi bisa menyarankan urutan yang memperpendek rute tiap hari."
+    ],
+    [
+      "Tempat di peta salah atau tidak muncul",
+      "Buka item tersimpan dan pilih hasil lain di peta, atau jangan pilih apa pun jika ingin menyimpan namanya saja. Kamu juga bisa mengubah kategori di sini."
+    ],
+    [
+      "Apa saja yang gratis dan apa manfaat Tottoku+?",
+      "Kamu bisa menyimpan hingga 100 item per bulan, mencari, mengurutkan rencana harian sendiri, serta memakai kartu bahasa Jepang, daftar periksa pengembalian pajak, dan bantuan darurat secara gratis. Kamu juga bisa mencocokkan 5 tempat dari postingan dengan peta. Tottoku+ menawarkan lebih banyak pencocokan peta, pembacaan video, hingga 1.000 simpanan per bulan, dan lainnya. Harga tampil di aplikasi sebelum kamu berlangganan."
+    ],
+    [
+      "Bagaimana cara membatalkan uji coba gratis atau langganan?",
+      "Di iPhone, buka Pengaturan, ketuk namamu, lalu Langganan dan Tottoku. Batalkan setidaknya 24 jam sebelum uji coba atau periode saat ini berakhir agar kamu tidak ditagih untuk periode berikutnya. Menghapus aplikasi tidak membatalkan langganan."
+    ],
+    [
+      "Bagaimana cara meminta pengembalian dana?",
+      "Apple menangani pembayaran dan pengembalian dana untuk pembelian di App Store. Ajukan permintaan di {refund}."
+    ],
+    [
+      "Siapa yang bisa melihat simpananku?",
+      "Hanya kamu, kecuali jika kamu memilih untuk membagikan daftar. Menyimpan tidak memposting apa pun ke media sosial atau memberi tahu pembuat postingan asli."
+    ],
+    [
+      "Bagaimana cara menghapus dataku?",
+      "Hapus simpanan satu per satu atau pilih Hapus akun di bagian bawah Pengaturan. Jika kamu hanya memakai Tottoku lewat LINE, kirim pesan kepada kami. Masa penyimpanan masukan anonim tercantum dalam kebijakan privasi."
+    ],
+    [
+      "Apakah ada versi Android atau komputer?",
+      "Tottoku adalah aplikasi iPhone. Di perangkat lain, kamu bisa mencoba {preview:pratinjau di browser (sebagian dalam bahasa Jepang)} dengan fitur terbatas tanpa mendaftar."
+    ]
+  ]
+}

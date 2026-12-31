@@ -1,0 +1,41 @@
+{
+  "summary": "Pomoč in pogosta vprašanja",
+  "items": [
+    [
+      "Kako shranim objavo?",
+      "V meniju za deljenje v iPhonu izberite Tottoku. Če ga ni, podrsajte do možnosti Več in ga vklopite. Po deljenju iz Instagrama ali TikToka odprite Tottoku, da lahko prebere opis v telefonu. Če to ne deluje, dodajte posnetek zaslona objave."
+    ],
+    [
+      "Kako načrtujem potovanje?",
+      "Odprite Načrtujte potovanje, izberite datume in vsakemu dnevu dodajte shranjene kraje. Vrstni red lahko sami določite brezplačno. S Tottoku+ lahko aplikacija za vsak dan predlaga vrstni red, ki skrajša pot."
+    ],
+    [
+      "Kraj je napačen ali manjka na zemljevidu",
+      "Odprite shranjeni vnos in izberite drug zadetek na zemljevidu ali nobenega, če želite obdržati le ime. Tu lahko spremenite tudi kategorijo."
+    ],
+    [
+      "Kaj je brezplačno in kaj ponuja Tottoku+?",
+      "Brezplačno lahko shranite do 100 vnosov mesečno, iščete, sami urejate vrstni red dnevnih postankov ter uporabljate kartice v japonščini, kontrolni seznam za vračilo davka in pomoč v sili. Z zemljevidom lahko povežete tudi 5 krajev iz objav. Tottoku+ ponuja več povezav, branje videoposnetkov, do 1.000 shranjevanj mesečno in še več. Aplikacija prikaže ceno pred sklenitvijo naročnine."
+    ],
+    [
+      "Kako prekličem brezplačni preizkus ali naročnino?",
+      "V iPhonu odprite Nastavitve, tapnite svoje ime, nato Naročnine in Tottoku. Prekličite vsaj 24 ur pred koncem preizkusa ali trenutnega obdobja, da vam naslednjega ne zaračunajo. Če izbrišete aplikacijo, naročnine ne prekličete."
+    ],
+    [
+      "Kako zahtevam vračilo denarja?",
+      "Apple ureja plačila in vračila za nakupe v trgovini App Store. Zahtevo pošljite na {refund}."
+    ],
+    [
+      "Kdo lahko vidi moje shranjene vnose?",
+      "Samo vi, razen če se odločite deliti seznam. Ob shranjevanju se nič ne objavi na družbenih omrežjih in avtor objave ne prejme obvestila."
+    ],
+    [
+      "Kako izbrišem podatke?",
+      "Shranjene vnose izbrišite posamično ali na dnu Nastavitev izberite Izbrišite račun. Če Tottoku uporabljate le prek LINE, nam pišite. Čas hrambe anonimnih povratnih informacij je naveden v pravilniku o zasebnosti."
+    ],
+    [
+      "Je na voljo različica za Android ali računalnik?",
+      "Tottoku je aplikacija za iPhone. V drugih napravah lahko brez registracije preizkusite {preview:predogled v brskalniku (delno v japonščini)} z omejenimi funkcijami."
+    ]
+  ]
+}

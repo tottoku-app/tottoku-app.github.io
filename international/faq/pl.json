@@ -1,0 +1,41 @@
+{
+  "summary": "Pomoc i często zadawane pytania",
+  "items": [
+    [
+      "Jak zapisać post?",
+      "W menu udostępniania na iPhonie wybierz Tottoku. Jeśli aplikacji nie ma na liście, przesuń palcem do pozycji Więcej i ją włącz. Po udostępnieniu z Instagramu lub TikToka otwórz Tottoku, aby aplikacja mogła odczytać opis na telefonie. Jeśli się nie uda, dodaj zrzut ekranu z postem."
+    ],
+    [
+      "Jak zaplanować podróż?",
+      "Otwórz „Zaplanuj podróż”, wybierz daty i dodaj zapisane miejsca do każdego dnia. Samodzielne ustalanie kolejności jest bezpłatne. Z Tottoku+ aplikacja może zaproponować na każdy dzień kolejność, która skróci trasę."
+    ],
+    [
+      "Miejsce jest błędnie oznaczone lub nie ma go na mapie",
+      "Otwórz zapisaną pozycję i wybierz inny wynik na mapie lub nie wybieraj żadnego, aby zachować tylko nazwę. Tu możesz też zmienić kategorię."
+    ],
+    [
+      "Co jest bezpłatne i co daje Tottoku+?",
+      "Bezpłatnie możesz zapisać do 100 pozycji miesięcznie, wyszukiwać, ustalać kolejność punktów w planach dnia i korzystać z kart po japońsku, listy kontrolnej do zwrotu podatku i pomocy w nagłych wypadkach. Możesz też powiązać z mapą 5 miejsc z postów. Tottoku+ oferuje m.in. więcej powiązań, odczytywanie filmów i do 1 000 zapisów miesięcznie. Cena pojawi się w aplikacji przed wykupieniem subskrypcji."
+    ],
+    [
+      "Jak anulować bezpłatny okres próbny lub subskrypcję?",
+      "Na iPhonie otwórz Ustawienia, stuknij swoje imię i nazwisko, następnie Subskrypcje i Tottoku. Anuluj co najmniej 24 godziny przed końcem okresu próbnego lub bieżącego, aby uniknąć opłaty za kolejny okres. Usunięcie aplikacji nie anuluje subskrypcji."
+    ],
+    [
+      "Jak uzyskać zwrot pieniędzy?",
+      "Apple obsługuje płatności i zwroty za zakupy w App Store. Wyślij prośbę na stronie {refund}."
+    ],
+    [
+      "Kto widzi moje zapisane pozycje?",
+      "Tylko Ty, chyba że udostępnisz listę. Zapisanie niczego nie publikuje w mediach społecznościowych ani nie powiadamia autora posta."
+    ],
+    [
+      "Jak usunąć dane?",
+      "Usuwaj zapisane pozycje pojedynczo lub wybierz „Usuń konto” na dole Ustawień. Jeśli korzystasz z Tottoku tylko przez LINE, napisz do nas. Okres przechowywania anonimowych opinii podano w polityce prywatności."
+    ],
+    [
+      "Czy jest wersja na Androida lub komputer?",
+      "Tottoku to aplikacja na iPhone’a. Na innych urządzeniach możesz bez rejestracji wypróbować {preview:podgląd w przeglądarce (częściowo po japońsku)} z ograniczonymi funkcjami."
+    ]
+  ]
+}

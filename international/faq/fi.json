@@ -1,0 +1,41 @@
+{
+  "summary": "Ohjeet ja usein kysytyt kysymykset",
+  "items": [
+    [
+      "Miten tallennan julkaisun?",
+      "Valitse iPhonen jakovalikosta Tottoku. Jos se puuttuu, pyyhkäise kohtaan Lisää ja ota se käyttöön. Kun jaat Instagramista tai TikTokista, avaa sen jälkeen Tottoku, jotta se voi lukea kuvatekstin puhelimellasi. Jos tämä ei onnistu, lisää sen sijaan kuvakaappaus julkaisusta."
+    ],
+    [
+      "Miten suunnittelen matkan?",
+      "Avaa Suunnittele matka, valitse päivämäärät ja lisää tallennettuja paikkoja kullekin päivälle. Järjestyksen valitseminen itse on ilmaista. Tottoku+ voi ehdottaa kullekin päivälle järjestystä, joka lyhentää matkaa."
+    ],
+    [
+      "Paikka on kartalla väärin tai puuttuu",
+      "Avaa tallennettu kohde ja valitse toinen karttahakutulos tai jätä kaikki valitsematta, jos haluat säilyttää vain nimen. Voit myös vaihtaa luokkaa tässä."
+    ],
+    [
+      "Mikä on ilmaista ja mitä Tottoku+ sisältää?",
+      "Voit maksutta tallentaa enintään 100 kohdetta kuukaudessa, hakea, järjestää päivän käyntikohteet itse ja käyttää japaninkielisiä kortteja, veronpalautuksen tarkistuslistaa ja hätäohjeita. Voit myös yhdistää 5 julkaisujesi paikkaa karttaan. Tottoku+ tarjoaa muun muassa lisää karttayhdistämisiä, videoiden lukemisen ja enintään 1 000 tallennusta kuukaudessa. Sovellus näyttää hinnan ennen tilausta."
+    ],
+    [
+      "Miten perun maksuttoman kokeilun tai tilauksen?",
+      "Avaa iPhonessa Asetukset, napauta nimeäsi, sitten Tilaukset ja Tottoku. Peru vähintään 24 tuntia ennen kokeilun tai nykyisen kauden päättymistä, niin seuraavasta kaudesta ei veloiteta. Sovelluksen poistaminen ei peru tilausta."
+    ],
+    [
+      "Miten pyydän hyvitystä?",
+      "Apple hoitaa App Store ‑ostosten maksut ja hyvitykset. Lähetä pyyntö osoitteessa {refund}."
+    ],
+    [
+      "Kuka näkee tallennukseni?",
+      "Vain sinä, ellet päätä jakaa listaa. Tallentaminen ei julkaise mitään somessa eikä lähetä ilmoitusta alkuperäiselle tekijälle."
+    ],
+    [
+      "Miten poistan tietoni?",
+      "Poista tallennukset yksitellen tai valitse Asetusten lopusta Poista tili. Jos käytät Tottokua vain LINE-palvelun kautta, kirjoita meille. Tietosuojakäytännössä kerrotaan, kuinka kauan nimettömiä palautteita säilytetään."
+    ],
+    [
+      "Onko Android- tai tietokoneversiota?",
+      "Tottoku on iPhone-sovellus. Muilla laitteilla voit kokeilla ilman rekisteröitymistä {preview:selainesikatselua (osin japaniksi)}, jossa on rajalliset toiminnot."
+    ]
+  ]
+}
