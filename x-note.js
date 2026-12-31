@@ -11,7 +11,7 @@
     : /^zh-(hant|tw|hk)/.test(lang) ? ["如果打不開，請在 App Store\n搜尋 Tottoku。", "在 X 裡無法打開 App Store。\n1. 點畫面下方的 ⋮\n2. 點「在 Safari 中打開」\n3. 再點一次這個按鈕"]
     : lang.startsWith("zh") ? ["如果打不开，请在 App Store\n搜索 Tottoku。", "在 X 里无法打开 App Store。\n1. 点屏幕下方的 ⋮\n2. 点“在 Safari 中打开”\n3. 再点一次这个按钮"]
     : ["If it doesn't open, search for\nTottoku in the App Store.", "The App Store can't open inside X.\n1. Tap ⋮ at the bottom\n2. Tap “Open in Safari”\n3. Tap this button again"];
-  const links = 'a[href*="apps.apple.com"]';
+  const links = 'a[href^="https://apps.apple.com/"]';
   const note = document.createElement("p");
   note.id = "x-note"; note.textContent = search; note.setAttribute("role", "status");
   const put = link => {
