@@ -414,8 +414,8 @@ function toastUndo(msg, undo) {
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.remove("hide"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add("hide"), Math.max(3500, msg.length * 120)); }
 
 async function call(fn, body) {
-  if (localStorage.getItem(changedAt) !== linkedAt) throw new Error("別の画面で連携先が変わりました。このページを読み直してから、もう一度お試しください。");
   const { data } = await sb.auth.getSession();
+  if (stale()) throw new Error(STALE); // 送る直前に見る。上で待っている間に、別の画面で連携先が変わることがある
   const res = await fetch(`${SUPABASE_URL}/functions/v1/${fn}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session?.access_token ?? ""}` },
@@ -481,6 +481,8 @@ $("installBtn").onclick = async () => {
 const changedAt = "tottoku.web.linkChangedAt";
 let linkedAt = localStorage.getItem(changedAt); // この画面を開いた時の連携先
 const relinked = () => localStorage.setItem(changedAt, linkedAt = String(Date.now()));
+const stale = () => localStorage.getItem(changedAt) !== linkedAt;
+const STALE = "別の画面で連携先が変わりました。このページを読み直してから、もう一度お試しください。";
 const outdatedShare = item => item.at <= Number(localStorage.getItem(changedAt) || 0);
 function takeShare(receipt) {
   // 読み取りと削除を同じトランザクションで確定。別タブと取り合っても一度だけ。
@@ -623,7 +625,8 @@ async function ensureSession() {
 async function linkAccount(code) {
   if (!/^[A-Z0-9]{8}$/.test(code)) throw new Error("8文字のコードを入れてください");
   const mode = localStorage.getItem(LINKED);
-  if (mode && !confirm(mode === "solo" ? "このブラウザの保存を、コードの連携先とまとめますか？" : "今の連携先から、コードの連携先に切り替えますか？")) return false;
+  const shared = mode === "solo" && (await sb.from("shopping_shares").select("created_at").limit(1)).data?.length;
+  if (mode && !confirm(mode === "solo" ? "このブラウザの保存を、コードの連携先とまとめますか？" + (shared ? "\n\n買い物リストの共有も続きます。アプリの買い物リストに入っている物も、共有した相手に見えるようになります。" : "") : "今の連携先から、コードの連携先に切り替えますか？")) return false;
   await ensureSession();
   await call("ingest", { action: "web_link", code });
   relinked();
@@ -1697,6 +1700,7 @@ $("menuBtn").onclick = () => modal(`<h2>設定</h2>
     } else root.querySelector("#nOn").onclick = async () => { try { const r = await call("notion", { action: "start", returnTo: "web" }); location.href = r.url; } catch (e) { toast(e.message); } };
   }).catch(() => (root.querySelector("#notionInfo").textContent = "今は使えません"));
   root.querySelector("#out").onclick = async () => {
+    if (stale()) return toast(STALE);
     if (!confirm(S.solo ? "このブラウザはアプリとつながっていません。ログアウトすると、ここで保存したものはもう見られなくなります（先に「アプリとまとめる」か「表にして書き出す」をおすすめします）。それでもログアウトしますか？" : "このブラウザからログアウトしますか？（保存は消えません。アプリで見られます）")) return;
     await call("ingest", { action: "web_logout" }).catch(() => {});
     relinked();
