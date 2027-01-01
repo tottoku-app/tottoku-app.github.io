@@ -378,7 +378,16 @@ const CAT = {
 
 const CATS = Object.keys(CAT);
 const PLATFORM = { instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook", x: "X", youtube: "YouTube", web: "Web", screenshot: "スクショ", photo: "写真", voice: "音声" };
-const SAVE_SELECT = "id, profile_id, platform, source_url, author, title, summary, categories, tags, is_pr, deadline, details, needs_review, memo, created_at, thumbnail_url, plan_date, plan_slot, done_at, places(id, save_id, name, area, address, google_place_id, lat, lng, notes, needs_confirm, candidates, visited, opening_hours, price_range, google_rating, google_rating_count, maps_uri)";
+const SAVE_SELECT = "id, profile_id, platform, source_url, author, title, summary, categories, tags, is_pr, deadline, details, needs_review, memo, created_at, thumbnail_url, plan_date, plan_slot, done_at, places(id, save_id, name, area, address, google_place_id, lat, lng, notes, needs_confirm, candidates, confidence, visited, opening_hours, price_range, google_rating, google_rating_count, maps_uri)";
+// アプリと同じ見せ方：本文で読めた Instagram の保存は、ほかの投稿と同じに出す。地図で調べていないだけの店名を「要確認」にしない
+const readSave = (s) => {
+  const d = s.details;
+  if (s.needs_review === true && s.platform === "instagram" && !d?.link_only && !d?.placeholder && !d?.image_only && Array.isArray(d?.quality_issues) && d.quality_issues.every((x) => x === "ig_review" || x === "area")
+    && s.title?.trim() && s.categories?.length && !(s.categories[0] === "go" && !s.places?.length)) s.needs_review = false;
+  if (!s.needs_review) for (const p of s.places || [])
+    if (p.needs_confirm === true && p.candidates == null && !p.address && !p.google_place_id && p.lat == null && p.lng == null && p.name?.trim() && (p.confidence ?? 1) >= 0.5) p.needs_confirm = false;
+  return s;
+};
 const LIST_COLORS = CATS.map(c => CAT[c].accent);
 
 const S = { me: null, saves: [], extra: {}, failed: [], pending: [], view: "today", cat: "all", q: "", ai: null, lists: null, listId: null, shop: null, mapObj: null };
@@ -405,6 +414,7 @@ function toastUndo(msg, undo) {
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.remove("hide"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add("hide"), Math.max(3500, msg.length * 120)); }
 
 async function call(fn, body) {
+  if (localStorage.getItem(changedAt) !== linkedAt) throw new Error("別の画面で連携先が変わりました。このページを読み直してから、もう一度お試しください。");
   const { data } = await sb.auth.getSession();
   const res = await fetch(`${SUPABASE_URL}/functions/v1/${fn}`, {
     method: "POST",
@@ -468,7 +478,11 @@ $("installBtn").onclick = async () => {
 };
 
 // ---------- 共有 ----------
-function takeShare() {
+const changedAt = "tottoku.web.linkChangedAt";
+let linkedAt = localStorage.getItem(changedAt); // この画面を開いた時の連携先
+const relinked = () => localStorage.setItem(changedAt, linkedAt = String(Date.now()));
+const outdatedShare = item => item.at <= Number(localStorage.getItem(changedAt) || 0);
+function takeShare(receipt) {
   // 読み取りと削除を同じトランザクションで確定。別タブと取り合っても一度だけ。
   return new Promise((resolve, reject) => {
     const open = indexedDB.open("tottoku-share", 1);
@@ -482,9 +496,13 @@ function takeShare() {
       cursor.onsuccess = () => {
         const c = cursor.result;
         if (!c) return;
-        c.delete();
-        if (Date.now() - c.value.at > 5 * 60 * 1000) c.continue();
-        else item = c.value;
+        if (Date.now() - c.value.at > 5 * 60 * 1000) {
+          c.delete();
+          c.continue();
+        } else if (c.value.receipt === receipt) {
+          if (!outdatedShare(c.value)) item = c.value;
+          c.delete();
+        } else c.continue();
       };
       tx.oncomplete = () => resolve(item);
       tx.onabort = () => reject(tx.error);
@@ -495,6 +513,7 @@ function takeShare() {
 
 let sharedItem = null;
 async function saveShared(item) {
+  if (outdatedShare(item)) return toast("保存先が変わりました。もう一度共有してください。");
   const links = [item.url, item.text, item.title].join("\n").match(/https?:\/\/[^\s<>"'）「」]+/gi) || [];
   if (links.length) await saveUrls(links.join("\n"));
   if (item.images.length) {
@@ -607,6 +626,7 @@ async function linkAccount(code) {
   if (mode && !confirm(mode === "solo" ? "このブラウザの保存を、コードの連携先とまとめますか？" : "今の連携先から、コードの連携先に切り替えますか？")) return false;
   await ensureSession();
   await call("ingest", { action: "web_link", code });
+  relinked();
   localStorage.setItem(LINKED, "1");
   $("codeIn").value = "";
   return true;
@@ -619,10 +639,11 @@ async function boot() {
     const shared = params.get("shared");
     params.delete("shared");
     history.replaceState(null, "", location.pathname + (params.size ? "?" + params : "") + location.hash);
-    if (shared === "1") {
-      try { sharedItem = await takeShare(); }
-      catch { toast("共有を受け取れませんでした。もう一度共有してください。"); }
-    } else toast("共有を受け取れませんでした。もう一度共有してください。");
+    // 古い共有や別の連携先の荷物を代わりに取り出さない。「1」は、前の版の sw.js が預かった、番号のない荷物。
+    if (code === null && /^(?:1|[0-9a-f-]{36})$/.test(shared)) {
+      try { sharedItem = await takeShare(shared === "1" ? undefined : shared); } catch {}
+    }
+    if (!sharedItem) toast("共有を受け取れませんでした。保存先を確認して、もう一度共有してください。");
   }
   if (code !== null) {
     try { await linkAccount(code.toUpperCase()); }
@@ -636,7 +657,7 @@ async function boot() {
   }
   try {
     S.me = await call("ingest", { action: "me" });
-    if (mode === "1" && !S.me.web) { await sb.auth.signOut(); localStorage.removeItem(LINKED); return showLogin(); }
+    if (mode === "1" && !S.me.web) { relinked(); await sb.auth.signOut(); localStorage.removeItem(LINKED); return showLogin(); }
     S.solo = !S.me.web;
     await readConsent();
   } catch { return showLogin("つながりが切れました。もう一度はじめてください"); }
@@ -644,6 +665,10 @@ async function boot() {
 }
 
 function showLogin(msg = "") {
+  if (sharedItem) {
+    sharedItem = null;
+    toast("保存先を確認してから、もう一度共有してください。");
+  }
   $("boot")?.remove();
   $("app").classList.add("hide"); $("login").classList.remove("hide");
   $("codeErr").textContent = msg;
@@ -767,7 +792,7 @@ async function load() {
     if (!S.saves.length) render();
     return;
   }
-  S.saves = s.data ?? []; S.pending = j.data ?? []; S.failed = f.data ?? [];
+  S.saves = (s.data ?? []).map(readSave); S.pending = j.data ?? []; S.failed = f.data ?? [];
   render();
 }
 
@@ -1506,7 +1531,7 @@ async function renderListItems() {
   const l = S.lists.find((x) => x.id === S.listId); if (!l) return;
   const { data } = await sb.from("list_items").select(`id, saves(${SAVE_SELECT})`).eq("list_id", l.id).order("created_at");
   const items = (data ?? []).filter((x) => x.saves);
-  for (const it of items) S.extra[it.saves.id] = it.saves; // 共有リストの他の人の保存も開けるように
+  for (const it of items) S.extra[it.saves.id] = readSave(it.saves); // 共有リストの他の人の保存も開けるように
   const mine = l.owner_id === S.me.profileId;
   const share = `https://tottoku-app.jp/l/?code=${encodeURIComponent(l.is_public && l.public_code ? l.public_code : l.invite_code)}`; // 公開中は公開リンク、そうでなければ招待リンク（監査29）
   $("lv").innerHTML = `<div class="box" style="margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -1551,6 +1576,7 @@ async function renderShop() {
   $("aisle").onclick = async () => {
     if (!await confirmConsent("ai")) return;
     const todo = S.shop.filter((x) => !x.done); if (!todo.length) return;
+    if (!confirm(`この${todo.length}品の名前をAIに送って、売り場ごとに分けますか？\n\n${todo.map((x) => x.name).join("、")}`)) return;
     $("aisle").disabled = true; $("aisle").textContent = "分けています…";
     try {
       const r = await call("assist", { action: "aisle", items: todo.map((x) => x.name) });
@@ -1673,6 +1699,7 @@ $("menuBtn").onclick = () => modal(`<h2>設定</h2>
   root.querySelector("#out").onclick = async () => {
     if (!confirm(S.solo ? "このブラウザはアプリとつながっていません。ログアウトすると、ここで保存したものはもう見られなくなります（先に「アプリとまとめる」か「表にして書き出す」をおすすめします）。それでもログアウトしますか？" : "このブラウザからログアウトしますか？（保存は消えません。アプリで見られます）")) return;
     await call("ingest", { action: "web_logout" }).catch(() => {});
+    relinked();
     await sb.auth.signOut().catch(() => {}); localStorage.removeItem(LINKED); location.reload();
   };
 });
