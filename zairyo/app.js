@@ -18,12 +18,16 @@ function source() {
 const api =
   "https://ckdlguqmscqhveuoeljf.supabase.co/functions/v1/zairyo?from=" +
   source();
+// 検索の巡回や試験のブラウザーは数えない
+const robot = navigator.webdriver ||
+  /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent);
 function count(event) {
+  if (robot) return;
   fetch(api + "&n=" + event, {
     method: "POST",
     keepalive: true,
     credentials: "omit",
-  }).catch(() => {});
+  }).then((r) => r.text()).catch(() => {});
 }
 $("url").value = params.get("u") || "";
 count("open");

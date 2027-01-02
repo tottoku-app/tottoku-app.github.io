@@ -65,6 +65,7 @@
   }
   // 見られた回数だけを数える。入れた日付も、街も、だれかも送らない
   const counted=new Set();
+  const robot=navigator.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent); // 検索の巡回や試験は数えない
   function source(){
     if(!document.referrer)return 'direct';
     let host;
@@ -75,10 +76,10 @@
     return /(^|\.)(google|bing|yahoo|duckduckgo|naver|daum|baidu|ecosia)\./.test(host)?'search':'other';
   }
   function count(name){
-    if(location.hostname!=='tottoku-app.jp' || counted.has(name))return;
+    if(location.hostname!=='tottoku-app.jp' || robot || counted.has(name))return;
     counted.add(name);
     fetch('https://ckdlguqmscqhveuoeljf.supabase.co/functions/v1/zairyo?from='+source()+'&n=sk_'+name+'_'+lang.toLowerCase(),
-      {method:'POST',keepalive:true,credentials:'omit'}).catch(()=>{});
+      {method:'POST',keepalive:true,credentials:'omit'}).then(r=>r.text()).catch(()=>{});
   }
   const TOP=8; // はじめに見せる街の数。東京・京都・大阪（data の 0〜2）は、順位にかかわらず入れる
   let current=null;
