@@ -83,7 +83,8 @@
   }
   const TOP=8; // はじめに見せる街の数。東京・京都・大阪（data の 0〜2）は、順位にかかわらず入れる
   let current=null;
-  function render(pair){
+  // pin＝「いつ行く？」で選んだ街。結果のいちばん上に出す
+  function render(pair,pin=-1){
     current=pair;
     $('limit').classList.remove('invalid');
     $('status').textContent='';
@@ -106,16 +107,17 @@
     $('method').hidden=true;
     $('warning').textContent=t.warn.replace('{year}',to.slice(0,4));
     const ranked=rank(from,to);
+    if(pin>=0)ranked.unshift(...ranked.splice(ranked.findIndex(x=>x.i===pin),1));
     $('list').append(...ranked.map(row));
-    const show=new Set([0,1,2]);
+    const show=new Set([0,1,2,ranked[0].i]);
     for(const {i} of ranked)if(show.size<TOP)show.add(i);
     [...$('list').children].forEach((li,i)=>{li.hidden=!show.has(ranked[i].i)});
     $('more').hidden=false;
     $('status').textContent=$('range').textContent+' · '+ranked[0].place.name+' · '+$('list').querySelector('.stats span').textContent;
   }
-  function set(pair){
+  function set(pair,pin){
     [$('from').value,$('to').value]=pair||['',''];
-    render(pair);
+    render(pair,pin);
   }
   $('more').onclick=()=>{
     const rest=[...$('list').children].filter(li=>li.hidden);
@@ -160,6 +162,17 @@
     btn.onclick=()=>{clearQuery();set(pair);count('dates')};
     $('examples').append(btn);
   }
+  for(const a of document.querySelectorAll('.weeks a'))a.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    const q=new URLSearchParams(a.search);
+    clearQuery();
+    set(['from','to'].map(k=>sampleYear+q.get(k).slice(4)),Number(a.dataset.city));
+    count('dates');
+    $('range').tabIndex=-1;
+    $('range').focus({preventScroll:true});
+    $('results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  });
   $('limit').textContent=`${year}–${year+1} · ${ $('limit').textContent }`;
   $('share').onclick=async()=>{
     const pair=current;

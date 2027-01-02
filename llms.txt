@@ -10,8 +10,8 @@
 - SNS: X・Instagram・TikTok・Threads（@tottokuapp）
 
 ## 日本の桜と旅の日程
-- [旅の日に、桜は見ごろだった？](https://tottoku-app.jp/sakura/ja/) — 全国25都市の満開日（2021〜2026年）と旅行日を比較。予報ではありません。
-- [Cherry blossom dates in Japan](https://tottoku-app.jp/sakura/) — Compare travel dates with observations in 25 cities, 2021–2026. Not a forecast.
+- [桜はいつ行く？ 街ごとの見ごろの7日間](https://tottoku-app.jp/sakura/ja/) — 2021〜2026年のどの春も見ごろと重なった7日間を、全国25都市で（東京 3/29〜4/4、京都 3/30〜4/5、大阪 4/1〜4/7、札幌 4/24〜4/30）。旅行日を入れて比べることもできます。気象庁の記録をもとにした過去の比較で、予報ではありません。
+- [Best time for cherry blossoms in Japan, by city](https://tottoku-app.jp/sakura/) — For 25 cities, the 7 days that overlapped peak bloom every spring from 2021 to 2026 (Tokyo Mar 29–Apr 4, Kyoto Mar 30–Apr 5, Osaka Apr 1–7, Sapporo Apr 24–30), and a check for your own travel dates. Past records from the Japan Meteorological Agency, not a forecast.
 
 ## 保存したものを見返す手順
 - [スクショが見つからない。何で検索する？](https://tottoku-app.jp/ideas/find-screenshots/)
