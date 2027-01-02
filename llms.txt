@@ -12,6 +12,7 @@
 ## 保存したものを見返す手順
 - [スクショが見つからない。何で検索する？](https://tottoku-app.jp/ideas/find-screenshots/)
 - [インスタで保存した店を地図にまとめる](https://tottoku-app.jp/ideas/map-restaurants/)
+- [材料だけ](https://tottoku-app.jp/zairyo/) — 動画の説明文から材料と作り方を整理し、足りない物だけコピー。登録なし・無料。
 - [レシピ動画から材料だけ書き出したい](https://tottoku-app.jp/ideas/youtube-ingredients/)
 - [LINE Keepの代わりに、URLをどこに残す？](https://tottoku-app.jp/ideas/line-keep-links/)
 - [Find the right restaurant in Japan from a screenshot](https://tottoku-app.jp/ideas/japan-restaurant-map/)

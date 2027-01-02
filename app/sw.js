@@ -15,7 +15,8 @@ self.addEventListener("fetch", e => {
 async function receive(req) {
   const form = await req.formData();
   const images = form.getAll("images").filter(f => f instanceof File && f.size && f.type.startsWith("image/"));
-  const item = { at: Date.now(), images: images.slice(0, 10), more: images.length > 10 };
+  const receipt = crypto.randomUUID();
+  const item = { receipt, at: Date.now(), images: images.slice(0, 10), more: images.length > 10 };
   for (const key of ["title", "text", "url"]) {
     const value = form.get(key);
     item[key] = typeof value === "string" ? value : "";
@@ -33,5 +34,5 @@ async function receive(req) {
       db.close();
     };
   });
-  return Response.redirect(self.location.origin + "/app/?shared=1", 303);
+  return Response.redirect(self.location.origin + "/app/?shared=" + receipt, 303);
 }

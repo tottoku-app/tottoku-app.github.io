@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; connect-src https://ckdlguqmscqhveuoeljf.supabase.co">
+<title>レシピ動画から材料と作り方を一覧に｜無料・登録なし｜材料だけ</title>
+<meta name="description" content="YouTubeやXのリンク、TikTok・Instagramの説明文から、材料・分量・作り方を整理。人数を変えて、家にあるものを除いた買い物メモをコピーできます。無料、登録なし。">
+<link rel="canonical" href="https://tottoku-app.jp/zairyo/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tottoku-app.jp/zairyo/">
+<meta property="og:image" content="https://tottoku-app.jp/zairyo/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="とっとく">
+<meta property="og:title" content="材料だけ｜レシピ動画から材料と作り方を一覧に">
+<meta property="og:description" content="リンクを貼って、人数を選んで、足りないものだけ買い物メモに。無料・登録なし。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/risu/icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"材料だけ","url":"https://tottoku-app.jp/zairyo/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"動画の文字起こしもできますか？","acceptedAnswer":{"@type":"Answer","text":"このページで読めるのは説明欄や貼った文だけです。音声や映像は読みません。字幕から材料が分かったら、その部分を貼ってください。"}},
+{"@type":"Question","name":"TikTokやInstagramのレシピでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"説明文を貼れば使えます。iPhoneなら、説明文のスクショを写真アプリで開き、文字を長押しするとコピーできます（iOS 16以降）。"}},
+{"@type":"Question","name":"何人分か分からなくても使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。人数は「記載なし」と表示します。元の分量を基準に、半分・2倍・3倍を選べます。少々や適量は変わりません。"}},
+{"@type":"Question","name":"無料で使えますか？","acceptedAnswer":{"@type":"Answer","text":"登録なしで無料です。短時間に続けて使ったときや、1日の上限に達したときは、時間をおいてお試しください。"}}]}
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<div id="start">
+<header><strong>材料だけ</strong><span>無料・登録なし</span></header>
+<div class="hero">
+<h1>レシピ動画から<br>材料と作り方を<br class="small">一覧に。</h1>
+<img src="/risu/risu.png" alt="">
+</div>
+<form id="form">
+<div class="tabs" role="group" aria-label="入力方法">
+<button type="button" id="urlMode" aria-pressed="true">リンクを貼る</button>
+<button type="button" id="textMode" aria-pressed="false">説明文を貼る</button>
+</div>
+<div id="linkBox">
+<label for="url">YouTube・X のリンク</label>
+<div class="field"><input type="url" id="url" inputmode="url" placeholder="https://…" autocomplete="off" spellcheck="false" aria-describedby="privacy"><button id="paste" type="button">貼り付け</button></div>
+<p class="hint">TikTok・Instagramは「説明文を貼る」を選んでください。</p>
+</div>
+<div id="textBox" hidden>
+<label for="text">材料が書かれた説明文（6,000字まで）</label>
+<p class="hint">TikTok・Instagramは、ブラウザで投稿を開き、説明文を広げてコピーします。説明文のスクショから文字をコピーしても使えます。</p>
+<textarea id="text" rows="6" aria-describedby="privacy" placeholder="例）卵焼き（2人分）&#10;卵 3個、砂糖 小さじ1、塩 少々&#10;卵を溶き、味をつけて巻きながら焼く。"></textarea>
+</div>
+<button class="primary" id="run">材料と作り方を見る</button>
+<p id="privacy" class="hint">貼ったリンクと文は、材料を読むためにAI（Anthropic社のClaude）へ送ります。とっとくには残しません。</p>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="missing" hidden>
+<button id="retry">材料のある説明文を貼る</button>
+<p id="trial" class="hint">字幕のある動画はアプリの「とっとく＋」で文章にできます。対象の方はカードなしで7日間ためせます。</p>
+</div>
+<noscript>ブラウザでJavaScriptを有効にして、もう一度開いてください。</noscript>
+</div>
+<section id="result" hidden aria-labelledby="dish">
+<header><strong>材料だけ</strong><button id="back">別のレシピを読む</button></header>
+<h2 id="dish" tabindex="-1"></h2>
+<div class="row"><h3>材料</h3><strong id="servings" aria-live="polite"></strong></div>
+<div class="scale" role="group" aria-label="分量を変える">
+<button data-factor="0.5">半分</button><button data-factor="1">そのまま</button><button data-factor="2">2倍</button><button data-factor="3">3倍</button>
+</div>
+<p class="hint">家にあるものは「ある」で買い物メモから外せます。</p>
+<p id="unchanged" role="status" hidden>複雑な分量は元の表記のままです。数字が変わっていない行を確認してください。</p>
+<div id="groups"></div>
+<h3>作り方</h3>
+<ol id="steps"></ol><p id="noSteps">説明文に作り方の記載はありません。</p>
+<p class="hint">AIが読み違えることがあります。分量や手順は元の投稿でも確認してください。</p>
+<a id="original" target="_blank" rel="noopener noreferrer">元の動画を見る</a>
+<div class="row shopping"><h3>買い物メモ</h3><span id="left" aria-live="polite"></span></div>
+<div class="share"><button id="copy">買う物だけコピー</button><a class="button" id="line" target="_blank" rel="noopener noreferrer">LINEで送る</a></div>
+<p id="copied" role="status"></p><textarea id="manual" aria-label="手動でコピーする買い物メモ" readonly hidden></textarea>
+<div class="save">
+<h3>あとで作るなら</h3><p id="instructions"></p>
+<a class="primary button" id="save">このレシピ、とっとくに入れておく</a><p id="destination" class="hint"></p>
+</div>
+</section>
+<article>
+<h2>買い物メモの作り方</h2>
+<ol>
+<li><b>動画のリンクを貼る</b><br>動画の「共有」でリンクをコピーして、上の欄に貼ります。材料が別の投稿にあるときは、その文を貼ります。</li>
+<li><b>作る人数に合わせる</b><br>2人分を4人で食べるなら「2倍」。味つけは少なめから試して、好みで足してください。</li>
+<li><b>足りないものだけ持っていく</b><br>冷蔵庫を見ながら「ある」を押します。残ったものをコピーするか、LINEで送れます。</li>
+</ol>
+<h2>読み取れないときは</h2>
+<p>説明欄に材料がない動画や、非公開の投稿からは読み取れません。TikTokとInstagramは、リンクでは読めません。「説明文を貼る」で材料の部分を入れてください。</p>
+<h2>よくある質問</h2>
+<details><summary>TikTokやInstagramのレシピでも使えますか？</summary><p>説明文を貼れば使えます。iPhoneなら、説明文のスクショを写真アプリで開き、文字を長押しするとコピーできます（iOS 16以降）。</p></details>
+<details><summary>動画の文字起こしもできますか？</summary><p>このページで読めるのは説明欄や貼った文だけです。音声や映像は読みません。字幕から材料が分かったら、その部分を貼ってください。</p></details>
+<details><summary>何人分か分からなくても使えますか？</summary><p>はい。人数は「記載なし」と表示します。元の分量を基準に、半分・2倍・3倍を選べます。少々や適量は変わりません。</p></details>
+<details><summary>無料で使えますか？</summary><p>登録なしで無料です。短時間に続けて使ったときや、1日の上限に達したときは、時間をおいてお試しください。</p></details>
+<h2>送るものと残るもの</h2>
+<p>貼ったリンクと文は、材料を読むためにAI（Anthropic社のClaude）へ送ります。とっとくには残しません。個人情報は入れないでください。</p>
+<p>動画リンクは読み取りに必要な形に整え、説明文は先頭6,000字まで使います。動画の番号と整理した結果だけを24時間以内で再利用します。貼った文とその結果は保存しません。</p>
+<p>使いすぎを防ぐため、IPアドレスから日ごとに変わる符号を作り、翌日に消します。利用回数は時間帯と入口ごとに集計します。</p>
+<p>YouTubeの説明文は YouTube API Services で読みます。YouTubeのリンクを使うと、YouTubeの利用規約が適用されます。Xは公式の埋め込み用データを使います。</p>
+<a href="https://www.youtube.com/t/terms">YouTubeの利用規約</a>
+<a href="https://policies.google.com/privacy">Googleのプライバシーポリシー</a>
+<nav aria-label="関係するガイド">
+<h2>あわせて読む</h2>
+<a href="/ideas/youtube-ingredients/">YouTubeの字幕から分量を確かめる</a>
+<a href="/ideas/recipe/">レシピ動画を買い物リストにする</a>
+<a href="/ideas/shopping/">SNSで見た商品を買う前に比べる</a>
+</nav>
+</article>
+<footer><a href="/">とっとく</a><a href="/privacy.html">プライバシーポリシー</a></footer>
+</main>
+</body></html>
