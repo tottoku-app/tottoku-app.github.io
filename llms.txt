@@ -9,6 +9,10 @@
 - 開発・運営: DonPanillo（お問い合わせ support@tottoku-app.jp）
 - SNS: X・Instagram・TikTok・Threads（@tottokuapp）
 
+## 日本の桜と旅の日程
+- [旅の日に、桜は見ごろだった？](https://tottoku-app.jp/sakura/ja/) — 全国25都市の満開日（2021〜2026年）と旅行日を比較。予報ではありません。
+- [Cherry blossom dates in Japan](https://tottoku-app.jp/sakura/) — Compare travel dates with observations in 25 cities, 2021–2026. Not a forecast.
+
 ## 保存したものを見返す手順
 - [スクショが見つからない。何で検索する？](https://tottoku-app.jp/ideas/find-screenshots/)
 - [インスタで保存した店を地図にまとめる](https://tottoku-app.jp/ideas/map-restaurants/)
